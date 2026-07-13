@@ -1,0 +1,9 @@
+torch
+transformers
+accelerate
+safetensors
+requests
+Pillow
+fastapi
+uvicorn
+pyngrok
