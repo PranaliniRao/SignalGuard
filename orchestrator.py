@@ -39,14 +39,14 @@ from agents.relationship import RelationshipAgent
 # ---------------------------------------------------------------------------
 
 QWEN_BASE_URL = "https://doorbell-veto-neurotic.ngrok-free.dev"
-QWEN_TEXT_URL = f"{QWEN_BASE_URL}/generate"  # No text endpoint yet — agents will fail gracefully until Colab exposes one
+QWEN_TEXT_URL = f"{QWEN_BASE_URL}/generate"
 
 # ---------------------------------------------------------------------------
 # Agent registry — order defines execution sequence
+# (remaining 7 agents pending /generate endpoint verification)
 # ---------------------------------------------------------------------------
 
 _AGENTS = [
-    ("intent",               IntentAgent()),
     ("vulnerability",        VulnerabilityAgent()),
     ("emotion_exploitation", EmotionExploitationAgent()),
     ("strategy",             StrategyAgent()),
@@ -121,9 +121,91 @@ def _call_qwen_text(prompt: str) -> str:
     return str(data)
 
 
+def _build_intent_prompt(analysis: dict) -> str:
+    """
+    Build a rich, context-aware prompt for the Intent Agent by combining
+    the original text with RoBERTa, Emotion, and Vision outputs.
+    """
+    agent = IntentAgent()
+    text = analysis["text_analyzed"]
+
+    # Enrich the base user prompt with service context
+    roberta = analysis["roberta_output"]
+    emotion = analysis["emotion_output"]
+    vision  = analysis["vision_output"]
+
+    context_block = f"""Additional Context from AI Services:
+- RoBERTa Manipulation Score : {roberta['label']} (confidence: {roberta['confidence'] * 100:.1f}%)
+- Primary Emotion Detected   : {emotion['primary_emotion']} (confidence: {emotion['confidence'] * 100:.1f}%)
+- All Emotions               : {', '.join(f"{k}: {v*100:.1f}%" for k, v in emotion['all_emotions'].items())}"""
+
+    if vision:
+        vf = vision.get("visual_facts", {})
+        po = vision.get("psychological_observations", {})
+        context_block += f"""
+- Scene Description          : {vf.get('scene_description', 'N/A')}
+- Emotional Tone (Visual)    : {', '.join(po.get('emotional_tone', []))}
+- Urgency Cues               : {', '.join(po.get('urgency_cues', [])) or 'none'}
+- Fear Cues                  : {', '.join(po.get('fear_cues', [])) or 'none'}"""
+
+    labels_str = ", ".join(agent.get_labels())
+    user_prompt = f"""Analyze the following text to determine the underlying intent:
+---
+{text}
+---
+{context_block}
+---
+Select one label from: {labels_str}.
+"""
+    return f"System Instruction:\n{agent.system_prompt_template}\n\nUser Input:\n{user_prompt}"
+
+
+def _run_intent_agent(analysis: dict) -> dict:
+    """
+    Run the Intent Agent using the full analysis context.
+    Builds an enriched prompt, calls Qwen /generate, parses the response.
+    Returns a standardised result dict — never raises.
+    """
+    agent = IntentAgent()
+
+    print()
+    print("=" * 50)
+    print("           INTENT AGENT — ANALYSIS")
+    print("=" * 50)
+    print()
+
+    t = time.perf_counter()
+    print("Intent Agent...")
+
+    try:
+        prompt = _build_intent_prompt(analysis)
+        raw_response = _call_qwen_text(prompt)
+        result = agent.parse_response(raw_response)
+        elapsed = time.perf_counter() - t
+        print(f"\u2713 Complete ({elapsed:.3f}s)")
+        print(f"  Label      : {result.get('label')}")
+        print(f"  Confidence : {result.get('confidence', 0.0) * 100:.1f}%")
+    except Exception as e:
+        elapsed = time.perf_counter() - t
+        print(f"\u2717 Failed  ({elapsed:.3f}s) \u2014 {e}")
+        result = {
+            "agent_name": agent.agent_name,
+            "error": str(e),
+            "label": "error",
+            "confidence": 0.0,
+            "reasoning": f"Agent raised an exception: {e}",
+            "evidence": [],
+            "risk_contribution": 0.0,
+        }
+
+    print()
+    print("=" * 50)
+    return result
+
+
 def _run_agents(text: str) -> tuple[dict, float]:
     """
-    Run all 8 specialized agents sequentially against the given text.
+    Run remaining specialized agents sequentially against the given text.
 
     Returns:
         A tuple of (agents_dict, total_agent_time).
@@ -132,7 +214,7 @@ def _run_agents(text: str) -> tuple[dict, float]:
     """
     print()
     print("=" * 50)
-    print("              AGENTS — ANALYSIS")
+    print("           REMAINING AGENTS — ANALYSIS")
     print("=" * 50)
     print()
 
@@ -155,7 +237,7 @@ def _run_agents(text: str) -> tuple[dict, float]:
             print(f"\u2713 Complete ({elapsed:.3f}s)")
         except Exception as e:
             elapsed = time.perf_counter() - t
-            print(f"\u2717 Failed  ({elapsed:.3f}s) — {e}")
+            print(f"\u2717 Failed  ({elapsed:.3f}s) \u2014 {e}")
             results[key] = {
                 "agent_name": agent_label,
                 "error": str(e),
@@ -271,7 +353,22 @@ def analyze(input_value: str) -> dict:
     print(f"{stage_label} \u2014 Specialized Agents")
     print("-" * 50)
 
+    # ----------------------------------------------------------------
+    # Stage 5 : Intent Agent (context-aware, verified first)
+    # ----------------------------------------------------------------
+    partial_analysis = {
+        "text_analyzed": text_to_analyze,
+        "roberta_output": roberta_output,
+        "emotion_output": emotion_output,
+        "vision_output":  vision_output,
+    }
+    intent_result = _run_intent_agent(partial_analysis)
+
+    # ----------------------------------------------------------------
+    # Stage 6 : Remaining 7 agents
+    # ----------------------------------------------------------------
     agents_results, agents_time = _run_agents(text_to_analyze)
+    agents_results["intent"] = intent_result
 
     # ----------------------------------------------------------------
     # Summary
@@ -289,9 +386,10 @@ def analyze(input_value: str) -> dict:
     print()
 
     # Agent summary
+    all_agent_keys = ["intent"] + [k for k, _ in _AGENTS]
     print("Agents")
     print("-" * 22)
-    for key, _ in _AGENTS:
+    for key in all_agent_keys:
         result = agents_results.get(key, {})
         if "error" in result:
             print(f"  {key:<22}: ERROR")
