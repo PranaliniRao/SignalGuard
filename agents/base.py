@@ -1,6 +1,7 @@
 import json
 import abc
 from typing import Dict, Any, List
+from services.llm_service import call_llm
 
 class BaseAgent(abc.ABC):
     """
@@ -35,11 +36,8 @@ class BaseAgent(abc.ABC):
         return f"System Instruction:\n{system_prompt}\n\nUser Input:\n{user_prompt}"
 
     def call_llm(self, prompt: str) -> str:
-        """
-        Placeholder to call the LLM model. Subclasses or middleware will override/integrate
-        the Qwen API here.
-        """
-        raise NotImplementedError("Qwen API will be integrated later.")
+        """Call Gemini via llm_service. Agents never import the SDK directly."""
+        return call_llm(prompt)
 
     def parse_response(self, response_text: str) -> Dict[str, Any]:
         """
@@ -84,7 +82,16 @@ class BaseAgent(abc.ABC):
     def analyze(self, text: str, **kwargs) -> Dict[str, Any]:
         """
         Orchestrates prompt creation, model invocation, and response parsing.
+        Retries once if the first LLM response produces invalid JSON.
         """
         prompt = self.build_prompt(text, **kwargs)
-        raw_response = self.call_llm(prompt)
-        return self.parse_response(raw_response)
+
+        for attempt in range(1, 3):
+            raw_response = self.call_llm(prompt)
+            result = self.parse_response(raw_response)
+            if result.get("label", "Unknown") != "Unknown":
+                return result
+            if attempt == 1:
+                print(f"[{self.agent_name}] JSON parse failed, retrying...")
+
+        return result

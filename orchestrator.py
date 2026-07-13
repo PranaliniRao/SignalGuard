@@ -155,11 +155,7 @@ def _run_agents(analysis: dict) -> tuple[dict, float]:
         print(f"{agent.agent_name}...")
         t = time.perf_counter()
         try:
-            # Build the full prompt using the agent's own templates + shared context
-            prompt = agent.build_prompt(context)
-            # parse_response processes the prompt as the "raw response" since
-            # there is no live LLM call — the agent reasons over the structured context
-            result = agent.parse_response(prompt)
+            result = agent.analyze(context)
             elapsed = time.perf_counter() - t
             print(f"\u2713 Complete ({elapsed:.3f}s)  label: {result.get('label')}  conf: {result.get('confidence', 0.0)*100:.1f}%")
             results[key] = result
