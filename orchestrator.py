@@ -1,13 +1,14 @@
 """
 Orchestrator — Digital Manipulation Detector.
 
-Coordinates the Vision, RoBERTa, and Emotion services.
-Accepts either a raw text string or an image file path,
-routes input through the appropriate services, and returns
+Coordinates the Vision, RoBERTa, Emotion services, and all 8
+specialized psychological agents.
+
+Accepts either a raw text string or an image file path, routes
+input through the appropriate services and agents, and returns
 a single unified analysis dictionary.
 
 NOT YET IMPLEMENTED:
-    - Specialized agents (Intent, Vulnerability, Strategy, etc.)
     - Judge Agent
     - Meta Judge Agent
     - Report generation
@@ -15,16 +16,50 @@ NOT YET IMPLEMENTED:
 
 import os
 import time
+import types
+
+import requests
 
 from services.vision_service import analyze_image
 from services.roberta_service import predict_manipulation
 from services.emotion_service import predict_emotion
 
+from agents.intent import IntentAgent
+from agents.vulnerability import VulnerabilityAgent
+from agents.emotion_exploitation import EmotionExploitationAgent
+from agents.strategy import StrategyAgent
+from agents.context import ContextAgent
+from agents.motive import MotiveAgent
+from agents.bias import BiasAgent
+from agents.relationship import RelationshipAgent
+
+# ---------------------------------------------------------------------------
+# Qwen text endpoint
+# Update QWEN_BASE_URL whenever you restart the Colab runtime.
+# ---------------------------------------------------------------------------
+
+QWEN_BASE_URL = "https://doorbell-veto-neurotic.ngrok-free.dev"
+QWEN_TEXT_URL = f"{QWEN_BASE_URL}/generate"
+
+# ---------------------------------------------------------------------------
+# Agent registry — order defines execution sequence
+# ---------------------------------------------------------------------------
+
+_AGENTS = [
+    ("intent",               IntentAgent()),
+    ("vulnerability",        VulnerabilityAgent()),
+    ("emotion_exploitation", EmotionExploitationAgent()),
+    ("strategy",             StrategyAgent()),
+    ("context",              ContextAgent()),
+    ("motive",               MotiveAgent()),
+    ("bias",                 BiasAgent()),
+    ("relationship",         RelationshipAgent()),
+]
+
 # ---------------------------------------------------------------------------
 # Internal helpers
 # ---------------------------------------------------------------------------
 
-# Supported image extensions for input type detection
 _IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff", ".gif"}
 
 
@@ -48,6 +83,83 @@ def _extract_text_from_vision(vision_result: dict) -> str:
     return ""
 
 
+def _call_qwen_text(prompt: str) -> str:
+    """
+    Send a text prompt to the Qwen LLM endpoint and return the raw response string.
+
+    Used to wire call_llm() on each agent instance without modifying agent code.
+    """
+    response = requests.post(
+        QWEN_TEXT_URL,
+        json={"prompt": prompt},
+        headers={"ngrok-skip-browser-warning": "true"},
+        timeout=120,
+    )
+    response.raise_for_status()
+    data = response.json()
+
+    # Accept common response key names from the Qwen API
+    for key in ("response", "text", "output", "result", "generated_text", "content"):
+        if key in data and isinstance(data[key], str):
+            return data[key]
+
+    # Fallback: return the entire JSON as a string so parse_response can attempt recovery
+    return str(data)
+
+
+def _run_agents(text: str) -> tuple[dict, float]:
+    """
+    Run all 8 specialized agents sequentially against the given text.
+
+    Returns:
+        A tuple of (agents_dict, total_agent_time).
+        Each agent result is stored under its key name.
+        If an agent raises an exception its slot contains an error dict.
+    """
+    print()
+    print("=" * 50)
+    print("              AGENTS — ANALYSIS")
+    print("=" * 50)
+    print()
+
+    agents_start = time.perf_counter()
+    results = {}
+
+    for key, agent in _AGENTS:
+        agent_label = agent.agent_name
+        print(f"{agent_label}...")
+
+        # Wire Qwen into this agent instance without touching the agent class
+        agent.call_llm = types.MethodType(
+            lambda self, prompt: _call_qwen_text(prompt), agent
+        )
+
+        t = time.perf_counter()
+        try:
+            results[key] = agent.analyze(text)
+            elapsed = time.perf_counter() - t
+            print(f"\u2713 Complete ({elapsed:.3f}s)")
+        except Exception as e:
+            elapsed = time.perf_counter() - t
+            print(f"\u2717 Failed  ({elapsed:.3f}s) — {e}")
+            results[key] = {
+                "agent_name": agent_label,
+                "error": str(e),
+                "label": "error",
+                "confidence": 0.0,
+                "reasoning": f"Agent raised an exception: {e}",
+                "evidence": [],
+                "risk_contribution": 0.0,
+            }
+        print()
+
+    total_agent_time = time.perf_counter() - agents_start
+    print(f"{'Total Agent Time':<20}: {total_agent_time:.2f}s")
+    print()
+
+    return results, total_agent_time
+
+
 # ---------------------------------------------------------------------------
 # Public interface
 # ---------------------------------------------------------------------------
@@ -61,28 +173,14 @@ def analyze(input_value: str) -> dict:
                      / relative path to an image file.
 
     Returns:
-        A dictionary with the following structure::
-
-            {
-                "input_type":    "text" | "image",
-                "original_input": <the original input_value>,
-                "text_analyzed":  <text that was passed to RoBERTa / Emotion>,
-                "vision_output":  <dict from Vision Service, or None>,
-                "roberta_output": <dict from RoBERTa Service>,
-                "emotion_output": <dict from Emotion Service>,
-                "timing": {
-                    "vision_service":   float | None,
-                    "roberta_service":  float,
-                    "emotion_service":  float,
-                    "total":            float,
-                }
-            }
+        A unified analysis dictionary containing service outputs,
+        all agent results, and full timing breakdown.
     """
     total_start = time.perf_counter()
 
     print()
     print("=" * 50)
-    print("           ORCHESTRATOR — ANALYSIS START")
+    print("           ORCHESTRATOR \u2014 ANALYSIS START")
     print("=" * 50)
 
     # ----------------------------------------------------------------
@@ -100,11 +198,11 @@ def analyze(input_value: str) -> dict:
     # ----------------------------------------------------------------
     vision_output = None
     vision_time = None
-    text_to_analyze = input_value  # default for plain text input
+    text_to_analyze = input_value
 
     if input_type == "image":
         print("-" * 50)
-        print("Stage 1/3 — Vision Service")
+        print("Stage 1/3 \u2014 Vision Service")
         print("-" * 50)
 
         t = time.perf_counter()
@@ -114,9 +212,9 @@ def analyze(input_value: str) -> dict:
         text_to_analyze = _extract_text_from_vision(vision_output)
 
         if text_to_analyze:
-            print(f"✓ OCR text extracted ({len(text_to_analyze)} chars)")
+            print(f"\u2713 OCR text extracted ({len(text_to_analyze)} chars)")
         else:
-            print("⚠ No text extracted from image — RoBERTa and Emotion will run on empty string")
+            print("\u26a0 No text extracted from image \u2014 downstream services will run on empty string")
 
         print(f"  Vision time : {vision_time:.2f}s")
         print()
@@ -125,8 +223,8 @@ def analyze(input_value: str) -> dict:
     # Stage 3 : RoBERTa Service
     # ----------------------------------------------------------------
     print("-" * 50)
-    stage_label = "Stage 2/3" if input_type == "image" else "Stage 1/2"
-    print(f"{stage_label} — RoBERTa Manipulation Detection")
+    stage_label = "Stage 2/3" if input_type == "image" else "Stage 1/3"
+    print(f"{stage_label} \u2014 RoBERTa Manipulation Detection")
     print("-" * 50)
 
     t = time.perf_counter()
@@ -140,8 +238,8 @@ def analyze(input_value: str) -> dict:
     # Stage 4 : Emotion Service
     # ----------------------------------------------------------------
     print("-" * 50)
-    stage_label = "Stage 3/3" if input_type == "image" else "Stage 2/2"
-    print(f"{stage_label} — Emotion Analysis")
+    stage_label = "Stage 3/3" if input_type == "image" else "Stage 2/3"
+    print(f"{stage_label} \u2014 Emotion Analysis")
     print("-" * 50)
 
     t = time.perf_counter()
@@ -152,6 +250,16 @@ def analyze(input_value: str) -> dict:
     print()
 
     # ----------------------------------------------------------------
+    # Stage 5 : Specialized Agents
+    # ----------------------------------------------------------------
+    print("-" * 50)
+    stage_label = "Stage 3/3" if input_type == "image" else "Stage 3/3"
+    print(f"{stage_label} \u2014 Specialized Agents")
+    print("-" * 50)
+
+    agents_results, agents_time = _run_agents(text_to_analyze)
+
+    # ----------------------------------------------------------------
     # Summary
     # ----------------------------------------------------------------
     total_time = time.perf_counter() - total_start
@@ -159,22 +267,35 @@ def analyze(input_value: str) -> dict:
     print("=" * 50)
     print("                    SUMMARY")
     print("=" * 50)
-    print(f"{'Input Type':<20}: {input_type}")
-    print(f"{'RoBERTa Label':<20}: {roberta_output['label']}")
-    print(f"{'RoBERTa Confidence':<20}: {roberta_output['confidence'] * 100:.2f}%")
-    print(f"{'Primary Emotion':<20}: {emotion_output['primary_emotion'].capitalize()}")
-    print(f"{'Emotion Confidence':<20}: {emotion_output['confidence'] * 100:.2f}%")
+    print(f"{'Input Type':<22}: {input_type}")
+    print(f"{'RoBERTa Label':<22}: {roberta_output['label']}")
+    print(f"{'RoBERTa Confidence':<22}: {roberta_output['confidence'] * 100:.2f}%")
+    print(f"{'Primary Emotion':<22}: {emotion_output['primary_emotion'].capitalize()}")
+    print(f"{'Emotion Confidence':<22}: {emotion_output['confidence'] * 100:.2f}%")
     print()
+
+    # Agent summary
+    print("Agents")
+    print("-" * 22)
+    for key, _ in _AGENTS:
+        result = agents_results.get(key, {})
+        if "error" in result:
+            print(f"  {key:<22}: ERROR")
+        else:
+            print(f"  {key:<22}: {result.get('label', 'N/A')} ({result.get('confidence', 0.0) * 100:.1f}%)")
+    print()
+
     print("Timing")
-    print("-" * 20)
+    print("-" * 22)
     if vision_time is not None:
-        print(f"{'Vision Service':<20}: {vision_time:.2f}s")
-    print(f"{'RoBERTa Service':<20}: {roberta_time:.2f}s")
-    print(f"{'Emotion Service':<20}: {emotion_time:.2f}s")
-    print(f"{'Total':<20}: {total_time:.2f}s")
+        print(f"{'Vision Service':<22}: {vision_time:.2f}s")
+    print(f"{'RoBERTa Service':<22}: {roberta_time:.2f}s")
+    print(f"{'Emotion Service':<22}: {emotion_time:.2f}s")
+    print(f"{'Agents Total':<22}: {agents_time:.2f}s")
+    print(f"{'Total':<22}: {total_time:.2f}s")
     print()
     print("=" * 50)
-    print("         ORCHESTRATOR — ANALYSIS COMPLETE")
+    print("         ORCHESTRATOR \u2014 ANALYSIS COMPLETE")
     print("=" * 50)
     print()
 
@@ -185,10 +306,12 @@ def analyze(input_value: str) -> dict:
         "vision_output": vision_output,
         "roberta_output": roberta_output,
         "emotion_output": emotion_output,
+        "agents": agents_results,
         "timing": {
             "vision_service": vision_time,
             "roberta_service": roberta_time,
             "emotion_service": emotion_time,
+            "agents_total": agents_time,
             "total": total_time,
         },
     }
