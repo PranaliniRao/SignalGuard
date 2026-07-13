@@ -39,7 +39,7 @@ from agents.relationship import RelationshipAgent
 # ---------------------------------------------------------------------------
 
 QWEN_BASE_URL = "https://doorbell-veto-neurotic.ngrok-free.dev"
-QWEN_TEXT_URL = f"{QWEN_BASE_URL}/generate"
+QWEN_TEXT_URL = f"{QWEN_BASE_URL}/generate"  # No text endpoint yet — agents will fail gracefully until Colab exposes one
 
 # ---------------------------------------------------------------------------
 # Agent registry — order defines execution sequence
@@ -73,13 +73,27 @@ def _extract_text_from_vision(vision_result: dict) -> str:
     """
     Pull the OCR / descriptive text out of the Vision Service response.
 
-    Tries common key names in order of likelihood. Returns an empty
-    string if no text field is found so downstream services still run.
+    Checks top-level keys first, then digs into nested dicts (e.g.
+    visual_facts.ocr_text, visual_facts.scene_description).
+    Returns an empty string if no text is found.
     """
-    for key in ("text", "ocr_text", "extracted_text", "description", "content", "result"):
+    _TEXT_KEYS = ("ocr_text", "text", "extracted_text", "description", "scene_description", "content", "result")
+
+    # Top-level check
+    for key in _TEXT_KEYS:
         value = vision_result.get(key)
         if value and isinstance(value, str) and value.strip():
             return value.strip()
+
+    # One level deep — handles Qwen's visual_facts nested structure
+    for nested in vision_result.values():
+        if isinstance(nested, dict):
+            # Prefer ocr_text if present and non-empty, else fall back to scene_description
+            for key in _TEXT_KEYS:
+                value = nested.get(key)
+                if value and isinstance(value, str) and value.strip():
+                    return value.strip()
+
     return ""
 
 
