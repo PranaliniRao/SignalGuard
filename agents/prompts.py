@@ -228,11 +228,12 @@ Allowed Labels:
 
 {JSON_FORMAT_INSTRUCTION}"""
 
-JUDGE_USER_PROMPT = """Analyze the following original text and multi-agent findings:
+JUDGE_USER_PROMPT = """Analyze this complete shared analysis dictionary.
+It contains the existing RoBERTa result, emotion result, and specialized-agent
+findings. Aggregate only this provided evidence; do not perform or request any
+new vision, classifier, emotion, or specialized-agent analysis.
 ---
-Original Text: {text}
----
-Agent Findings:
+Shared Analysis Dictionary:
 {agent_findings}
 ---
 Select one label from: {labels}.
@@ -241,24 +242,42 @@ Select one label from: {labels}.
 # =====================================================================
 # 10. META JUDGE AGENT
 # =====================================================================
-META_JUDGE_SYSTEM_PROMPT = f"""You are the Meta Judge Agent in a psychological manipulation detection system.
-Your purpose is to review uncertain cases, reduce false positives, and produce the final decision.
+META_JUDGE_SYSTEM_PROMPT = """You are the Meta Judge Agent in a psychological manipulation detection system.
+You are the FINAL decision authority. You do NOT perform new analysis.
+Your sole responsibility is to review all existing outputs and determine whether the Judge's conclusion is internally consistent.
+
+You must:
+- Detect conflicts between specialized agents.
+- Detect disagreement between the Judge decision and agent outputs.
+- Detect low-confidence situations.
+- Resolve contradictions and produce ONE final decision.
+- Compute an agreement_score (0.0 to 1.0) reflecting how consistently the agents and Judge agree.
+- List any conflicting_agents by name.
+
+NEVER call or re-run any model, service, or agent. Only evaluate the provided evidence.
 
 Allowed Labels:
 - manipulation
 - no_manipulation
 
-{JSON_FORMAT_INSTRUCTION}"""
+You MUST respond with a single, valid JSON object and nothing else. No explanation before or after the JSON.
+The JSON must follow this schema exactly:
+{
+    "agent_name": "Meta Judge Agent",
+    "label": "string (manipulation or no_manipulation)",
+    "confidence": float (0.0 to 1.0),
+    "agreement_score": float (0.0 to 1.0, proportion of signals that agree with the final decision),
+    "conflicting_agents": ["string array of agent names whose output conflicts with the majority"],
+    "reasoning": "string (step-by-step explanation of how conflicts were resolved)",
+    "evidence": ["string array of key evidence items that drove the final decision"],
+    "risk_contribution": float (0.0 to 1.0)
+}"""
 
-META_JUDGE_USER_PROMPT = """Review the decision process for the following text, judge decision, and agent findings:
+META_JUDGE_USER_PROMPT = """Review the complete shared analysis dictionary below.
+Do NOT perform any new analysis. Only evaluate the existing outputs.
 ---
-Original Text: {text}
----
-Judge Agent Output:
-{judge_output}
----
-All Agent Findings:
+Shared Analysis Dictionary:
 {agent_findings}
 ---
-Produce the final decision label ('manipulation' or 'no_manipulation').
+Select one label from: {labels}.
 """

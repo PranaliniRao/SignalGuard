@@ -34,6 +34,8 @@ from agents.context import ContextAgent
 from agents.motive import MotiveAgent
 from agents.bias import BiasAgent
 from agents.relationship import RelationshipAgent
+from agents.judge import JudgeAgent
+from agents.metajudge import MetaJudgeAgent
 
 # ---------------------------------------------------------------------------
 # Qwen Vision endpoint — update on every Colab restart
@@ -57,6 +59,9 @@ _AGENT_REGISTRY = [
     ("bias",                 BiasAgent()),
     ("relationship",         RelationshipAgent()),
 ]
+
+_JUDGE_AGENT = JudgeAgent()
+_META_JUDGE_AGENT = MetaJudgeAgent()
 
 # ---------------------------------------------------------------------------
 # Internal helpers
@@ -180,6 +185,61 @@ def _run_agents(analysis: dict) -> tuple[dict, float]:
     return results, total_agent_time
 
 
+def _run_judge(analysis: dict) -> tuple[dict, float]:
+    """Run the Judge using only the completed shared analysis dictionary."""
+    print("=" * 50)
+    print("              JUDGE — ANALYSIS")
+    print("=" * 50)
+
+    started = time.perf_counter()
+    try:
+        result = _JUDGE_AGENT.analyze(analysis)
+        elapsed = time.perf_counter() - started
+        print(f"✓ Complete ({elapsed:.3f}s)  decision: {result['decision']}  conf: {result['confidence'] * 100:.1f}%")
+    except Exception as e:
+        elapsed = time.perf_counter() - started
+        print(f"✗ Failed  ({elapsed:.3f}s) — {e}")
+        result = {
+            "decision": "no_manipulation",
+            "confidence": 0.0,
+            "reasoning": f"Judge raised an exception: {e}",
+            "evidence": [],
+            "summary": "Judge could not produce a decision.",
+        }
+
+    print()
+    return result, elapsed
+
+
+def _run_meta_judge(analysis: dict) -> tuple[dict, float]:
+    """Run the Meta Judge using only the completed shared analysis dictionary."""
+    print("=" * 50)
+    print("           META JUDGE — FINAL DECISION")
+    print("=" * 50)
+
+    started = time.perf_counter()
+    try:
+        result = _META_JUDGE_AGENT.analyze(analysis)
+        elapsed = time.perf_counter() - started
+        print(f"✓ Complete ({elapsed:.3f}s)  decision: {result['final_decision']}  "
+              f"conf: {result['confidence'] * 100:.1f}%  "
+              f"agreement: {result['agreement_score']:.2f}")
+    except Exception as e:
+        elapsed = time.perf_counter() - started
+        print(f"✗ Failed  ({elapsed:.3f}s) — {e}")
+        result = {
+            "final_decision": analysis.get("judge", {}).get("decision", "no_manipulation"),
+            "confidence": 0.0,
+            "agreement_score": 0.0,
+            "conflicting_agents": [],
+            "reasoning": f"Meta Judge raised an exception: {e}",
+            "final_summary": "Meta Judge could not produce a decision.",
+        }
+
+    print()
+    return result, elapsed
+
+
 # ---------------------------------------------------------------------------
 # Public interface
 # ---------------------------------------------------------------------------
@@ -278,6 +338,19 @@ def analyze(input_value: str) -> dict:
     }
 
     agents_results, agents_time = _run_agents(shared_analysis)
+    shared_analysis["agents"] = agents_results
+
+    # ----------------------------------------------------------------
+    # Stage 5 : Judge — aggregates the completed shared analysis only
+    # ----------------------------------------------------------------
+    judge_result, judge_time = _run_judge(shared_analysis)
+    shared_analysis["judge"] = judge_result
+
+    # ----------------------------------------------------------------
+    # Stage 6 : Meta Judge — final arbitration over completed analysis
+    # ----------------------------------------------------------------
+    meta_judge_result, meta_judge_time = _run_meta_judge(shared_analysis)
+    shared_analysis["meta_judge"] = meta_judge_result
 
     # ----------------------------------------------------------------
     # Summary
@@ -293,6 +366,20 @@ def analyze(input_value: str) -> dict:
     print(f"{'RoBERTa Confidence':<22}: {roberta_output['confidence'] * 100:.2f}%")
     print(f"{'Primary Emotion':<22}: {emotion_output['primary_emotion'].capitalize()}")
     print(f"{'Emotion Confidence':<22}: {emotion_output['confidence'] * 100:.2f}%")
+    print()
+
+    print("Judge")
+    print("-" * 22)
+    print(f"  {'Decision':<20}: {judge_result['decision']}")
+    print(f"  {'Confidence':<20}: {judge_result['confidence'] * 100:.1f}%")
+    print()
+
+    print("Meta Judge")
+    print("-" * 22)
+    print(f"  {'Final Decision':<20}: {meta_judge_result['final_decision']}")
+    print(f"  {'Confidence':<20}: {meta_judge_result['confidence'] * 100:.1f}%")
+    print(f"  {'Agreement Score':<20}: {meta_judge_result['agreement_score']:.2f}")
+    print(f"  {'Conflicting Agents':<20}: {meta_judge_result['conflicting_agents']}")
     print()
 
     print("Agents")
@@ -312,6 +399,8 @@ def analyze(input_value: str) -> dict:
     print(f"{'RoBERTa Service':<22}: {roberta_time:.2f}s")
     print(f"{'Emotion Service':<22}: {emotion_time:.2f}s")
     print(f"{'Agents Total':<22}: {agents_time:.2f}s")
+    print(f"{'Judge':<22}: {judge_time:.2f}s")
+    print(f"{'Meta Judge':<22}: {meta_judge_time:.2f}s")
     print(f"{'Total':<22}: {total_time:.2f}s")
     print()
     print("=" * 50)
@@ -327,11 +416,15 @@ def analyze(input_value: str) -> dict:
         "roberta_output": roberta_output,
         "emotion_output": emotion_output,
         "agents":         agents_results,
+        "judge":          judge_result,
+        "meta_judge":     meta_judge_result,
         "timing": {
             "vision_service":  vision_time,
             "roberta_service": roberta_time,
             "emotion_service": emotion_time,
             "agents_total":    agents_time,
+            "judge":           judge_time,
+            "meta_judge":      meta_judge_time,
             "total":           total_time,
         },
     }
