@@ -7,3 +7,6 @@ Pillow
 fastapi
 uvicorn
 pyngrok
+flask
+python-dotenv
+groq
