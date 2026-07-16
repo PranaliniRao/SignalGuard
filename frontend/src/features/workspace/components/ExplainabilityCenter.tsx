@@ -1,0 +1,15 @@
+import { useState } from 'react'
+import type { ExplainabilityModel } from '../data/explainabilityModel'
+import { AgentNetwork } from './AgentNetwork'
+import { AIReplay } from './AIReplay'
+import { ConfidenceCharts } from './ConfidenceCharts'
+import { EmotionDashboard } from './EmotionDashboard'
+import { EvidenceExplorer } from './EvidenceExplorer'
+import { ExecutiveSummary } from './ExecutiveSummary'
+import { JudgeTree } from './JudgeTree'
+import { ManipulationCards } from './ManipulationCards'
+import { ReasoningTimeline } from './ReasoningTimeline'
+import { TrendChart } from './ChartPrimitives'
+import { WhyFlaggedCard } from './WhyFlaggedCard'
+const sections = ['Overview', 'Timeline', 'Network', 'Evidence', 'Confidence', 'Techniques', 'Emotion', 'Replay'] as const
+export function ExplainabilityCenter({ model }: { model: ExplainabilityModel }) { const [active, setActive] = useState<(typeof sections)[number]>('Overview'); const [stage, setStage] = useState(0); return <section className="mt-8"><div className="mb-5"><p className="eyebrow">AI explainability center</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">Understand how the decision was reached.</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Interact with each reasoning layer to inspect the evidence, confidence, agreement, and final decision path.</p></div><div className="mb-5 flex gap-2 overflow-x-auto pb-1">{sections.map(section => <button onClick={() => setActive(section)} key={section} className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition ${active === section ? 'border-violet bg-violet/15 text-violet' : 'border-subtle bg-surface text-muted hover:text-ink'}`}>{section}</button>)}</div>{active === 'Overview' && <div className="space-y-5"><ExecutiveSummary model={model}/><WhyFlaggedCard model={model}/><div className="rounded-panel border border-subtle bg-surface/40 p-5 sm:p-6"><div className="mb-5"><p className="font-mono text-[.62rem] uppercase tracking-[.14em] text-violet">Decision telemetry</p><h3 className="mt-1 text-base font-semibold">Risk signal over time</h3><p className="mt-1 text-xs text-muted">How the confidence-weighted risk signal evolved through this review.</p></div><TrendChart values={model.timeline.slice(-9).map(step => step.confidence)} showRangeSwitcher/></div><div className="grid gap-5 xl:grid-cols-2"><ReasoningTimeline steps={model.timeline} active={stage} onSelect={setStage}/><JudgeTree/></div></div>}{active === 'Timeline' && <ReasoningTimeline steps={model.timeline} active={stage} onSelect={setStage}/>} {active === 'Network' && <AgentNetwork agents={model.agents}/>} {active === 'Evidence' && <EvidenceExplorer evidence={model.evidence}/>} {active === 'Confidence' && <ConfidenceCharts agents={model.agents}/>} {active === 'Techniques' && <ManipulationCards techniques={model.techniques}/>} {active === 'Emotion' && <EmotionDashboard emotions={model.emotions}/>} {active === 'Replay' && <AIReplay steps={model.timeline}/>}</section> }

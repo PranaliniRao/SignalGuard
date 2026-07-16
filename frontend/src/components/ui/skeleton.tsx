@@ -1,3 +1,4 @@
 import { cn } from '../../utils/cn'
 export function Skeleton({ className }: { className?: string }) { return <div aria-hidden="true" className={cn('animate-pulse rounded-control bg-white/[0.06]', className)} /> }
-
+export function SkeletonChart() { return <div aria-label="Loading chart" role="status" className="space-y-4 rounded-panel border border-subtle bg-surface/45 p-5"><Skeleton className="h-3 w-28"/><Skeleton className="h-44 w-full"/><div className="flex justify-between gap-4">{Array.from({ length: 6 }, (_, index) => <Skeleton key={index} className="h-2 flex-1"/>)}</div></div> }
+export function SkeletonTable({ rows = 5 }: { rows?: number }) { return <div aria-label="Loading table" role="status" className="rounded-panel border border-subtle bg-surface/45 p-5">{Array.from({ length: rows }, (_, index) => <div key={index} className="flex gap-4 border-b border-white/[.05] py-4 last:border-0"><Skeleton className="h-4 flex-[2]"/><Skeleton className="h-4 flex-1"/><Skeleton className="h-4 flex-1"/></div>)}</div> }

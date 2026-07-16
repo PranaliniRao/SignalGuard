@@ -15,6 +15,7 @@ import { DashboardPage } from '../features/workspace/pages/DashboardPage'
 import { HelpPage } from '../features/workspace/pages/HelpPage'
 import { HistoryPage } from '../features/workspace/pages/HistoryPage'
 import { ImageAnalysisPage } from '../features/workspace/pages/ImageAnalysisPage'
+import { IntelligenceCenterPage } from '../features/workspace/pages/IntelligenceCenterPage'
 import { NewAnalysisPage } from '../features/workspace/pages/NewAnalysisPage'
 import { ProfilePage } from '../features/workspace/pages/ProfilePage'
 import { SavedReportsPage } from '../features/workspace/pages/SavedReportsPage'
@@ -38,6 +39,7 @@ export const router = createBrowserRouter([
     { path: 'history', element: <HistoryPage /> },
     { path: 'saved-reports', element: <SavedReportsPage /> },
     { path: 'analytics', element: <AnalyticsPage /> },
+    { path: 'intelligence', element: <IntelligenceCenterPage /> },
     { path: 'compare-reports', element: <CompareReportsPage /> },
     { path: 'community-intelligence', element: <CommunityIntelligencePage /> },
     { path: 'settings', element: <SettingsPage /> },

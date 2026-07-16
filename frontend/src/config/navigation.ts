@@ -14,6 +14,7 @@ export const intelligenceNavigation: NavigationItem[] = [
   { label: 'History', href: '/app/history', icon: icons.history },
   { label: 'Saved Reports', href: '/app/saved-reports', icon: icons.reports },
   { label: 'Analytics', href: '/app/analytics', icon: icons.analytics },
+  { label: 'Intelligence Center', href: '/app/intelligence', icon: icons.gauge },
   { label: 'Compare Reports', href: '/app/compare-reports', icon: icons.compare },
   { label: 'Community Intelligence', href: '/app/community-intelligence', icon: icons.community },
 ]
