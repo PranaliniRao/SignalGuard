@@ -14,11 +14,19 @@ import time
 import uuid
 
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 
 from orchestrator import analyze
 from services.report_service import generate_report
 
 app = Flask(__name__)
+
+CORS(app,
+     origins=["http://localhost:5173"],
+     methods=["GET", "POST", "OPTIONS"],
+     allow_headers=["Content-Type", "Authorization"],
+     supports_credentials=False,
+)
 
 UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)

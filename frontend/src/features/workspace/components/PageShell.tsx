@@ -4,7 +4,7 @@ import { Card } from '../../../components/ui'
 import { cn } from '../../../utils/cn'
 
 export function PageShell({ eyebrow, title, description, action, children, hideIntro = false }: PropsWithChildren<{ eyebrow?: string; title: string; description: string; action?: ReactNode; hideIntro?: boolean }>) {
-  return <motion.section initial={{ opacity: 0, y: 12, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: .42 }}>
+  return <motion.section initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .24, ease: [0.22, 1, 0.36, 1] }}>
     {!hideIntro && <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="eyebrow">{eyebrow ?? 'SignalGuard workspace'}</p><h1 className="mt-2 tracking-display text-3xl font-semibold sm:text-4xl">{title}</h1><p className="mt-2 max-w-2xl text-sm leading-7 text-muted">{description}</p></div>{action}</div>}{children}
   </motion.section>
 }

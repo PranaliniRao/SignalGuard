@@ -1,6 +1,6 @@
 export type AgentInsight = { name: string; confidence: number; contribution: number; summary: string; reasoning: string; evidence: string[] }
 
-export const analysisStages = ['Uploading source', 'Reading content', 'Vision analysis', 'Language analysis', 'Emotion analysis', 'Agent collaboration', 'Judge evaluation', 'Meta judge', 'Generating report', 'Complete']
+export const analysisStages = ['Uploading', 'Vision', 'RoBERTa', 'Emotion', 'Agents', 'Judge', 'Meta Judge', 'Completed']
 
 export const agentInsights: AgentInsight[] = [
   { name: 'Intent', confidence: 91, contribution: 18, summary: 'The message directs the reader toward immediate sharing.', reasoning: 'Urgency and imperatives are concentrated in the opening and close.', evidence: ['“Share this message”', 'Time-sensitive framing'] },

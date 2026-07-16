@@ -1,5 +1,6 @@
-import { createExplainabilityModel } from '../data/explainabilityModel'
+import type { LiveAnalysisResult } from '../data/normalizeAnalysisResult'
 import { ExplainabilityCenter } from './ExplainabilityCenter'
 
-/** Reusable report slot. A future report can pass a normalized live analysis model here. */
-export function ExplainabilityPanel() { return <ExplainabilityCenter model={createExplainabilityModel()} /> }
+export function ExplainabilityPanel({ result }: { result: LiveAnalysisResult }) {
+  return <ExplainabilityCenter result={result} />
+}

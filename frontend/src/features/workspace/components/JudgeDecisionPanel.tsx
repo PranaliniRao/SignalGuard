@@ -1,3 +1,41 @@
 import { CheckCircle2, Scale } from 'lucide-react'
 import { Panel, SectionTitle } from './PageShell'
-export function JudgeDecisionPanel() { return <div className="grid gap-5 lg:grid-cols-2"><Panel><SectionTitle title="Judge" description="Decision placeholder"/><div className="flex items-start gap-3"><span className="grid size-10 place-items-center rounded-control bg-violet/12 text-violet"><Scale size={19}/></span><div><p className="text-sm font-semibold">Escalate for human review</p><p className="mt-1 text-sm leading-6 text-muted">The combined signals exceed the workspace review threshold.</p><p className="mt-3 font-mono text-[.62rem] uppercase tracking-[.12em] text-violet">Confidence · 92%</p></div></div></Panel><Panel><SectionTitle title="Meta judge" description="Agreement placeholder"/><div className="flex items-start gap-3"><span className="grid size-10 place-items-center rounded-control bg-success/10 text-success"><CheckCircle2 size={19}/></span><div><p className="text-sm font-semibold">Strong cross-signal agreement</p><p className="mt-1 text-sm leading-6 text-muted">Seven of eight placeholder lenses support the final classification.</p><p className="mt-3 font-mono text-[.62rem] uppercase tracking-[.12em] text-success">Agreement · 87%</p></div></div></Panel></div> }
+import type { LiveAnalysisResult } from '../data/normalizeAnalysisResult'
+
+export function JudgeDecisionPanel({ result }: { result: LiveAnalysisResult }) {
+  const isManip = result.judge.decision === 'manipulation'
+  const metaIsManip = result.metaJudge.decision === 'manipulation'
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-2">
+      <Panel>
+        <SectionTitle title="Judge" description="Decision aggregation layer" />
+        <div className="flex items-start gap-3">
+          <span className="grid size-10 place-items-center rounded-control bg-violet/12 text-violet"><Scale size={19} /></span>
+          <div>
+            <p className="text-sm font-semibold capitalize">{result.judge.decision.replace('_', ' ')}</p>
+            <p className="mt-1 text-sm leading-6 text-muted">{result.judge.reasoning}</p>
+            <p className="mt-3 font-mono text-[.62rem] uppercase tracking-[.12em] text-violet">
+              Confidence · {result.judge.confidence ?? '—'}%
+            </p>
+          </div>
+        </div>
+      </Panel>
+      <Panel>
+        <SectionTitle title="Meta Judge" description="Final arbitration and agreement" />
+        <div className="flex items-start gap-3">
+          <span className={`grid size-10 place-items-center rounded-control ${metaIsManip ? 'bg-danger/10 text-danger' : 'bg-success/10 text-success'}`}>
+            <CheckCircle2 size={19} />
+          </span>
+          <div>
+            <p className="text-sm font-semibold capitalize">{result.metaJudge.decision.replace('_', ' ')}</p>
+            <p className="mt-1 text-sm leading-6 text-muted">{result.metaJudge.summary}</p>
+            <p className="mt-3 font-mono text-[.62rem] uppercase tracking-[.12em] text-success">
+              Agreement · {result.metaJudge.agreement ?? '—'}%
+            </p>
+          </div>
+        </div>
+      </Panel>
+    </div>
+  )
+}
