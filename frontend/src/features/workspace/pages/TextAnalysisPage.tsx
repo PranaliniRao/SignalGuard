@@ -9,6 +9,7 @@ import { LiveAnalysisResults } from '../components/LiveAnalysisResults'
 import { PageShell, Panel, SectionTitle } from '../components/PageShell'
 import { normalizeAnalysisResult, type LiveAnalysisResult } from '../data/normalizeAnalysisResult'
 import { analysisStages } from '../data/analysisMockData'
+import { saveAnalysis } from '../../../services/sessionHistory'
 
 const example = 'Urgent: experts say this overlooked policy change will affect every household by Friday. Share this message before it is removed.'
 
@@ -37,6 +38,7 @@ export function TextAnalysisPage() {
       const response: AnalysisResponse = await apiClient.analyzeText(trimmed)
       if (!response.success) throw new Error(response.error)
       setCurrentAnalysis(response)
+      saveAnalysis(response)
       setStage(analysisStages.length - 1)
       setResult(normalizeAnalysisResult(response))
     } catch (reason) {

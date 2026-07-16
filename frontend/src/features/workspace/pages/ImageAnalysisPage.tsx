@@ -10,6 +10,8 @@ import { PageShell, Panel, SectionTitle } from '../components/PageShell'
 import { normalizeAnalysisResult, type LiveAnalysisResult } from '../data/normalizeAnalysisResult'
 import { analysisStages } from '../data/analysisMockData'
 import { recentImages } from '../data/placeholderData'
+import { saveAnalysis } from '../../../services/sessionHistory'
+
 
 export function ImageAnalysisPage() {
   const input = useRef<HTMLInputElement>(null)
@@ -35,6 +37,7 @@ export function ImageAnalysisPage() {
       const response: AnalysisResponse = await apiClient.analyzeImage(file)
       if (!response.success) throw new Error(response.error)
       setCurrentAnalysis(response)
+      saveAnalysis(response)
       setStage(analysisStages.length - 1)
       setResult(normalizeAnalysisResult(response))
     } catch (reason) {
