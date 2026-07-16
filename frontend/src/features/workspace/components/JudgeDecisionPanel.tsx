@@ -1,6 +1,7 @@
 import { CheckCircle2, Scale } from 'lucide-react'
 import { Panel, SectionTitle } from './PageShell'
 import type { LiveAnalysisResult } from '../data/normalizeAnalysisResult'
+import { formatDisplayLabel } from '../../../utils/formatDisplayLabel'
 
 export function JudgeDecisionPanel({ result }: { result: LiveAnalysisResult }) {
   const isManip = result.judge.decision === 'manipulation'
@@ -13,7 +14,7 @@ export function JudgeDecisionPanel({ result }: { result: LiveAnalysisResult }) {
         <div className="flex items-start gap-3">
           <span className="grid size-10 place-items-center rounded-control bg-violet/12 text-violet"><Scale size={19} /></span>
           <div>
-            <p className="text-sm font-semibold capitalize">{result.judge.decision.replace('_', ' ')}</p>
+            <p className="text-sm font-semibold">{formatDisplayLabel(result.judge.decision)}</p>
             <p className="mt-1 text-sm leading-6 text-muted">{result.judge.reasoning}</p>
             <p className="mt-3 font-mono text-[.62rem] uppercase tracking-[.12em] text-violet">
               Confidence · {result.judge.confidence ?? '—'}%
@@ -28,7 +29,7 @@ export function JudgeDecisionPanel({ result }: { result: LiveAnalysisResult }) {
             <CheckCircle2 size={19} />
           </span>
           <div>
-            <p className="text-sm font-semibold capitalize">{result.metaJudge.decision.replace('_', ' ')}</p>
+            <p className="text-sm font-semibold">{formatDisplayLabel(result.metaJudge.decision)}</p>
             <p className="mt-1 text-sm leading-6 text-muted">{result.metaJudge.summary}</p>
             <p className="mt-3 font-mono text-[.62rem] uppercase tracking-[.12em] text-success">
               Agreement · {result.metaJudge.agreement ?? '—'}%

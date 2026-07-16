@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { LiveAnalysisResult } from '../data/normalizeAnalysisResult'
+import { formatDisplayLabel } from '../../../utils/formatDisplayLabel'
 import { AgentNetwork } from './AgentNetwork'
 import { AIReplay } from './AIReplay'
 import { ConfidenceCharts } from './ConfidenceCharts'
@@ -19,12 +20,12 @@ function buildTimeline(result: LiveAnalysisResult): ReasoningStep[] {
   const steps: ReasoningStep[] = [
     { title: 'Input received', detail: `Source text: "${result.extractedText.slice(0, 60)}${result.extractedText.length > 60 ? '…' : ''}"`, confidence: 100 },
     ...(result.vision ? [{ title: 'Vision analysis', detail: result.vision.summary, confidence: 88 }] : []),
-    { title: 'RoBERTa', detail: `Prediction: ${result.roberta.prediction}`, confidence: result.roberta.confidence ?? 0 },
-    { title: 'Emotion detection', detail: `Primary emotion: ${result.primaryEmotion}`, confidence: result.emotionConfidence ?? 0 },
+    { title: 'RoBERTa', detail: `Prediction: ${formatDisplayLabel(result.roberta.prediction)}`, confidence: result.roberta.confidence ?? 0 },
+    { title: 'Emotion detection', detail: `Primary emotion: ${formatDisplayLabel(result.primaryEmotion)}`, confidence: result.emotionConfidence ?? 0 },
     ...result.agents.map(a => ({ title: a.name, detail: a.reasoning, confidence: a.confidence ?? 0 })),
     { title: 'Judge', detail: result.judge.reasoning, confidence: result.judge.confidence ?? 0 },
     { title: 'Meta Judge', detail: result.metaJudge.summary, confidence: result.metaJudge.confidence ?? 0 },
-    { title: 'Final decision', detail: `Decision: ${result.metaJudge.decision.replace('_', ' ')}`, confidence: result.metaJudge.confidence ?? result.judge.confidence ?? 0 },
+    { title: 'Final decision', detail: `Decision: ${formatDisplayLabel(result.metaJudge.decision)}`, confidence: result.metaJudge.confidence ?? result.judge.confidence ?? 0 },
   ]
   return steps
 }
@@ -42,10 +43,10 @@ function buildEvidence(result: LiveAnalysisResult): EvidenceGroup[] {
 
 function buildEmotions(result: LiveAnalysisResult) {
   return [
-    { label: result.primaryEmotion, value: result.emotionConfidence ?? 0 },
+    { label: formatDisplayLabel(result.primaryEmotion), value: result.emotionConfidence ?? 0 },
     ...result.agents
       .filter(a => a.key === 'emotion_exploitation' && a.confidence)
-      .map(a => ({ label: a.status, value: a.confidence ?? 0 })),
+      .map(a => ({ label: formatDisplayLabel(a.status), value: a.confidence ?? 0 })),
   ].slice(0, 6)
 }
 

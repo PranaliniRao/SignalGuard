@@ -2,6 +2,7 @@ import { HeartPulse } from 'lucide-react'
 import { motion } from 'framer-motion'
 import type { LiveAnalysisResult } from '../data/normalizeAnalysisResult'
 import { Panel, SectionTitle } from './PageShell'
+import { formatDisplayLabel } from '../../../utils/formatDisplayLabel'
 
 type EmotionEntry = { label: string; value: number }
 
@@ -17,7 +18,7 @@ export function EmotionDashboard({ result, emotions }: { result: LiveAnalysisRes
             <HeartPulse className="text-[#d8b4fe]" size={28} />
           </div>
           <div>
-            <p className="text-2xl font-semibold tracking-tight capitalize">{result.primaryEmotion}</p>
+            <p className="text-2xl font-semibold tracking-tight">{formatDisplayLabel(result.primaryEmotion)}</p>
             <p className="mt-1 font-mono text-[.62rem] uppercase tracking-[.1em] text-violet">{result.emotionConfidence ?? '—'}% primary emotion</p>
             <p className="mt-3 text-xs leading-5 text-muted">Dominant emotional signal detected in the source content.</p>
           </div>
@@ -29,7 +30,7 @@ export function EmotionDashboard({ result, emotions }: { result: LiveAnalysisRes
           {emotions.map((emotion, index) => (
             <div key={emotion.label}>
               <div className="mb-1.5 flex justify-between text-xs">
-                <span className="font-medium capitalize">{emotion.label}</span>
+                <span className="font-medium">{formatDisplayLabel(emotion.label)}</span>
                 <span className="font-mono text-muted">{emotion.value}%</span>
               </div>
               <div className="h-2.5 overflow-hidden rounded-full border border-white/[.06] bg-black/20 p-px">

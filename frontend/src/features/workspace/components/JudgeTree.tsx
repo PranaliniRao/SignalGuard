@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { Panel, SectionTitle } from './PageShell'
 import type { LiveAnalysisResult } from '../data/normalizeAnalysisResult'
+import { formatDisplayLabel } from '../../../utils/formatDisplayLabel'
 
 export function JudgeTree({ result }: { result: LiveAnalysisResult }) {
   const [open, setOpen] = useState<number[]>([0])
@@ -14,7 +15,7 @@ export function JudgeTree({ result }: { result: LiveAnalysisResult }) {
     ['Agent decisions', `${result.agents.length} specialist agents contributed weighted evidence.`],
     ['Judge evaluation', result.judge.reasoning],
     ['Meta Judge', result.metaJudge.summary],
-    ['Final decision', `${result.metaJudge.decision.replace('_', ' ')} — ${result.metaJudge.confidence ?? result.judge.confidence ?? '—'}% confidence`],
+    ['Final decision', `${formatDisplayLabel(result.metaJudge.decision)} — ${result.metaJudge.confidence ?? result.judge.confidence ?? '—'}% confidence`],
   ]
 
   return (

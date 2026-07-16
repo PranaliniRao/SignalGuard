@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import type { LiveAnalysisResult } from '../data/normalizeAnalysisResult'
 import { Panel } from './PageShell'
+import { formatDisplayLabel } from '../../../utils/formatDisplayLabel'
 
 const ICON_MAP = [BrainCircuit, HeartPulse, Target, CircleAlert, ShieldAlert, BrainCircuit, Scale, Scale]
 const SECTION_KEYS = [
@@ -75,8 +76,8 @@ export function WhyFlaggedCard({ result }: { result: LiveAnalysisResult }) {
               <div className="rounded-xl border border-violet/20 bg-[#17131d]/75 p-4 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.04)] sm:p-5">
                 <p className="max-w-3xl text-sm leading-7 text-ink">
                   This content was analysed and classified as{' '}
-                  <mark className="rounded bg-violet/20 px-1.5 py-0.5 font-medium text-ink capitalize">
-                    {(result.metaJudge.decision || result.judge.decision).replace('_', ' ')}
+                    <mark className="rounded bg-violet/20 px-1.5 py-0.5 font-medium text-ink">
+                    {formatDisplayLabel(result.metaJudge.decision || result.judge.decision)}
                   </mark>
                   {'. '}
                   {result.metaJudge.summary || result.judge.reasoning}

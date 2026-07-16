@@ -9,6 +9,7 @@ import { PageShell, Panel, SectionTitle } from '../components/PageShell'
 import { ReportActions } from '../components/ReportActions'
 import { useAnalysis } from '../../../providers/AnalysisProvider'
 import { normalizeAnalysisResult, type LiveAnalysisResult } from '../data/normalizeAnalysisResult'
+import { formatDisplayLabel } from '../../../utils/formatDisplayLabel'
 
 function riskLabel(confidence: number | null, decision: string): string {
   if (decision !== 'manipulation') return 'Low risk'
@@ -26,11 +27,11 @@ function riskScore(confidence: number | null, decision: string): number {
 
 export function AnalysisReportPage() {
   const { reportId } = useParams()
-  const { currentAnalysis } = useAnalysis()
+  const { currentAnalysis, currentAnalysisResult } = useAnalysis()
 
-  if (!currentAnalysis) return <Navigate to="/app/new-analysis" replace />
+  if (!currentAnalysis || !currentAnalysisResult) return <Navigate to="/app/new-analysis" replace />
 
-  const result: LiveAnalysisResult = normalizeAnalysisResult(currentAnalysis)
+  const result: LiveAnalysisResult = currentAnalysisResult ?? normalizeAnalysisResult(currentAnalysis)
   const decision = result.metaJudge.decision || result.judge.decision
   const confidence = result.metaJudge.confidence ?? result.judge.confidence
   const risk = riskLabel(confidence, decision)
@@ -74,12 +75,12 @@ export function AnalysisReportPage() {
           </div>
           <div>
             <p className="font-mono text-[.62rem] uppercase tracking-[.14em] text-violet">Executive summary</p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight capitalize">{decision.replace('_', ' ')}</h2>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight">{formatDisplayLabel(decision)}</h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">{result.metaJudge.summary || result.judge.reasoning}</p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {result.agents.filter(a => a.status && a.status !== 'none' && a.status !== 'no_manipulation').slice(0, 4).map(a => (
                 <div key={a.key} className="flex gap-2 rounded-control border border-subtle bg-canvas/35 p-3 text-xs leading-5">
-                  <span className="mt-0.5 shrink-0 text-violet">▸</span>{a.name}: {a.status}
+                  <span className="mt-0.5 shrink-0 text-violet">▸</span>{a.name}: {formatDisplayLabel(a.status)}
                 </div>
               ))}
             </div>
@@ -148,7 +149,7 @@ export function AnalysisReportPage() {
           <SectionTitle title="Meta Judge" description="Final arbitration" />
           <div className="space-y-3 pt-2">
             <div className="rounded-control border border-subtle bg-canvas/40 p-3">
-              <p className="text-xl font-semibold text-violet capitalize">{result.metaJudge.decision.replace('_', ' ')}</p>
+              <p className="text-xl font-semibold text-violet">{formatDisplayLabel(result.metaJudge.decision)}</p>
               <p className="text-xs text-muted">Final decision</p>
             </div>
             <div className="rounded-control border border-subtle bg-canvas/40 p-3">

@@ -9,7 +9,7 @@ import { LandingPage } from '../features/landing/pages/LandingPage'
 import { DashboardPage } from '../features/workspace/pages/DashboardPage'
 
 export const router = createBrowserRouter([
-  { element: <LandingLayout />, children: [{ path: '/', element: <LandingPage /> }] },
+  { element: <LandingLayout />, children: [{ index: true, element: <LandingPage /> }] },
   { element: <AuthLayout />, children: [
     { path: '/login', element: <LoginPage /> },
     { path: '/sign-up', element: <SignUpPage /> },
