@@ -1,0 +1,1 @@
+export function Loading({ label = 'Loading' }: { label?: string }) { return <div role="status" className="inline-flex items-center gap-2 text-sm text-muted"><span className="size-3 animate-spin rounded-full border-2 border-violet/25 border-t-violet" />{label}</div> }
