@@ -14,11 +14,21 @@ Supported output formats:
 import time
 from typing import Any, Dict
 
+from services.vision_service import (
+    as_dict, format_cue, extra_items, KNOWN_VISUAL_FACTS, KNOWN_OBSERVATIONS,
+)
+from agents.verdicts import (
+    agent_verdict, build_integrity, is_agent_available, is_manipulation_finding,
+)
+
 # ---------------------------------------------------------------------------
 # Risk classification
 # ---------------------------------------------------------------------------
 
-def _risk_level(final_decision: str, confidence: float) -> str:
+def _risk_level(final_decision: str, confidence: float, status: str = None) -> str:
+    # A failed / unverified analysis has no meaningful risk level.
+    if final_decision == "inconclusive" or status in ("error", "degraded"):
+        return "Unknown"
     if final_decision != "manipulation":
         if confidence >= 0.80:
             return "Very Low"
@@ -44,38 +54,63 @@ def _executive_summary(analysis: Dict[str, Any]) -> str:
 
     decision   = meta.get("final_decision", judge.get("decision", "unknown"))
     confidence = meta.get("confidence", judge.get("confidence", 0.0))
-    risk       = _risk_level(decision, confidence)
+    status     = meta.get("status") if "final_decision" in meta else judge.get("status")
+    risk       = _risk_level(decision, confidence, status)
 
     lines = []
 
-    if decision == "manipulation":
+    if decision == "manipulation" and status == "degraded":
+        lines.append(
+            "This content has been classified as MANIPULATIVE by a fallback "
+            "(unverified by the Meta Judge; confidence not available)."
+        )
+    elif decision == "manipulation":
         lines.append(
             f"This content has been classified as MANIPULATIVE with {confidence*100:.1f}% confidence "
             f"(risk level: {risk})."
         )
-    else:
+    elif decision == "no_manipulation":
         lines.append(
             f"This content has been classified as NON-MANIPULATIVE with {confidence*100:.1f}% confidence "
             f"(risk level: {risk})."
         )
+    else:
+        lines.append(
+            "The analysis was INCONCLUSIVE - no reliable decision could be made. "
+            "This is NOT a clean result; please retry or review the content manually."
+        )
 
-    # Primary manipulation techniques from agents
+    # Techniques come ONLY from valid agent outputs that assert a manipulation
+    # finding. Benign / neutral / "none" / unknown labels, descriptive labels
+    # (Relationship) and failed agents are never techniques or evidence.
     manip_agents = [
-        (k, v) for k, v in agents.items()
-        if v.get("label") and v["label"].lower() not in ("none", "no_manipulation", "error", "unknown", "")
+        (k, v) for k, v in agents.items() if is_manipulation_finding(k, v)
     ]
     if manip_agents:
         techniques = ", ".join(f"{v['label']} ({k})" for k, v in manip_agents[:4])
-        lines.append(f"Primary techniques detected: {techniques}.")
+        if decision == "manipulation":
+            lines.append(f"Primary techniques detected: {techniques}.")
+        else:
+            lines.append(
+                f"Agent signals not upheld by the final decision: {techniques}."
+            )
+
+    # Failed agents are reported as unavailable - never as findings.
+    unavailable = [k for k, v in agents.items() if not is_agent_available(v)]
+    if unavailable:
+        lines.append(
+            f"Unavailable agent analysis ({len(unavailable)} of {len(agents)}): "
+            f"{', '.join(k.replace('_', ' ') for k in unavailable)}. Not included in the findings."
+        )
 
     # Emotional influence
     primary_emotion = emotion_out.get("primary_emotion", "")
     if primary_emotion and primary_emotion.lower() not in ("neutral",):
         lines.append(f"Dominant emotional influence: {primary_emotion.capitalize()}.")
 
-    # Targeted vulnerabilities
+    # Targeted vulnerabilities (valid manipulation findings only)
     vuln = agents.get("vulnerability", {})
-    if vuln.get("label") and vuln["label"].lower() not in ("none", "error", "unknown"):
+    if is_manipulation_finding("vulnerability", vuln):
         lines.append(f"Targeted vulnerability: {vuln['label']}.")
 
     # Key evidence
@@ -89,10 +124,17 @@ def _executive_summary(analysis: Dict[str, Any]) -> str:
     # Conflicting agents note
     conflicting = meta.get("conflicting_agents", [])
     if conflicting:
+        resolved = " The Meta Judge resolved these conflicts." if not meta.get("status") else ""
         lines.append(
             f"Note: {len(conflicting)} signal(s) conflicted with the final decision "
-            f"({', '.join(conflicting)}). The Meta Judge resolved these conflicts."
+            f"({', '.join(conflicting)}).{resolved}"
         )
+
+    integrity = analysis.get("integrity") or build_integrity(analysis)
+    if integrity["requires_human_review"]:
+        lines.append("Human review required: this analysis is incomplete or unverified.")
+    for warning in integrity["warnings"]:
+        lines.append(f"Warning: {warning}")
 
     return "\n".join(lines)
 
@@ -129,20 +171,33 @@ def _fmt_console(analysis: Dict[str, Any]) -> str:
     a(f"  Input Type    : {input_type.upper()}")
     a(f"  Text Analyzed : {text[:200]}{'...' if len(text) > 200 else ''}")
 
+    # ── Analysis integrity (only shown when something failed / is unverified) ─
+    integrity = analysis.get("integrity") or build_integrity(analysis)
+    if integrity["warnings"] or integrity["requires_human_review"]:
+        a("\n!! ANALYSIS INTEGRITY — " + integrity["status"].upper())
+        a(_LINE)
+        if integrity["requires_human_review"]:
+            a("  Human review required: this analysis is incomplete or unverified.")
+        for warning in integrity["warnings"]:
+            a(f"  Warning: {warning}")
+
     # ── 2. Vision Analysis (image only) ──────────────────────────────────
     if input_type == "image" and vision_out:
         a("\n2. VISION ANALYSIS  (Qwen)")
         a(_LINE)
-        vf = vision_out.get("visual_facts", {})
-        po = vision_out.get("psychological_observations", {})
+        vf = as_dict(vision_out.get("visual_facts"))
+        po = as_dict(vision_out.get("psychological_observations"))
         vc = vision_out.get("confidence", vision_out.get("vision_confidence", "N/A"))
         a(f"  OCR / Scene   : {vf.get('scene_description', 'N/A')}")
-        a(f"  Objects       : {', '.join(vf.get('objects', [])) or 'none'}")
-        a(f"  Emotional Tone: {', '.join(po.get('emotional_tone', [])) or 'none'}")
-        a(f"  Urgency Cues  : {', '.join(po.get('urgency_cues', [])) or 'none'}")
-        a(f"  Fear Cues     : {', '.join(po.get('fear_cues', [])) or 'none'}")
-        a(f"  Persuasion    : {', '.join(po.get('visual_persuasion', [])) or 'none'}")
-        a(f"  Propaganda    : {', '.join(po.get('propaganda_elements', [])) or 'none'}")
+        a(f"  Objects       : {format_cue(vf.get('objects'))}")
+        a(f"  Emotional Tone: {format_cue(po.get('emotional_tone'))}")
+        a(f"  Urgency Cues  : {format_cue(po.get('urgency_cues'))}")
+        a(f"  Fear Cues     : {format_cue(po.get('fear_cues'))}")
+        a(f"  Persuasion    : {format_cue(po.get('visual_persuasion'))}")
+        a(f"  Propaganda    : {format_cue(po.get('propaganda_elements'))}")
+        # Every other cue Qwen returned (authority, scarcity, reward, social proof, ...)
+        for label, value in extra_items(po, KNOWN_OBSERVATIONS) + extra_items(vf, KNOWN_VISUAL_FACTS):
+            a(f"  {label + ' ':<14}: {value}")
         a(f"  Confidence    : {vc}")
     else:
         section_num = 2
@@ -189,8 +244,8 @@ def _fmt_console(analysis: Dict[str, Any]) -> str:
     for key, display in agent_display_names.items():
         r = agents.get(key, {})
         a(f"\n  [{display}]")
-        if "error" in r:
-            a(f"    Status    : ERROR — {r['error']}")
+        if not is_agent_available(r):
+            a("    Status    : UNAVAILABLE — analysis could not be completed; excluded from the findings")
             continue
         a(f"    Label     : {r.get('label', 'N/A')}")
         a(f"    Confidence: {r.get('confidence', 0.0)*100:.1f}%")
@@ -205,6 +260,8 @@ def _fmt_console(analysis: Dict[str, Any]) -> str:
     a("\n6. JUDGE DECISION")
     a(_LINE)
     a(f"  Decision      : {judge.get('decision', 'N/A')}")
+    if judge.get("status"):
+        a(f"  Status        : {judge['status']}")
     a(f"  Confidence    : {judge.get('confidence', 0.0)*100:.1f}%")
     j_reasoning = judge.get("reasoning", "")
     if j_reasoning:
@@ -219,8 +276,15 @@ def _fmt_console(analysis: Dict[str, Any]) -> str:
     a("\n7. META JUDGE  (Final Authority)")
     a(_LINE)
     a(f"  Final Decision    : {meta.get('final_decision', 'N/A')}")
+    if meta.get("status"):
+        a(f"  Status            : {meta['status']}")
+    if meta.get("fallback"):
+        a(f"  Fallback          : {meta['fallback']}")
     a(f"  Confidence        : {meta.get('confidence', 0.0)*100:.1f}%")
-    a(f"  Agreement Score   : {meta.get('agreement_score', 0.0):.2f}")
+    if meta.get("agreement_insufficient"):
+        a("  Agreement Score   : N/A (too few valid agent verdicts)")
+    else:
+        a(f"  Agreement Score   : {meta.get('agreement_score', 0.0):.2f}")
     conflicting = meta.get("conflicting_agents", [])
     a(f"  Conflicting Agents: {', '.join(conflicting) if conflicting else 'none'}")
     m_reasoning = meta.get("reasoning", "")
@@ -232,7 +296,7 @@ def _fmt_console(analysis: Dict[str, Any]) -> str:
     # ── 8. Overall Risk Assessment ────────────────────────────────────────
     a("\n8. OVERALL RISK ASSESSMENT")
     a(_LINE)
-    risk = _risk_level(meta.get("final_decision", ""), meta.get("confidence", 0.0))
+    risk = _risk_level(meta.get("final_decision", ""), meta.get("confidence", 0.0), meta.get("status"))
     a(f"  Risk Level    : {risk}")
 
     # ── 9. Executive Summary ──────────────────────────────────────────────
@@ -281,6 +345,8 @@ def _fmt_json(analysis: Dict[str, Any]) -> Dict[str, Any]:
                 "confidence": v.get("confidence"),
                 "reasoning":  v.get("reasoning"),
                 "evidence":   v.get("evidence", []),
+                "available":  is_agent_available(v),
+                "verdict":    agent_verdict(k, v),
             }
             for k, v in agents.items()
         },
@@ -290,6 +356,8 @@ def _fmt_json(analysis: Dict[str, Any]) -> Dict[str, Any]:
             "reasoning":  judge.get("reasoning"),
             "evidence":   judge.get("evidence", []),
             "summary":    judge.get("summary"),
+            "status":     judge.get("status", "ok"),
+            "error":      judge.get("error"),
         },
         "meta_judge": {
             "final_decision":    meta.get("final_decision"),
@@ -298,8 +366,14 @@ def _fmt_json(analysis: Dict[str, Any]) -> Dict[str, Any]:
             "conflicting_agents": meta.get("conflicting_agents", []),
             "reasoning":         meta.get("reasoning"),
             "final_summary":     meta.get("final_summary"),
+            "status":            meta.get("status", "ok"),
+            "error":             meta.get("error"),
+            "fallback":          meta.get("fallback"),
+            "requires_human_review": bool(meta.get("requires_human_review", False)),
+            "agreement_insufficient": bool(meta.get("agreement_insufficient", False)),
         },
-        "risk_level":       _risk_level(meta.get("final_decision", ""), meta.get("confidence", 0.0)),
+        "integrity":        analysis.get("integrity") or build_integrity(analysis),
+        "risk_level":       _risk_level(meta.get("final_decision", ""), meta.get("confidence", 0.0), meta.get("status")),
         "executive_summary": _executive_summary(analysis),
     }
 

@@ -32,7 +32,7 @@ function buildTimeline(result: LiveAnalysisResult): ReasoningStep[] {
 
 function buildEvidence(result: LiveAnalysisResult): EvidenceGroup[] {
   return result.agents
-    .filter(a => a.status && a.status !== 'none' && a.status !== 'no_manipulation')
+    .filter(a => a.available && a.verdict === 'manipulation')
     .map(a => ({
       title: a.name,
       items: [
@@ -45,7 +45,7 @@ function buildEmotions(result: LiveAnalysisResult) {
   return [
     { label: formatDisplayLabel(result.primaryEmotion), value: result.emotionConfidence ?? 0 },
     ...result.agents
-      .filter(a => a.key === 'emotion_exploitation' && a.confidence)
+      .filter(a => a.key === 'emotion_exploitation' && a.available && a.confidence)
       .map(a => ({ label: formatDisplayLabel(a.status), value: a.confidence ?? 0 })),
   ].slice(0, 6)
 }
@@ -55,8 +55,8 @@ function buildTechniques(result: LiveAnalysisResult) {
     title: a.name,
     definition: a.reasoning,
     confidence: a.confidence ?? 0,
-    evidence: a.status,
-    detected: a.status !== 'none' && a.status !== 'no_manipulation' && a.status !== 'Not available',
+    evidence: a.available ? a.status : 'Unavailable',
+    detected: a.available && a.verdict === 'manipulation',
   }))
 }
 
@@ -67,7 +67,7 @@ function buildAgents(result: LiveAnalysisResult) {
     contribution: a.contribution ?? 0,
     summary: a.summary,
     reasoning: a.reasoning,
-    evidence: a.status && a.status !== 'none' ? [a.status] : [],
+    evidence: a.available && a.verdict === 'manipulation' ? [a.status] : [],
   }))
 }
 

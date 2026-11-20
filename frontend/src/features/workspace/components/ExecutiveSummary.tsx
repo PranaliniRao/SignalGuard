@@ -12,8 +12,8 @@ export function ExecutiveSummary({ result }: { result: LiveAnalysisResult }) {
     <Panel className="textured-panel">
       <SectionTitle title="Executive explainability summary" description="A concise decision-ready view of the reasoning" />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-        <SummaryItem icon={ShieldAlert} label="Final decision" value={formatDisplayLabel(decision)} detail={decision === 'manipulation' ? 'Manipulation detected' : 'No manipulation'} />
-        <SummaryItem icon={Sparkles} label="Confidence" value={`${confidence}%`} detail="Meta Judge confidence" />
+        <SummaryItem icon={ShieldAlert} label="Final decision" value={formatDisplayLabel(decision)} detail={decision === 'manipulation' ? 'Manipulation detected' : decision === 'inconclusive' ? 'Inconclusive - not a clean result' : 'No manipulation'} />
+        <SummaryItem icon={Sparkles} label="Confidence" value={result.integrity.status === 'degraded' || result.integrity.status === 'inconclusive' ? 'N/A' : `${confidence}%`} detail={result.integrity.requiresHumanReview ? 'Unverified - human review required' : 'Meta Judge confidence'} />
         <SummaryItem icon={BrainCircuit} label="Top technique" value={result.technique !== 'Not available' ? formatDisplayLabel(result.technique) : 'N/A'} detail="Primary signal" />
         <SummaryItem icon={BrainCircuit} label="Influential agent" value={influential?.name ?? 'N/A'} detail={`${influential?.contribution ?? 0}% contribution`} />
         <SummaryItem icon={BrainCircuit} label="Primary emotion" value={formatDisplayLabel(result.primaryEmotion)} detail={`${result.emotionConfidence ?? '—'}% confidence`} />

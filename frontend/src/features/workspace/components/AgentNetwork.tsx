@@ -13,14 +13,14 @@ export function AgentNetwork({ agents }: { agents: Agent[] }) {
   const active = nodes.find(a => a.name === activeName) ?? nodes[0] ?? fallback
 
   return (
-    <Panel>
+    <Panel className="chart-palette">
       <SectionTitle title="Agent collaboration network" description="Hover a node to inspect its contribution and reasoning" />
       <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
         <div className="relative aspect-[1.35] overflow-hidden rounded-control border border-subtle bg-canvas/40">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full">
             {nodes.map((_, index) => {
               const [x, y] = positions[index] ?? [50, 50]
-              return <motion.line key={index} x1="50" y1="50" x2={x} y2={y} stroke="rgb(168 85 247 / .35)" strokeWidth=".5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: index * .08 }} />
+              return <motion.line key={index} x1="50" y1="50" x2={x} y2={y} stroke="rgb(var(--accent) / .35)" strokeWidth=".5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: index * .08 }} />
             })}
           </svg>
           {nodes.map((agent, index) => {
@@ -28,7 +28,7 @@ export function AgentNetwork({ agents }: { agents: Agent[] }) {
             return (
               <button onMouseEnter={() => setActiveName(agent.name)} onFocus={() => setActiveName(agent.name)} onClick={() => setActiveName(agent.name)} key={agent.name}
                 style={{ left: `${x}%`, top: `${y}%` }}
-                className={`absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border text-[.55rem] font-semibold transition ${active.name === agent.name ? 'border-violet bg-violet text-white shadow-glow' : 'border-violet/35 bg-surface text-violet hover:bg-violet/15'}`}>
+                className={`absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border text-[.55rem] font-semibold transition ${active.name === agent.name ? 'border-violet bg-violet text-forest-deep shadow-glow' : 'border-violet/35 bg-surface text-violet hover:bg-violet/15'}`}>
                 {(agent.name.split(' ')[0] ?? '').slice(0, 2)}
               </button>
             )

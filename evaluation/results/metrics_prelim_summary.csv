@@ -1,0 +1,2 @@
+eval,max_length,n,TN,FP,FN,TP,accuracy,precision_manipulative,recall_manipulative,f1_manipulative,macro_f1,weighted_f1,balanced_accuracy,seconds
+B2_leakfree_256,256,1718,25,208,12,1473,0.8719441210710128,0.8762641284949435,0.9919191919191919,0.9305116866708781,0.5578484359280317,0.8294284067837033,0.5496076646291238,432.7

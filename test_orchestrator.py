@@ -50,7 +50,7 @@ if __name__ == "__main__":
         print(f"  total time     : {result3['timing']['total']:.2f}s")
     except Exception as e:
         print(f"  ⚠ SKIPPED — Qwen/Vision Service offline: {e}")
-        print("  Start your Colab runtime and update QWEN_API_URL in vision_service.py to test this path.")
+        print("  Start your Colab runtime and set QWEN_BASE_URL in .env to test this path.")
 
     # ------------------------------------------------------------------
     # Test 4 : Fear / urgency manipulation

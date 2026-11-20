@@ -16,7 +16,7 @@ _EMOTION_KEYS = ["joy", "sadness", "anger", "fear", "surprise", "disgust", "neut
 
 def predict_emotion(text: str) -> dict:
     _start = time.perf_counter()
-    results = _emotion_pipeline(text)[0]
+    results = _emotion_pipeline(text, truncation=True, max_length=512)[0]
     _elapsed = time.perf_counter() - _start
 
     all_emotions = {key: 0.0 for key in _EMOTION_KEYS}

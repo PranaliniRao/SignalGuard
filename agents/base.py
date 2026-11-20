@@ -1,7 +1,15 @@
 import json
 import abc
 from typing import Dict, Any, List
-from services.llm_service import call_llm
+from services.llm_service import call_llm, redact
+
+def _to_float(value: Any, default: float = 0.0) -> float:
+    """Lenient number parsing: a bad confidence must not discard a valid label."""
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
 
 class BaseAgent(abc.ABC):
     """
@@ -63,20 +71,32 @@ class BaseAgent(abc.ABC):
 
         try:
             data = json.loads(cleaned)
+            if not isinstance(data, dict):
+                raise ValueError("response is not a JSON object")
             standard_response["label"] = str(data.get("label", "None"))
-            standard_response["confidence"] = float(data.get("confidence", 0.0))
+            standard_response["confidence"] = _to_float(data.get("confidence", 0.0))
             standard_response["reasoning"] = str(data.get("reasoning", ""))
-            
+
             evidence = data.get("evidence", [])
             if isinstance(evidence, list):
                 standard_response["evidence"] = [str(item) for item in evidence]
             elif isinstance(evidence, str):
                 standard_response["evidence"] = [evidence]
-                
-            standard_response["risk_contribution"] = float(data.get("risk_contribution", 0.0))
+
+            standard_response["risk_contribution"] = _to_float(data.get("risk_contribution", 0.0))
         except (json.JSONDecodeError, ValueError, TypeError) as e:
-            standard_response["reasoning"] = f"Parsing error: {str(e)}. Raw response: {response_text}"
-            
+            # The raw model output and the parser error go to the backend log only;
+            # the result carries a safe message (never the raw response).
+            print(f"[{self.agent_name}] Response parse error: {type(e).__name__}: {e} | "
+                  f"raw response: {redact(response_text)[:500]!r}")
+            standard_response["label"] = "Unknown"
+            standard_response["confidence"] = 0.0
+            standard_response["evidence"] = []
+            standard_response["risk_contribution"] = 0.0
+            standard_response["reasoning"] = "The analysis model returned a response that could not be parsed."
+            standard_response["status"] = "error"
+            standard_response["error"] = "The analysis model returned a response that could not be parsed."
+
         return standard_response
 
     def analyze(self, text: str, **kwargs) -> Dict[str, Any]:

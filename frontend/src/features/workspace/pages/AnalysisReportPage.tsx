@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom'
 import { Button, Badge } from '../../../components/ui'
 import { AgentInsightCard } from '../components/AgentInsightCard'
 import { BarChart, Donut, TrendChart } from '../components/ChartPrimitives'
+import { AnalysisWarnings } from '../components/AnalysisWarnings'
 import { ExplainabilityPanel } from '../components/ExplainabilityPanel'
 import { JudgeDecisionPanel } from '../components/JudgeDecisionPanel'
 import { PageShell, Panel, SectionTitle } from '../components/PageShell'
@@ -12,6 +13,7 @@ import { normalizeAnalysisResult, type LiveAnalysisResult } from '../data/normal
 import { formatDisplayLabel } from '../../../utils/formatDisplayLabel'
 
 function riskLabel(confidence: number | null, decision: string): string {
+  if (decision === 'inconclusive') return 'Unknown risk'
   if (decision !== 'manipulation') return 'Low risk'
   if (!confidence) return 'Unknown risk'
   if (confidence >= 90) return 'Very high risk'
@@ -21,6 +23,7 @@ function riskLabel(confidence: number | null, decision: string): string {
 }
 
 function riskScore(confidence: number | null, decision: string): number {
+  if (decision === 'inconclusive') return 0
   if (decision !== 'manipulation') return Math.round((confidence ?? 20) * 0.3)
   return confidence ?? 50
 }
@@ -37,6 +40,8 @@ export function AnalysisReportPage() {
   const risk = riskLabel(confidence, decision)
   const score = riskScore(confidence, decision)
   const isManipulation = decision === 'manipulation'
+  const isInconclusive = decision === 'inconclusive'
+  const isDegraded = result.metaJudge.status === 'degraded'
 
   const agentCards = result.agents.map(a => ({
     name: a.name,
@@ -44,7 +49,7 @@ export function AnalysisReportPage() {
     contribution: a.contribution ?? 0,
     summary: a.summary,
     reasoning: a.reasoning,
-    evidence: a.status && a.status !== 'none' ? [a.status] : [],
+    evidence: a.available && a.verdict === 'manipulation' ? [a.status] : [],
   }))
 
   const rawEmo = (currentAnalysis.analysis as Record<string, unknown>)
@@ -68,8 +73,8 @@ export function AnalysisReportPage() {
           <div className="flex flex-col items-center justify-center rounded-panel border border-violet/20 bg-canvas/40 p-7 text-center">
             <Donut value={score} label="risk score" />
             <p className="mt-4 text-lg font-semibold">{risk}</p>
-            <Badge className={`mt-2 ${isManipulation ? 'border-danger/30 bg-danger/10 text-danger' : 'border-success/30 bg-success/10 text-success'}`}>
-              {isManipulation ? 'Human review advised' : 'No manipulation detected'}
+            <Badge className={`mt-2 ${isInconclusive || isDegraded ? 'border-warning/30 bg-warning/10 text-warning' : isManipulation ? 'border-danger/30 bg-danger/10 text-danger' : 'border-success/30 bg-success/10 text-success'}`}>
+              {isInconclusive ? 'Analysis inconclusive' : isDegraded ? 'Unverified - human review required' : isManipulation ? 'Human review advised' : 'No manipulation detected'}
             </Badge>
             <p className="mt-5 font-mono text-[.62rem] uppercase tracking-[.12em] text-muted">Confidence · {confidence ?? '—'}%</p>
           </div>
@@ -78,7 +83,7 @@ export function AnalysisReportPage() {
             <h2 className="mt-3 text-2xl font-semibold tracking-tight">{formatDisplayLabel(decision)}</h2>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-muted">{result.metaJudge.summary || result.judge.reasoning}</p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {result.agents.filter(a => a.status && a.status !== 'none' && a.status !== 'no_manipulation').slice(0, 4).map(a => (
+              {result.agents.filter(a => a.available && a.verdict === 'manipulation').slice(0, 4).map(a => (
                 <div key={a.key} className="flex gap-2 rounded-control border border-subtle bg-canvas/35 p-3 text-xs leading-5">
                   <span className="mt-0.5 shrink-0 text-violet">▸</span>{a.name}: {formatDisplayLabel(a.status)}
                 </div>
@@ -92,6 +97,8 @@ export function AnalysisReportPage() {
         </div>
       </Panel>
 
+      <div className="mt-5"><AnalysisWarnings result={result} /></div>
+
       <div className="mt-5"><ReportActions result={result} /></div>
 
       {/* Charts */}
@@ -103,7 +110,7 @@ export function AnalysisReportPage() {
             {result.agents.slice(0, 3).map(a => <span key={a.key}>{a.name.split(' ')[0]}</span>)}
           </div>
         </Panel>
-        <Panel>
+        <Panel className="chart-palette">
           <SectionTitle title="Emotion distribution" description="Primary emotion signals" />
           <div className="grid grid-cols-2 gap-3 pt-2">
             {emotionEntries.map(([name, value]) => (

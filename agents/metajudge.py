@@ -1,33 +1,20 @@
 import json
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 from .base import BaseAgent
+from .judge import INCONCLUSIVE
 from .prompts import META_JUDGE_SYSTEM_PROMPT, META_JUDGE_USER_PROMPT
-
-# Labels that specialized agents use to signal manipulation is present
-_MANIPULATION_LABELS = {
-    "persuasion", "dependency creation", "emotional coercion", "fear induction",
-    "financial manipulation", "social isolation",          # intent
-    "loneliness", "fear", "insecurity", "low self esteem",
-    "need for approval", "fomo", "grief", "guilt",         # vulnerability
-    "anger", "shame", "hope", "empathy", "pride",          # emotion exploitation
-    "guilt tripping", "gaslighting", "authority bias", "scarcity",
-    "reciprocity", "social proof", "emotional blackmail", "urgency tactics",  # strategy
-    "suspicious / adversarial",                            # context
-    "money", "control", "attention", "dependency",
-    "information", "obedience",                            # motive
-    "authority bias", "confirmation bias", "scarcity bias",
-    "reciprocity bias", "bandwagon effect",                # bias
-    "manipulation",                                        # judge / roberta
-}
-
-_BENIGN_LABELS = {"none", "no_manipulation", "formal / standard communication",
-                  "genuine concern", "support message", "humour", "sarcasm",
-                  "romantic conversation", "parent-child conversation",
-                  "peer / friend", "unknown"}
+from .verdicts import (
+    BENIGN_LABELS as _BENIGN_LABELS,
+    MANIPULATION,
+    MANIPULATION_LABELS as _MANIPULATION_LABELS,
+    MIN_VALID_AGENT_VERDICTS,
+    agent_verdict,
+    normalize_verdict,
+)
 
 
 def _is_manipulative_label(label: str) -> bool:
-    return label.lower().strip() in _MANIPULATION_LABELS
+    return normalize_verdict(label) == MANIPULATION
 
 
 class MetaJudgeAgent(BaseAgent):
@@ -52,55 +39,191 @@ class MetaJudgeAgent(BaseAgent):
     # Pre-LLM conflict detection (deterministic, fast)
     # ------------------------------------------------------------------
 
-    def _compute_agreement(self, analysis: Dict[str, Any]) -> Dict[str, Any]:
+    def _compute_agreement(
+        self, analysis: Dict[str, Any], final_manipulative: Optional[bool] = None
+    ) -> Dict[str, Any]:
         """
-        Deterministically compute:
-        - signals: list of (source_name, is_manipulative)
-        - agreement_score: fraction of signals that agree with the majority
-        - conflicting_agents: names of sources that disagree with the majority
+        Deterministically compute agreement between the *valid* verdicts.
+
+        Sources that cast a vote: RoBERTa, the Emotion classifier (weak signal),
+        the Judge (only if it produced a decision) and every specialist agent that
+        responded with a recognised verdict. Failed / unavailable agents,
+        unrecognised labels and the descriptive Relationship agent abstain - they
+        are never counted as benign votes or as conflicts. Equivalent labels
+        ("none", "no_manipulation", "Non-Manipulative" ...) are normalised first.
+
+        final_manipulative: agreement is measured against this final decision; when
+        None it is measured against the majority.
+
+        Returns agreement_score, conflicting_agents, majority ("manipulation" |
+        "benign" | "tie"), majority_manipulative (strict majority only), vote counts,
+        valid_signals, valid_agents and insufficient (too few valid agent verdicts).
         """
         signals: List[tuple[str, bool]] = []
 
-        # RoBERTa
-        roberta = analysis.get("roberta_output", {})
-        if roberta.get("label"):
-            signals.append(("RoBERTa", _is_manipulative_label(roberta["label"])))
+        # RoBERTa — prefer the explicit boolean flag, else normalise the label.
+        roberta = analysis.get("roberta_output") or {}
+        if isinstance(roberta.get("is_manipulative"), bool):
+            signals.append(("RoBERTa", roberta["is_manipulative"]))
+        elif roberta.get("label"):
+            verdict = normalize_verdict(roberta["label"])
+            if verdict:
+                signals.append(("RoBERTa", verdict == MANIPULATION))
 
         # Emotion — treat non-neutral primary emotion as a weak manipulation signal
-        emotion = analysis.get("emotion_output", {})
-        primary = emotion.get("primary_emotion", "neutral")
+        emotion = analysis.get("emotion_output") or {}
+        primary = str(emotion.get("primary_emotion") or "neutral")
         signals.append(("Emotion", primary.lower() not in ("neutral", "joy", "surprise")))
 
-        # Judge
-        judge = analysis.get("judge", {})
-        if judge.get("decision"):
-            signals.append(("Judge", _is_manipulative_label(judge["decision"])))
+        # Judge — a failed / inconclusive Judge casts no vote.
+        judge = analysis.get("judge") or {}
+        if judge.get("decision") and judge.get("status") != "error":
+            verdict = normalize_verdict(judge["decision"])
+            if verdict:
+                signals.append(("Judge", verdict == MANIPULATION))
 
-        # Specialized agents
-        for agent_key, agent_result in analysis.get("agents", {}).items():
-            label = agent_result.get("label", "")
-            if label and label.lower() not in ("error", "unknown", ""):
-                signals.append((agent_key, _is_manipulative_label(label)))
-
-        if not signals:
-            return {"agreement_score": 0.0, "conflicting_agents": [], "majority_manipulative": False}
+        # Specialist agents — only valid verdicts vote.
+        valid_agents = 0
+        for agent_key, agent_result in (analysis.get("agents") or {}).items():
+            verdict = agent_verdict(agent_key, agent_result)
+            if verdict:
+                valid_agents += 1
+                signals.append((agent_key, verdict == MANIPULATION))
 
         manip_count = sum(1 for _, v in signals if v)
         benign_count = len(signals) - manip_count
-        majority_manipulative = manip_count >= benign_count
+        if manip_count > benign_count:
+            majority = "manipulation"
+        elif benign_count > manip_count:
+            majority = "benign"
+        else:
+            majority = "tie"
 
-        majority_count = max(manip_count, benign_count)
-        agreement_score = round(majority_count / len(signals), 3)
+        insufficient = valid_agents < MIN_VALID_AGENT_VERDICTS
+        result = {
+            "agreement_score": 0.0,
+            "conflicting_agents": [],
+            "majority": majority,
+            "majority_manipulative": majority == "manipulation",
+            "manipulation_votes": manip_count,
+            "benign_votes": benign_count,
+            "valid_signals": len(signals),
+            "valid_agents": valid_agents,
+            "insufficient": insufficient,
+        }
+        if insufficient or not signals:
+            return result
 
-        conflicting_agents = [
-            name for name, is_manip in signals
-            if is_manip != majority_manipulative
-        ]
+        if final_manipulative is None:
+            reference = {"manipulation": True, "benign": False}.get(majority)
+        else:
+            reference = bool(final_manipulative)
+
+        if reference is None:  # exact tie and no final decision to measure against
+            result["agreement_score"] = round(max(manip_count, benign_count) / len(signals), 3)
+            return result
+
+        result["agreement_score"] = round(sum(1 for _, v in signals if v == reference) / len(signals), 3)
+        result["conflicting_agents"] = [name for name, v in signals if v != reference]
+        return result
+
+    # ------------------------------------------------------------------
+    # Failure handling
+    # ------------------------------------------------------------------
+
+    def failure_result(self, analysis: Dict[str, Any], error: str) -> Dict[str, Any]:
+        """
+        Result used when the Meta Judge LLM step failed or returned an invalid label.
+
+        A failure is never reported as a clean verdict. A genuine *positive*
+        finding is preserved - the Judge's own "manipulation" decision, else a
+        CLEAR manipulative majority of the valid signals - and flagged
+        status="degraded" (unverified, confidence unavailable).
+        Otherwise the result is "inconclusive" (status="error"): an exact tie, a
+        benign majority, or too few valid agent verdicts all end here.
+        Every failure result sets requires_human_review=True.
+
+        ``error`` must already be a SAFE message (see services.llm_service.public_error).
+        """
+        error = str(error)[:300]
+
+        try:
+            pre = self._compute_agreement(analysis)
+        except Exception:
+            pre = {
+                "agreement_score": 0.0, "conflicting_agents": [], "majority": "tie",
+                "majority_manipulative": False, "manipulation_votes": 0, "benign_votes": 0,
+                "valid_signals": 0, "valid_agents": 0, "insufficient": True,
+            }
+
+        judge = analysis.get("judge") or {}
+        judge_positive = (
+            isinstance(judge, dict)
+            and judge.get("status") != "error"
+            and normalize_verdict(judge.get("decision")) == MANIPULATION
+        )
+        clear_majority = pre["majority"] == "manipulation" and not pre["insufficient"]
+
+        if judge_positive or clear_majority:
+            source = "judge" if judge_positive else "majority_vote"
+            try:
+                agree = self._compute_agreement(analysis, True)
+            except Exception:
+                agree = pre
+            return {
+                "final_decision": "manipulation",
+                "confidence": 0.0,
+                "agreement_score": agree["agreement_score"],
+                "conflicting_agents": agree["conflicting_agents"],
+                "reasoning": (
+                    f"Meta Judge unavailable ({error}). Fell back to {source}; "
+                    "this result was not verified by the Meta Judge. Human review required."
+                ),
+                "final_summary": (
+                    f"Meta Judge unavailable - fell back to {source}: manipulation "
+                    "(unverified, confidence not available). Human review required."
+                ),
+                "status": "degraded",
+                "error": error,
+                "fallback": source,
+                "requires_human_review": True,
+                "valid_signals": agree["valid_signals"],
+                "agreement_insufficient": agree["insufficient"],
+            }
+
+        fallback = None
+        agreement_score = 0.0
+        if pre["insufficient"]:
+            note = "Too few valid agent verdicts were available for a fallback vote."
+        elif pre["majority"] == "tie":
+            fallback = "tie"
+            agreement_score = pre["agreement_score"]
+            note = (
+                f"The fallback vote was an exact tie ({pre['manipulation_votes']} manipulation vs "
+                f"{pre['benign_votes']} benign signals), so no verdict can be given."
+            )
+        else:
+            note = (
+                "The fallback vote favoured no manipulation, but a failed analysis is "
+                "never reported as a clean result."
+            )
 
         return {
+            "final_decision": INCONCLUSIVE,
+            "confidence": 0.0,
             "agreement_score": agreement_score,
-            "conflicting_agents": conflicting_agents,
-            "majority_manipulative": majority_manipulative,
+            "conflicting_agents": [],
+            "reasoning": f"Meta Judge could not produce a final decision ({error}). {note} Human review required.",
+            "final_summary": (
+                "Meta Judge analysis inconclusive - no final decision could be made. "
+                "This is NOT a clean result. Human review required."
+            ),
+            "status": "error",
+            "error": error,
+            "fallback": fallback,
+            "requires_human_review": True,
+            "valid_signals": pre["valid_signals"],
+            "agreement_insufficient": pre["insufficient"],
         }
 
     # ------------------------------------------------------------------
@@ -115,8 +238,6 @@ class MetaJudgeAgent(BaseAgent):
         if not isinstance(analysis, dict):
             raise TypeError("MetaJudgeAgent.analyze expects the shared analysis dictionary.")
 
-        pre = self._compute_agreement(analysis)
-
         prompt = self.build_prompt(
             text=str(analysis.get("text_analyzed", "")),
             agent_findings=json.dumps(analysis, ensure_ascii=False, indent=2, default=str),
@@ -130,22 +251,18 @@ class MetaJudgeAgent(BaseAgent):
             if attempt == 1:
                 print(f"[{self.agent_name}] JSON parse failed, retrying...")
 
-        # Fall back to deterministic majority if LLM fails
+        # Invalid response: never fall back to a clean verdict (see failure_result)
         final_label = parsed.get("label")
         if final_label not in self.get_labels():
-            final_label = "manipulation" if pre["majority_manipulative"] else "no_manipulation"
+            # Technical detail -> backend log only; the result carries a safe message.
+            print(f"[{self.agent_name}] Invalid decision label after 2 attempts: {final_label!r}")
+            return self.failure_result(analysis, "The analysis model returned an invalid response.")
 
-        llm_agreement = parsed.get("agreement_score")
-        agreement_score = (
-            float(llm_agreement) if isinstance(llm_agreement, (int, float))
-            else pre["agreement_score"]
-        )
-
-        llm_conflicting = parsed.get("conflicting_agents")
-        conflicting_agents = (
-            llm_conflicting if isinstance(llm_conflicting, list)
-            else pre["conflicting_agents"]
-        )
+        # Agreement is computed from the valid verdicts only (never taken from the
+        # LLM's self-reported numbers) and measured against the final decision.
+        pre = self._compute_agreement(analysis, final_label == "manipulation")
+        agreement_score = pre["agreement_score"]
+        conflicting_agents = pre["conflicting_agents"]
 
         return {
             "final_decision": final_label,
@@ -157,5 +274,12 @@ class MetaJudgeAgent(BaseAgent):
                 f"Meta Judge final decision: {final_label} "
                 f"({parsed.get('confidence', 0.0) * 100:.1f}% confidence, "
                 f"agreement score: {agreement_score:.2f})."
+            ) if not pre["insufficient"] else (
+                f"Meta Judge final decision: {final_label} "
+                f"({parsed.get('confidence', 0.0) * 100:.1f}% confidence, "
+                "agreement score unavailable: too few valid agent verdicts)."
             ),
+            "requires_human_review": pre["insufficient"],
+            "valid_signals": pre["valid_signals"],
+            "agreement_insufficient": pre["insufficient"],
         }

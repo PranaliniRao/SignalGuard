@@ -53,7 +53,8 @@ export function saveAnalysis(response: AnalysisSuccess): SessionHistoryEntry {
   const inputType = String(analysis.input_type || (analysis.text_analyzed ? 'text' : 'image'))
   const classification = result.metaJudge.decision || result.judge.decision
   const confidence = result.metaJudge.confidence ?? result.judge.confidence
-  const risk = confidence === null ? null : (classification === 'manipulation' ? confidence : Math.round((confidence ?? 20) * 0.3))
+  const unverified = result.metaJudge.status === 'degraded' || result.metaJudge.status === 'error'
+  const risk = confidence === null || classification === 'inconclusive' || unverified ? null : (classification === 'manipulation' ? confidence : Math.round((confidence ?? 20) * 0.3))
   const entry: SessionHistoryEntry = {
     id: `analysis-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     timestamp: new Date().toISOString(),

@@ -1,17 +1,93 @@
+/*
+ * SignalGuard design tokens — Monet "Japanese Footbridge" identity.
+ *
+ * Colours are stored as space-separated RGB channels so Tailwind can apply
+ * opacity modifiers (e.g. `bg-forest-surface/60`).  Three layers:
+ *   1. Palette   — the raw Monet colours.
+ *   2. Semantic  — roles used by the UI (canvas, surface, ink, accent ...).
+ *   3. Component — glass surfaces, motion, radius, shadow.
+ *
+ * Hierarchy: forest green is the interface colour, ivory is the text colour,
+ * sage/teal/turquoise are supporting colours, and water-lily pink is a
+ * restrained highlight (primary action, key emphasis) — never a fill colour.
+ */
 :root {
-  --canvas: 14 13 17;
-  --surface: 25 23 30;
-  --elevated: 35 32 42;
-  --ink: 245 243 250;
-  --muted: 166 160 178;
-  --cyan: 139 92 246;
-  --violet: 139 92 246;
-  --success: 78 205 146;
-  --warning: 249 184 71;
-  --danger: 244 105 105;
-  --border: 255 255 255;
+  /* ── 1. Palette ─────────────────────────────────────────────── */
+  --forest-deep: 23 44 41;       /* #172C29 */
+  --forest-surface: 32 59 53;    /* #203B35 */
+  --teal-muted: 66 109 104;      /* #426D68 */
+  --lily-pink: 217 142 171;      /* #D98EAB */
+  --lily-pink-hover: 224 158 183;
+  --sage: 145 183 160;           /* #91B7A0 */
+  --turquoise: 101 170 160;      /* #65AAA0 */
+  --chart-light: 240 191 208;    /* #F0BFD0 */
+  --chart-main: 214 95 145;      /* #D65F91 */
+  --chart-deep: 150 54 95;       /* #96365F */
+  --ivory: 241 235 221;          /* #F1EBDD */
+
+  /* Ivory alpha steps (text hierarchy) */
+  --alpha-secondary: 0.72;       /* Secondary Ivory  rgba(241,235,221,.72) */
+  --alpha-muted: 0.55;           /* Muted Text       rgba(241,235,221,.55) */
+
+  /* Borders */
+  --border-ivory-alpha: 0.16;    /* Subtle Ivory rgba(241,235,221,.16) */
+  --border-sage-alpha: 0.20;     /* Subtle Sage  rgba(145,183,160,.20) */
+
+  /* ── 2. Semantic roles (consumed by Tailwind) ───────────────── */
+  --canvas: var(--forest-deep);
+  --surface: var(--forest-surface);
+  --elevated: 40 70 63;
+  --ink: var(--ivory);
+  --accent: var(--turquoise);          /* supporting accent: icons, active states, focus */
+  --accent-soft: 214 238 228;          /* light turquoise for charts / highlights on dark */
+  --highlight: var(--lily-pink);       /* restrained highlight: primary action */
+  --success: var(--sage);
+  --warning: 226 190 118;              /* Monet yellow lily */
+  --danger: 213 121 115;               /* muted poppy — distinct from the pink highlight */
+
+  /* Legacy aliases — `violet` / `cyan` Tailwind colours predate the Monet
+     identity.  They now resolve to the accent family so no purple remains;
+     migrate usages to `accent` / `sage` when each page is redesigned. */
+  --violet: var(--accent);
+  --cyan: var(--sage);
+
+  /* ── 3. Type ────────────────────────────────────────────────── */
+  --font-display: 'Times New Roman', Times, serif;
+
+  /* ── Radius ─────────────────────────────────────────────────── */
   --radius-control: 0.75rem;
-  --radius-panel: 1.25rem;
-  --shadow-panel: 0 24px 70px rgb(0 0 0 / 0.28);
-  --shadow-glow: 0 0 0 1px rgb(139 92 246 / 0.18), 0 18px 48px rgb(139 92 246 / 0.12);
+  --radius-panel: 1.125rem;      /* 18px standard card */
+  --radius-feature: 1.5rem;      /* 24px large feature panel */
+
+  /* ── Motion ─────────────────────────────────────────────────── */
+  --duration-fast: 180ms;
+  --duration-base: 220ms;
+  --duration-slow: 250ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── Shadows (soft, forest-tinted — never pure black) ───────── */
+  --shadow-panel: 0 18px 48px rgb(7 20 18 / 0.30), 0 2px 8px rgb(7 20 18 / 0.16);
+  --shadow-feature: 0 26px 70px rgb(7 20 18 / 0.38), 0 4px 14px rgb(7 20 18 / 0.2);
+  --shadow-glow: 0 0 0 1px rgb(var(--accent) / 0.22), 0 14px 40px rgb(var(--accent) / 0.12);
+
+  /* ── Painting backdrop ──────────────────────────────────────── */
+  --backdrop-overlay-top: 0.54;       /* header zone */
+  --backdrop-overlay-mid: 0.46;       /* painting shows most here */
+  --backdrop-overlay-bottom: 0.54;
+  --backdrop-saturate: 1.18;
+  --backdrop-reading-scrim: 0.30;    /* extra darkening behind the left text column */
+  --backdrop-position: 50% 18%;       /* keeps bridge + lilies framed on wide screens */
+
+  /* ── Glass system ───────────────────────────────────────────── */
+  --glass-bg: rgb(var(--forest-deep) / 0.80);
+  --glass-border: rgb(var(--ivory) / 0.14);
+  --glass-blur: 14px;
+  --glass-saturate: 1.08;
+  --glass-radius: var(--radius-panel);
+  --glass-shadow: var(--shadow-panel), inset 0 1px 0 rgb(var(--ivory) / 0.05);
+}
+
+/* Lighter blur on small screens: backdrop-filter is the costly part on mobile GPUs. */
+@media (max-width: 767px) {
+  :root { --glass-blur: 10px; }
 }

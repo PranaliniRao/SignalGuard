@@ -1,0 +1,55 @@
+{
+ "meta": {
+  "status": "PHASE 2 TIME-BOXED RUN",
+  "budget_seconds": 125.0,
+  "total_seconds": 128.1,
+  "bootstrap_resamples": 200,
+  "model_sha256": "3e7f13d3c6b30c843c37d7f915acc4ee31b0d9018400072d3781f12af041126f",
+  "versions": {
+   "python": "3.14.3",
+   "torch": "2.10.0+cpu",
+   "transformers": "5.14.1",
+   "scikit-learn": "1.8.0",
+   "numpy": "2.4.2"
+  },
+  "device": "cpu",
+  "torch_threads": 8,
+  "dataset_info": {
+   "dataset_rows": 17950,
+   "train_rows": 14360,
+   "test_rows": 3590,
+   "dataset_sha256": "806380df0899b9203ba90e4ec7769f5c157ea2bd83d571979ef25a7e88657807",
+   "goat_sha256": "e4013b92d68bbbe4d68375cb6a68b706748e54f8e849ff4f0ad09ad12b0a8ad3",
+   "test_rows_with_text_also_in_train": 1857,
+   "leak_free_rows": 1718,
+   "goat_extra_rows_total": 5341
+  },
+  "reused_predictions": "256-token predictions from predictions_prelim.csv (same model/text/max_length)"
+ },
+ "evaluations": {
+  "1_leakfree_512": {
+   "status": "NOT RUN",
+   "role": "PRIMARY (deployed setting)",
+   "max_length": 512,
+   "reason": "time budget (125s) exhausted"
+  },
+  "2_reconstruction_256": {
+   "status": "NOT RUN",
+   "role": "verification of rebuilt split (as trained)",
+   "max_length": 256,
+   "reason": "time budget (125s) exhausted"
+  },
+  "3_contaminated_256_reused": {
+   "status": "NOT RUN",
+   "role": "context only: ~52% of rows duplicate training text",
+   "max_length": 256,
+   "reason": "depends on evaluation 2, which did not finish"
+  },
+  "4_goat101_unseen_neutral_5341_512": {
+   "status": "NOT RUN",
+   "role": "context only: single class -> specificity and false-positive rate",
+   "max_length": 512,
+   "reason": "time budget (125s) exhausted"
+  }
+ }
+}

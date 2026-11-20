@@ -1,3 +1,4 @@
 import type { HTMLAttributes } from 'react'
 import { cn } from '../../utils/cn'
-export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) { return <div className={cn('rounded-panel border border-subtle bg-surface/90 shadow-panel transition-[transform,border-color,box-shadow] duration-300 motion-reduce:transition-none', className)} {...props} /> }
+/** Standard card = the shared glass surface (see `.glass-card` in globals.css). */
+export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) { return <div className={cn('glass-card transition-[transform,border-color,box-shadow] duration-base ease-soft motion-reduce:transition-none', className)} {...props} /> }

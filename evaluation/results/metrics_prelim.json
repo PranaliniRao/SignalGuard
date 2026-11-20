@@ -1,0 +1,101 @@
+{
+ "meta": {
+  "model_dir": "ai_models/roberta",
+  "model_sha256": "3e7f13d3c6b30c843c37d7f915acc4ee31b0d9018400072d3781f12af041126f",
+  "versions": {
+   "python": "3.14.3",
+   "torch": "2.10.0+cpu",
+   "transformers": "5.14.1",
+   "scikit-learn": "1.8.0",
+   "numpy": "2.4.2"
+  },
+  "device": "cpu",
+  "torch_threads": 8,
+  "seed": 42,
+  "bootstrap_resamples": 2000,
+  "split": "train_test_split(test_size=0.2, random_state=42, stratify=label) on THE_DATASET.csv row indices",
+  "dataset_info": {
+   "dataset_rows": 17950,
+   "train_rows": 14360,
+   "test_rows": 3590,
+   "dataset_sha256": "806380df0899b9203ba90e4ec7769f5c157ea2bd83d571979ef25a7e88657807",
+   "goat_sha256": "e4013b92d68bbbe4d68375cb6a68b706748e54f8e849ff4f0ad09ad12b0a8ad3",
+   "test_rows_with_text_also_in_train": 1857,
+   "leak_free_rows": 1718,
+   "goat_extra_rows_total": 5341
+  },
+  "positive_class": "manipulative (label 1)",
+  "status": "PRELIMINARY (subset of evaluations: B2_leakfree_256)",
+  "reconstruction_verified": "not run",
+  "total_seconds": 436.3
+ },
+ "evaluations": {
+  "B2_leakfree_256": {
+   "role": "sensitivity (as trained)",
+   "set": "leak_free_unique",
+   "max_length": 256,
+   "seconds": 432.7,
+   "metrics": {
+    "n": 1718,
+    "n_neutral(0)": 233,
+    "n_manipulative(1)": 1485,
+    "confusion_matrix_rows_true_cols_pred_[0,1]": [
+     [
+      25,
+      208
+     ],
+     [
+      12,
+      1473
+     ]
+    ],
+    "TN": 25,
+    "FP": 208,
+    "FN": 12,
+    "TP": 1473,
+    "correct": 1498,
+    "accuracy": 0.8719441210710128,
+    "binary_manipulative": {
+     "precision": 0.8762641284949435,
+     "recall": 0.9919191919191919,
+     "f1": 0.9305116866708781
+    },
+    "neutral_class": {
+     "precision": 0.6756756756756757,
+     "recall": 0.1072961373390558,
+     "f1": 0.1851851851851852,
+     "specificity_of_manipulative": 0.1072961373390558
+    },
+    "macro_avg": {
+     "precision": 0.7759699020853096,
+     "recall": 0.5496076646291238,
+     "f1": 0.5578484359280317
+    },
+    "weighted_avg": {
+     "precision": 0.8490597574199207,
+     "recall": 0.8719441210710128,
+     "f1": 0.8294284067837033
+    },
+    "balanced_accuracy": 0.5496076646291238
+   },
+   "ci95_bootstrap": {
+    "accuracy": [
+     0.8562281722933643,
+     0.8876600698486612
+    ],
+    "precision": [
+     0.8602850489528311,
+     0.891669887039239
+    ],
+    "recall": [
+     0.9872219500722343,
+     0.99598668914206
+    ],
+    "f1": [
+     0.9214115887163369,
+     0.9397752778876508
+    ]
+   }
+  }
+ }
+}

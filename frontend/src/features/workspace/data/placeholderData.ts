@@ -10,10 +10,10 @@ export const analyses: Analysis[] = [
 
 export const trend = [36, 42, 34, 55, 47, 69, 58, 74, 64, 81, 72, 88]
 export const categories = [
-  { label: 'Emotional framing', value: 42, color: '#8b5cf6' },
-  { label: 'Selective context', value: 27, color: '#b18cff' },
-  { label: 'Synthetic media', value: 19, color: '#f9b847' },
-  { label: 'Other', value: 12, color: '#686174' },
+  { label: 'Emotional framing', value: 42, color: 'rgb(var(--chart-main))' },
+  { label: 'Selective context', value: 27, color: 'rgb(var(--chart-light))' },
+  { label: 'Synthetic media', value: 19, color: 'rgb(var(--chart-deep))' },
+  { label: 'Other', value: 12, color: 'rgb(var(--chart-main))' },
 ]
 
 export const activities = [

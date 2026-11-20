@@ -3,6 +3,9 @@ from typing import List, Dict, Any
 from .base import BaseAgent
 from .prompts import JUDGE_SYSTEM_PROMPT, JUDGE_USER_PROMPT
 
+# Decision used when the Judge / Meta Judge could not produce a valid verdict.
+INCONCLUSIVE = "inconclusive"
+
 class JudgeAgent(BaseAgent):
     """
     JudgeAgent combines evidence from all specialty reasoning agents and calculates
@@ -21,6 +24,25 @@ class JudgeAgent(BaseAgent):
             "manipulation",
             "no_manipulation"
         ]
+
+    @staticmethod
+    def failure_result(error: str) -> Dict[str, Any]:
+        """Result used when the Judge could not produce a valid decision.
+
+        The decision is "inconclusive" (never "no_manipulation") so a failed
+        analysis cannot be mistaken for clean content.  Same keys as a normal
+        result, plus ``status`` and ``error``.
+        """
+        error = str(error)[:300]
+        return {
+            "decision": INCONCLUSIVE,
+            "confidence": 0.0,
+            "reasoning": f"Judge could not produce a decision: {error}",
+            "evidence": [],
+            "summary": "Judge analysis inconclusive - no decision could be made. This is NOT a clean result.",
+            "status": "error",
+            "error": error,
+        }
 
     def analyze(self, analysis: Dict[str, Any]) -> Dict[str, Any]:
         """Produce one decision from the already-completed shared analysis.
@@ -43,6 +65,12 @@ class JudgeAgent(BaseAgent):
                 break
             if attempt == 1:
                 print(f"[{self.agent_name}] JSON parse failed, retrying...")
+
+        # Two attempts without a valid label: report inconclusive, never a default verdict.
+        if parsed.get("label") not in self.get_labels():
+            # Technical detail -> backend log only; the result carries a safe message.
+            print(f"[{self.agent_name}] Invalid decision label after 2 attempts: {parsed.get('label')!r}")
+            return self.failure_result("The analysis model returned an invalid response.")
 
         return {
             "decision": parsed.get("label", "no_manipulation"),

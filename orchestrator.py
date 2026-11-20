@@ -22,7 +22,10 @@ NOT YET IMPLEMENTED:
 import os
 import time
 
-from services.vision_service import analyze_image
+from services.vision_service import (
+    analyze_image, VisionServiceError, as_dict, format_cue, extra_items,
+    KNOWN_VISUAL_FACTS, KNOWN_OBSERVATIONS,
+)
 from services.roberta_service import predict_manipulation
 from services.emotion_service import predict_emotion
 
@@ -36,14 +39,14 @@ from agents.bias import BiasAgent
 from agents.relationship import RelationshipAgent
 from agents.judge import JudgeAgent
 from agents.metajudge import MetaJudgeAgent
+from agents.verdicts import agent_verdict, build_integrity
+from services.llm_service import public_error, error_detail
 
 # ---------------------------------------------------------------------------
-# Qwen Vision endpoint — update on every Colab restart
+# Qwen Vision endpoint — set QWEN_BASE_URL in .env (see vision_service.py)
 # Qwen is called ONCE per image via /analyze-image (vision_service.py).
 # No other component calls Qwen directly.
 # ---------------------------------------------------------------------------
-
-QWEN_BASE_URL = "https://doorbell-veto-neurotic.ngrok-free.dev"
 
 # ---------------------------------------------------------------------------
 # Agent registry — order defines execution sequence
@@ -119,20 +122,46 @@ Emotion: {emotion['primary_emotion']} ({emotion['confidence'] * 100:.1f}% confid
 All Emotions: {', '.join(f"{k}: {v*100:.1f}%" for k, v in emotion['all_emotions'].items())}"""
 
     if vision:
-        vf = vision.get("visual_facts", {})
-        po = vision.get("psychological_observations", {})
+        vf = as_dict(vision.get("visual_facts"))
+        po = as_dict(vision.get("psychological_observations"))
+        scene = vf.get("scene_description")
         context += f"""
 
 Vision Analysis (Qwen):
-  Scene        : {vf.get('scene_description', 'N/A')}
-  Objects      : {', '.join(vf.get('objects', [])) or 'none'}
-  Emotional Tone: {', '.join(po.get('emotional_tone', [])) or 'none'}
-  Urgency Cues : {', '.join(po.get('urgency_cues', [])) or 'none'}
-  Fear Cues    : {', '.join(po.get('fear_cues', [])) or 'none'}
-  Persuasion   : {', '.join(po.get('visual_persuasion', [])) or 'none'}
-  Propaganda   : {', '.join(po.get('propaganda_elements', [])) or 'none'}"""
+  Scene        : {scene if isinstance(scene, str) and scene.strip() else 'N/A'}
+  Objects      : {format_cue(vf.get('objects'))}
+  Emotional Tone: {format_cue(po.get('emotional_tone'))}
+  Urgency Cues : {format_cue(po.get('urgency_cues'))}
+  Fear Cues    : {format_cue(po.get('fear_cues'))}
+  Persuasion   : {format_cue(po.get('visual_persuasion'))}
+  Propaganda   : {format_cue(po.get('propaganda_elements'))}"""
+        # Every other cue Qwen returned (authority, scarcity, reward, social proof, ...)
+        for label, value in extra_items(po, KNOWN_OBSERVATIONS) + extra_items(vf, KNOWN_VISUAL_FACTS):
+            context += f"\n  {label}: {value}"
+        if vision.get("confidence") is not None:
+            context += f"\n  Vision Confidence: {format_cue(vision.get('confidence'))}"
 
     return context
+
+
+def _unavailable_agent(agent_name: str, message: str) -> dict:
+    """
+    Result for an agent whose analysis could not be obtained. ``message`` must be
+    a SAFE public message. The agent is explicitly marked unavailable so reports
+    and the UI never treat it as a finding or as evidence.
+    """
+    return {
+        "agent_name": agent_name,
+        "available": False,
+        "status": "error",
+        "error": message,
+        "label": "error",
+        "verdict": None,
+        "confidence": 0.0,
+        "reasoning": f"Analysis unavailable: {message}",
+        "evidence": [],
+        "risk_contribution": 0.0,
+    }
 
 
 def _run_agents(analysis: dict) -> tuple[dict, float]:
@@ -162,20 +191,20 @@ def _run_agents(analysis: dict) -> tuple[dict, float]:
         try:
             result = agent.analyze(context)
             elapsed = time.perf_counter() - t
-            print(f"\u2713 Complete ({elapsed:.3f}s)  label: {result.get('label')}  conf: {result.get('confidence', 0.0)*100:.1f}%")
-            results[key] = result
+            if result.get("status") == "error":
+                # Unparsable model reply: unavailable, not a finding.
+                print(f"\u2717 Unavailable ({elapsed:.3f}s) \u2014 {result.get('error')}")
+                results[key] = _unavailable_agent(agent.agent_name, result.get("error") or public_error(None))
+            else:
+                print(f"\u2713 Complete ({elapsed:.3f}s)  label: {result.get('label')}  conf: {result.get('confidence', 0.0)*100:.1f}%")
+                result["available"] = True
+                result["verdict"] = agent_verdict(key, result)
+                results[key] = result
         except Exception as e:
             elapsed = time.perf_counter() - t
-            print(f"\u2717 Failed  ({elapsed:.3f}s) \u2014 {e}")
-            results[key] = {
-                "agent_name": agent.agent_name,
-                "error": str(e),
-                "label": "error",
-                "confidence": 0.0,
-                "reasoning": f"Agent raised an exception: {e}",
-                "evidence": [],
-                "risk_contribution": 0.0,
-            }
+            # Technical detail -> backend log only; the result carries a safe message.
+            print(f"\u2717 Failed  ({elapsed:.3f}s) \u2014 {error_detail(e)}")
+            results[key] = _unavailable_agent(agent.agent_name, public_error(e))
         print()
 
     total_agent_time = time.perf_counter() - agents_start
@@ -195,17 +224,16 @@ def _run_judge(analysis: dict) -> tuple[dict, float]:
     try:
         result = _JUDGE_AGENT.analyze(analysis)
         elapsed = time.perf_counter() - started
-        print(f"✓ Complete ({elapsed:.3f}s)  decision: {result['decision']}  conf: {result['confidence'] * 100:.1f}%")
+        if result.get("status") == "error":
+            print(f"✗ Inconclusive ({elapsed:.3f}s) — {result.get('error')}")
+        else:
+            print(f"✓ Complete ({elapsed:.3f}s)  decision: {result['decision']}  conf: {result['confidence'] * 100:.1f}%")
     except Exception as e:
         elapsed = time.perf_counter() - started
-        print(f"✗ Failed  ({elapsed:.3f}s) — {e}")
-        result = {
-            "decision": "no_manipulation",
-            "confidence": 0.0,
-            "reasoning": f"Judge raised an exception: {e}",
-            "evidence": [],
-            "summary": "Judge could not produce a decision.",
-        }
+        print(f"✗ Failed  ({elapsed:.3f}s) — {error_detail(e)}")
+        # A failed Judge is "inconclusive", never a clean "no_manipulation".
+        # Only the safe public message is stored in the result.
+        result = _JUDGE_AGENT.failure_result(public_error(e))
 
     print()
     return result, elapsed
@@ -221,20 +249,19 @@ def _run_meta_judge(analysis: dict) -> tuple[dict, float]:
     try:
         result = _META_JUDGE_AGENT.analyze(analysis)
         elapsed = time.perf_counter() - started
-        print(f"✓ Complete ({elapsed:.3f}s)  decision: {result['final_decision']}  "
-              f"conf: {result['confidence'] * 100:.1f}%  "
-              f"agreement: {result['agreement_score']:.2f}")
+        if result.get("status") in ("error", "degraded"):
+            print(f"✗ {result['status'].capitalize()} ({elapsed:.3f}s)  decision: {result['final_decision']} — {result.get('error')}")
+        else:
+            print(f"✓ Complete ({elapsed:.3f}s)  decision: {result['final_decision']}  "
+                  f"conf: {result['confidence'] * 100:.1f}%  "
+                  f"agreement: {result['agreement_score']:.2f}")
     except Exception as e:
         elapsed = time.perf_counter() - started
-        print(f"✗ Failed  ({elapsed:.3f}s) — {e}")
-        result = {
-            "final_decision": analysis.get("judge", {}).get("decision", "no_manipulation"),
-            "confidence": 0.0,
-            "agreement_score": 0.0,
-            "conflicting_agents": [],
-            "reasoning": f"Meta Judge raised an exception: {e}",
-            "final_summary": "Meta Judge could not produce a decision.",
-        }
+        print(f"✗ Failed  ({elapsed:.3f}s) — {error_detail(e)}")
+        # Never fall back to a clean verdict: genuine positives are kept (degraded),
+        # everything else (tie, benign majority, too few verdicts) is "inconclusive".
+        # Only the safe public message is stored in the result.
+        result = _META_JUDGE_AGENT.failure_result(analysis, public_error(e))
 
     print()
     return result, elapsed
@@ -288,10 +315,14 @@ def analyze(input_value: str) -> dict:
 
         text_to_analyze = _extract_text_from_vision(vision_output)
 
-        if text_to_analyze:
-            print(f"\u2713 Qwen response received, text extracted ({len(text_to_analyze)} chars)")
-        else:
-            print("\u26a0 Qwen response received, no text extracted \u2014 visual context will be used")
+        if not text_to_analyze:
+            # Never run RoBERTa / Emotion on empty text and report a normal-looking verdict.
+            print("\u2717 Qwen response contained no analyzable text")
+            raise VisionServiceError(
+                502, "Image analysis service returned an invalid response.",
+                "no analyzable text in Qwen response",
+            )
+        print(f"\u2713 Qwen response received, text extracted ({len(text_to_analyze)} chars)")
 
         print(f"  Vision/Qwen time : {vision_time:.2f}s")
         print()
@@ -352,6 +383,10 @@ def analyze(input_value: str) -> dict:
     meta_judge_result, meta_judge_time = _run_meta_judge(shared_analysis)
     shared_analysis["meta_judge"] = meta_judge_result
 
+    # Integrity summary (unavailable agents, degraded / inconclusive final decision,
+    # human-review flag) - one source of truth for the report, JSON export and UI.
+    integrity = build_integrity(shared_analysis)
+
     # ----------------------------------------------------------------
     # Summary
     # ----------------------------------------------------------------
@@ -361,7 +396,7 @@ def analyze(input_value: str) -> dict:
     print("                    SUMMARY")
     print("=" * 50)
     print(f"{'Input Type':<22}: {input_type}")
-    print(f"{'Qwen/Vision':<22}: {'1 call via /analyze-image' if vision_output else 'skipped (text input)'}")
+    print(f"{'Qwen/Vision':<22}: {'1 call via /analyze-image' if input_type == 'image' else 'skipped (text input)'}")
     print(f"{'RoBERTa Label':<22}: {roberta_output['label']}")
     print(f"{'RoBERTa Confidence':<22}: {roberta_output['confidence'] * 100:.2f}%")
     print(f"{'Primary Emotion':<22}: {emotion_output['primary_emotion'].capitalize()}")
@@ -372,6 +407,8 @@ def analyze(input_value: str) -> dict:
     print("-" * 22)
     print(f"  {'Decision':<20}: {judge_result['decision']}")
     print(f"  {'Confidence':<20}: {judge_result['confidence'] * 100:.1f}%")
+    if judge_result.get("status"):
+        print(f"  {'Status':<20}: {judge_result['status']}")
     print()
 
     print("Meta Judge")
@@ -380,6 +417,12 @@ def analyze(input_value: str) -> dict:
     print(f"  {'Confidence':<20}: {meta_judge_result['confidence'] * 100:.1f}%")
     print(f"  {'Agreement Score':<20}: {meta_judge_result['agreement_score']:.2f}")
     print(f"  {'Conflicting Agents':<20}: {meta_judge_result['conflicting_agents']}")
+    if meta_judge_result.get("status"):
+        print(f"  {'Status':<20}: {meta_judge_result['status']}")
+    print(f"  {'Integrity':<20}: {integrity['status']}"
+          f"{' (human review required)' if integrity['requires_human_review'] else ''}")
+    for warning in integrity["warnings"]:
+        print(f"  ⚠ {warning}")
     print()
 
     print("Agents")
@@ -418,6 +461,7 @@ def analyze(input_value: str) -> dict:
         "agents":         agents_results,
         "judge":          judge_result,
         "meta_judge":     meta_judge_result,
+        "integrity":      integrity,
         "timing": {
             "vision_service":  vision_time,
             "roberta_service": roberta_time,

@@ -18,6 +18,8 @@ from flask_cors import CORS
 
 from orchestrator import analyze
 from services.report_service import generate_report
+from services.vision_service import VisionServiceError
+from services.llm_service import public_error, error_detail
 
 app = Flask(__name__)
 
@@ -81,6 +83,7 @@ def health():
 def analyze_endpoint():
     t0 = time.perf_counter()
     tmp_path = None
+    original_filename = None
 
     try:
         # ── Detect input type ────────────────────────────────────────────
@@ -97,6 +100,7 @@ def analyze_endpoint():
                     "error": f"Unsupported file type. Allowed: {', '.join(ALLOWED_EXTENSIONS)}",
                 }), 400
 
+            original_filename = os.path.basename(file.filename.replace("\\", "/"))[:255]
             ext = file.filename.rsplit(".", 1)[1].lower()
             tmp_path = os.path.join(UPLOAD_FOLDER, f"tmp_{uuid.uuid4().hex}.{ext}")
             file.save(tmp_path)
@@ -123,6 +127,8 @@ def analyze_endpoint():
 
         # ── Run pipeline ─────────────────────────────────────────────────
         analysis = analyze(input_value)
+        if original_filename:
+            analysis["file_name"] = original_filename
         generate_report(analysis, fmt="console")
 
         elapsed = time.perf_counter() - t0
@@ -130,15 +136,20 @@ def analyze_endpoint():
 
         return jsonify({"success": True, "analysis": _serialize(analysis)}), 200
 
-    except ConnectionError as exc:
+    except VisionServiceError as exc:
+        # 503 unavailable / 504 timeout / 502 invalid upstream. Only the safe public
+        # message is returned; the internal detail stays in the server log.
         elapsed = time.perf_counter() - t0
-        _log(request_type if "request_type" in dir() else "UNKNOWN", "VISION SERVICE UNAVAILABLE", elapsed)
-        return jsonify({"success": False, "error": f"Vision service unavailable: {exc}"}), 503
+        _log("IMAGE", f"VISION SERVICE ERROR {exc.status_code} — {exc.detail}", elapsed)
+        return jsonify({"success": False, "error": exc.public_message}), exc.status_code
 
     except Exception as exc:
         elapsed = time.perf_counter() - t0
-        _log("UNKNOWN", f"ERROR — {exc}", elapsed)
-        return jsonify({"success": False, "error": str(exc)}), 500
+        _log("UNKNOWN", f"ERROR — {error_detail(exc)}", elapsed)
+        # Raw exception text (provider errors, paths, config hints) never reaches the
+        # client: it stays in the server log above.
+        message = "Image analysis failed due to an internal error." if tmp_path else public_error(exc)
+        return jsonify({"success": False, "error": message}), 500
 
     finally:
         if tmp_path and os.path.exists(tmp_path):

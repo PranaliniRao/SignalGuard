@@ -19,7 +19,7 @@ export function JudgeTree({ result }: { result: LiveAnalysisResult }) {
   ]
 
   return (
-    <Panel>
+    <Panel className="chart-palette">
       <SectionTitle title="Judge decision tree" description="Expandable decision path and agreement rationale" />
       {branches.map(([title, detail], index) => (
         <div className="relative border-t border-subtle py-3 first:border-0 first:pt-0" key={title}>
