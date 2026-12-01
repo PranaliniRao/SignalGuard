@@ -6,14 +6,61 @@ To swap providers in future, only this file needs to change.
 
 import os
 import re
+import threading
 import time
 from dotenv import load_dotenv
 from groq import Groq
+from config import get_llm_temperature
 
 load_dotenv()
 
 _MODEL_NAME = "openai/gpt-oss-120b"
 _client: Groq | None = None
+_usage_lock = threading.Lock()
+
+
+def _empty_usage() -> dict:
+    return {
+        "requests": 0,
+        "retries": 0,
+        "retry_causes": {
+            "http_429": 0,
+            "empty_response": 0,
+            "json_parse_failure": 0,
+            "other_error": 0,
+        },
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "latency_seconds": 0.0,
+    }
+
+
+_usage_stats = _empty_usage()
+
+
+def reset_usage_stats() -> None:
+    """Reset per-sample LLM usage counters."""
+    global _usage_stats
+    with _usage_lock:
+        _usage_stats = _empty_usage()
+
+
+def get_usage_stats() -> dict:
+    """Return a copy of the current LLM usage counters."""
+    with _usage_lock:
+        return {
+            **{k: v for k, v in _usage_stats.items() if k != "retry_causes"},
+            "retry_causes": dict(_usage_stats["retry_causes"]),
+            "latency_seconds": round(_usage_stats["latency_seconds"], 4),
+        }
+
+
+def record_parse_retry() -> None:
+    """Record a JSON parse retry triggered by BaseAgent/Judge/MetaJudge."""
+    with _usage_lock:
+        _usage_stats["retries"] += 1
+        _usage_stats["retry_causes"]["json_parse_failure"] += 1
 
 # ---------------------------------------------------------------------------
 # Safe error handling
@@ -103,23 +150,45 @@ def call_llm(prompt: str) -> str:
         print(f"[LLM Service] Configuration error: {redact(e)}")
         raise LLMServiceError(PUBLIC_NOT_CONFIGURED, detail=str(e)) from None
 
+    temperature = get_llm_temperature()
     for attempt in range(1, 3):
+        t = time.perf_counter()
         try:
-            t = time.perf_counter()
+            with _usage_lock:
+                _usage_stats["requests"] += 1
+                if attempt > 1:
+                    _usage_stats["retries"] += 1
             response = client.chat.completions.create(
                 model=_MODEL_NAME,
                 messages=[{"role": "user", "content": prompt}],
-                temperature=0.2,
+                temperature=temperature,
             )
             elapsed = time.perf_counter() - t
+            with _usage_lock:
+                _usage_stats["latency_seconds"] += elapsed
+                usage = getattr(response, "usage", None)
+                if usage is not None:
+                    _usage_stats["prompt_tokens"] += int(getattr(usage, "prompt_tokens", 0) or 0)
+                    _usage_stats["completion_tokens"] += int(getattr(usage, "completion_tokens", 0) or 0)
+                    _usage_stats["total_tokens"] += int(getattr(usage, "total_tokens", 0) or 0)
             print(f"[LLM Service] Response received in {elapsed:.2f}s (attempt {attempt})")
 
             text = response.choices[0].message.content
             if not text or not text.strip():
+                with _usage_lock:
+                    _usage_stats["retry_causes"]["empty_response"] += 1
                 raise ValueError("Groq returned an empty response.")
             return text.strip()
 
         except Exception as e:
+            elapsed = time.perf_counter() - t
+            code = getattr(e, "status_code", None)
+            with _usage_lock:
+                _usage_stats["latency_seconds"] += elapsed
+                if code == 429:
+                    _usage_stats["retry_causes"]["http_429"] += 1
+                elif "empty response" not in str(e).lower():
+                    _usage_stats["retry_causes"]["other_error"] += 1
             print(f"[LLM Service] Attempt {attempt} failed: {redact(e)}")
             if attempt == 2:
                 raise LLMServiceError(

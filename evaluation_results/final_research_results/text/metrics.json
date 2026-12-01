@@ -1,0 +1,183 @@
+{
+  "evaluation": "SignalGuard comparative text evaluation on original 50 held-out samples",
+  "created_at_utc": "2026-11-30T19:05:59.511395+00:00",
+  "status": "complete",
+  "sample_count": 50,
+  "completed_sample_count": 50,
+  "failed_sample_count": 0,
+  "incomplete_sample_count": 0,
+  "degraded_sample_count": 0,
+  "class_mapping": {
+    "0": "Non-manipulative",
+    "1": "Manipulative"
+  },
+  "positive_class": "Manipulative (label 1)",
+  "class_distribution": {
+    "0": 25,
+    "1": 25
+  },
+  "source": {
+    "original_metrics": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_text_evaluation\\metrics.json",
+    "original_predictions": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_text_evaluation\\predictions.csv",
+    "original_selection": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_text_evaluation\\selected_samples.csv",
+    "held_out_test_csv": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Retraining\\dataset\\test.csv",
+    "held_out_test_csv_sha256": "7b03d8360892393dac659f8985fb1165f9c2e272e0f1dda6a22e0ca315c5412a",
+    "selected_sample_ids": [
+      "test-001",
+      "test-002",
+      "test-003",
+      "test-004",
+      "test-005",
+      "test-006",
+      "test-007",
+      "test-008",
+      "test-009",
+      "test-010",
+      "test-011",
+      "test-012",
+      "test-013",
+      "test-014",
+      "test-015",
+      "test-016",
+      "test-017",
+      "test-018",
+      "test-019",
+      "test-020",
+      "test-021",
+      "test-022",
+      "test-023",
+      "test-024",
+      "test-025",
+      "test-026",
+      "test-027",
+      "test-028",
+      "test-029",
+      "test-030",
+      "test-031",
+      "test-032",
+      "test-033",
+      "test-034",
+      "test-035",
+      "test-036",
+      "test-037",
+      "test-038",
+      "test-039",
+      "test-040",
+      "test-041",
+      "test-042",
+      "test-043",
+      "test-044",
+      "test-045",
+      "test-046",
+      "test-047",
+      "test-048",
+      "test-049",
+      "test-050"
+    ],
+    "extension_samples_included": 0
+  },
+  "roberta_provenance": {
+    "predictions_reused_from_orchestration_records": true,
+    "inference_rerun": false,
+    "agreement_with_saved_298_sample_predictions": 50,
+    "agreement_rate": 1.0,
+    "model_weights_sha256": "35e4dda1ad809a02cf46810acc17c94cdc7a9ab11c730e9df7d6c307240cfb74",
+    "model_config_sha256": "bfc24bba8edd96e9be2d189ebdaa852dfef4cb9f0408d5196e0b615ac914fa62",
+    "tokenizer_settings": {
+      "truncation": true,
+      "padding": true,
+      "max_length": 512
+    },
+    "prediction_rule": "argmax of model softmax probabilities; unchanged from production service"
+  },
+  "metric_definitions": {
+    "accuracy": "(TP + TN) / N",
+    "precision": "TP / (TP + FP), positive=label 1",
+    "recall": "TP / (TP + FN), positive=label 1",
+    "f1_score": "harmonic mean of precision and recall",
+    "confusion_matrix_orientation": "true rows and predicted columns; class order [0,1]"
+  },
+  "stage_metrics": {
+    "RoBERTa": {
+      "sample_count": 50,
+      "accuracy": 0.88,
+      "precision": 0.9130434782608695,
+      "recall": 0.84,
+      "f1_score": 0.8749999999999999,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          23,
+          2
+        ],
+        [
+          4,
+          21
+        ]
+      ],
+      "confusion_matrix_row_normalized_percent_true_rows_predicted_columns_0_1": [
+        [
+          92.0,
+          8.0
+        ],
+        [
+          16.0,
+          84.0
+        ]
+      ]
+    },
+    "Judge": {
+      "sample_count": 50,
+      "accuracy": 0.7,
+      "precision": 0.631578947368421,
+      "recall": 0.96,
+      "f1_score": 0.7619047619047619,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          11,
+          14
+        ],
+        [
+          1,
+          24
+        ]
+      ],
+      "confusion_matrix_row_normalized_percent_true_rows_predicted_columns_0_1": [
+        [
+          44.0,
+          56.0
+        ],
+        [
+          4.0,
+          96.0
+        ]
+      ]
+    },
+    "Meta-Judge": {
+      "sample_count": 50,
+      "accuracy": 0.7,
+      "precision": 0.6470588235294118,
+      "recall": 0.88,
+      "f1_score": 0.7457627118644068,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          13,
+          12
+        ],
+        [
+          3,
+          22
+        ]
+      ],
+      "confusion_matrix_row_normalized_percent_true_rows_predicted_columns_0_1": [
+        [
+          52.0,
+          48.0
+        ],
+        [
+          12.0,
+          88.0
+        ]
+      ]
+    }
+  }
+}

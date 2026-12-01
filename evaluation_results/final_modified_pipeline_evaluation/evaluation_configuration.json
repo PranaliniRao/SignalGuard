@@ -1,0 +1,26 @@
+{
+  "pipeline_version": "v2",
+  "prompt_hash": "494b75cc16738ae5",
+  "llm_temperature": 0.2,
+  "llm_model": "openai/gpt-oss-120b",
+  "specialists_see_roberta": false,
+  "gate_params": {
+    "calibrated": false,
+    "lo": 0.1,
+    "hi": 0.9,
+    "n_rescue": 4,
+    "g_rescue": 2,
+    "m_veto": 4,
+    "allow_override": true,
+    "validation_sha256": null,
+    "calibrated_at": null,
+    "note": "Provisional uncalibrated defaults; replace via evaluation/calibrate_gate.py on validation.csv."
+  },
+  "gate_params_sha256": "d7289a7e0a06be1856088882a6fe27661dc7a79a18ce4064efb835af1b4e94b0",
+  "test_csv_sha256": "7b03d8360892393dac659f8985fb1165f9c2e272e0f1dda6a22e0ca315c5412a",
+  "roberta_config_sha256": "bfc24bba8edd96e9be2d189ebdaa852dfef4cb9f0408d5196e0b615ac914fa62",
+  "roberta_weights_sha256": "35e4dda1ad809a02cf46810acc17c94cdc7a9ab11c730e9df7d6c307240cfb74",
+  "selection_sha256": "0ac6a610cee91ac248a9387b840c83c274afadc94c78855b3463bc473bda5bb9",
+  "selected_sample_count": 50,
+  "selection_seed": 42
+}

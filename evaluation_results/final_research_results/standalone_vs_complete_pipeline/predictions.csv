@@ -1,0 +1,147 @@
+﻿sample_id,source_row,text,gold_label,gold_label_name,standalone_roberta_prediction,complete_pipeline_prediction,pipeline_final_field,meta_judge_status,specialist_agents_available,specialist_agents_total
+test-001,6778,"but if one dares something, one might win, but one also can perish",1,Manipulative,1,1,meta_judge.final_decision,ok,,
+test-002,12487,Gun Control Is Now Truly Impossible,1,Manipulative,1,1,meta_judge.final_decision,ok,,
+test-003,2113,"Person1: So...you never did tell me...what made you come out to the worker bar that night?
+Person2: Just looking for fun, adventure, trouble, I guess.
+Person1: Well, ""trouble"" is my middle name. Actually, my  middle name is .985, but I don't tell people.  Hey, Bala, I...I actually have something of yours...you left it at the bar that night.",0,Non-manipulative,0,0,meta_judge.final_decision,ok,,
+test-004,3680,"Person1: Wait a minute.  Now I'm remembering. I killed Iris too, didn't I?
+Person2: That's right.  They'll find the original of her snuff clip in your apartment.  The one I left for you at the club was a copy.
+Person1: Was I a really busy guy?  Did I do Tick too?
+Person2: You bet.  Did you like it?",0,Non-manipulative,0,1,meta_judge.final_decision,ok,,
+test-005,16518,"They can remain silent, for which history will be unforgiving.
+Or they can act in the interests of justice and humanity and bring this remarkable Australian citizen home",1,Manipulative,1,1,meta_judge.final_decision,ok,,
+test-006,144,I think cricket is interesting.,0,Non-manipulative,0,0,meta_judge.final_decision,ok,,
+test-007,11239,"Person1: That's ridiculous. You're overreacting.
+Person2: Why don't you get it? He's going to kill us all!",1,Manipulative,0,1,meta_judge.final_decision,ok,,
+test-008,5977,proselytized,1,Manipulative,1,0,meta_judge.final_decision,ok,,
+test-009,16312,"Person1: And I don't even know your full name.
+Person2: Easy to fix.  Wyatt Berry Stapp Earp.
+Person1: And I'm Josephine Sarah Marcus. My friends call me Josie.
+Person2: Josie... No, I'm gonna call you Sadie.
+Person1: I hate Sadie.
+Person2: Well you'll always be Sadie to me.
+Person1: Always?
+Person2: Getting late.  We better get back.",0,Non-manipulative,0,1,meta_judge.final_decision,ok,,
+test-010,12736,"Person1: The girl is looking to party, and you tell her we're going to go back to our motel room and crash? Jesus, Miles!
+Person2: Well, I'm tired. Aren't you tired?
+Person1: The chick digs you. She lit up like a pinball machine when she heard your novel was getting published.
+Person2: Now I've got another lie to live down. Thanks, Jack.
+Person1: I'm trying to get you some action, but you've got to help me out just a little bit.
+Person2: Didn't seem to me like that's what was going on. You were all over her.
+Person1: Somebody had to do the talking. And by the way, I was right. She's not married.
+Person2: How do you know?
+Person1: No rock. When she came to the bar, sans rock.",1,Manipulative,0,1,meta_judge.final_decision,ok,,
+test-011,15881,Gillum campaign makes promises it knows it can’t keep,1,Manipulative,1,1,meta_judge.final_decision,ok,,
+test-012,6007,"Person1: Damn it, child! Now look what you made me do.
+Person2: What I made you do, mama?",0,Non-manipulative,0,1,meta_judge.final_decision,ok,,
+test-013,3608,"Person1: God can't help her, Mr. Watson. Only you can help her.
+Person2: Only you.
+Person1: You're wasting time.",0,Non-manipulative,1,1,meta_judge.final_decision,ok,,
+test-014,17982,The museum is open on weekends.,0,Non-manipulative,0,0,meta_judge.final_decision,ok,,
+test-015,11720,"Person1: Victor was not a stranger, he was our neighbor.
+Person2: He was not family. Family is all that matters. Do you think if you or I were being dragged from here, any one of them would lift a finger to help us?
+Person1: They do not have your connections.
+Person2: Connections? I have no connections, only favors. If I call to help Victor, a General will think ""Paul Rusesabagina is a fool. He thinks my favors are so numerous and so insignificant as to waste them on everybody."" Then my hard work is doubly squandered. I insult the General and I do not get to use my favor at all. Please leave these things to my good judgment.",1,Manipulative,1,1,meta_judge.final_decision,ok,,
+test-016,7836,utter annihilation,1,Manipulative,1,1,meta_judge.final_decision,ok,,
+test-017,1412,a brazen abuse of power,1,Manipulative,1,1,meta_judge.final_decision,ok,,
+test-018,177,"Person1: Goddamn you, girl! You've made me make a fool out of myself, damn your hide, but let me tell you I am standing at the pass of Thermopylae and I won't budge! The very idea, my own home with children in the house, to say nothing of my wife -- oh-h, you had better believe I am standing at Thermopylae, you little nut, you had better believe it! What are you, crazy? A man is supposed to be a fool like this, but a woman is supposed to have some control and sense! Are you a nitwit? What's the matter with you?
+Person2: Oh-h, I'm sorry. I'm sorry, Mr. Hillyer... I just... couldn't help myself. I'm sorry...",1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-019,3620,Does anyone really think Iran will be better off if Trump puts a bunch of “former” terrorists in charge of the country?,1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-020,11698,"Person1: Bad luck, I'm afraid.  It's time to die, little bird.
+Person2: What do you mean?
+Person1: You should have heeded your pointy- eared pal.  These lips can be murder.
+Person2: Then you never loved me?
+Person1: Love you?  I loathe your bipedal arrogance, your animal superiority. My only joy is knowing that even now my poison kiss is sucking the life from your ape-like face.",1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-021,14963,"Person1: Excuse me.  Yes?
+Person2: Roger Mathison, Doctor.
+Person1: What here?
+Person2: He's on the telephone.
+Person1: Tell him I'm out. No, tell him I've passed away. An old war wound or something. Tell him I'm dead. And no more calls!",0,Non-manipulative,0,1,meta_judge.final_decision,ok,8,8
+test-022,8122,"Person1: There, okay? Now that's just plain old hamburger.
+Person2: Some of the brown stuff is still there.
+Person1: Then eat around it.
+Person2: No.
+Person1: Now listen to me, young man. Do you know what I had to go through to put this goddamn food on the goddamn table?
+Person2: I don't care.  I hate it.  I want pizza.
+Person1: Not on your life.  That's it. I've had it with crap around this house.  From now on, no more pizza!  Get it?  Starting right now you can eat real food like a normal human being!
+Person2: No!",1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-023,15642,"Person1: And I thought maybe I'd take up boating. I've always wanted to be a ""coxswain.""
+Person2: Very ambitious. I like that.
+Person1: The thing is, I'll need a first mate.
+Person2: I know where you can find any number of naked girls who'd love to hop on board.",0,Non-manipulative,0,1,meta_judge.final_decision,ok,8,8
+test-024,13711,"Person1: Do you take sugar?
+Person2: Yes, two please. I'm sorry, I didn't mean to pry, it's just that I really loved your book",0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-025,5226,disastrously,1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-026,6921,"Person1: According to my sources, the world will end on February 14, in the year 2016.
+Person2: Valentine's Day.  That's got to be a bummer. Where did you get that date, Elaine?
+Person1: I received this information from an alien.  I was at the Paramus Holiday Inn, I was having a drink in the bar when he approached me and started talking.  Then he must have used some sort of ray or a mind control device because he made me follow him to his room and that's where he told me about the end of the world.
+Person2: Your alien had a room in the Holiday Inn?
+Person1: It may have been a room on the spacecraft made up to look like a room in the Holiday Inn.  I can't be sure, Peter.
+Person2: No, you can't, and I think that's the whole problem with aliens; you just can't trust them. You may get some nice ones occasionally like Starman or E.T., but most of them turn out to be some kind of lizard.  Anyway, we're just about out of time.  Next week on 'World of the Psychic,' hairless pets.  Until then, this is Peter Venkman saying ...  ... Good night.",1,Manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-027,2,Many people enjoy books.,0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-028,830,What do you think about gaming?,0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-029,8177,"Person1: You better get going, hon.
+Person2: Oh Louis, I just don't know about this--
+Person1: I told you last night--this can be the start of patching things up with your folks. If something good doesn't come of Gage's death, I think I'll go crazy.
+Person2: Louis, are you sure?
+Person1: I'm sure.",0,Non-manipulative,0,1,meta_judge.final_decision,ok,8,8
+test-030,13273,"amoral, unfair, or vicious",1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-031,9069,the deadliest mass shooting in modern U.S. history,1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-032,17471,"Person1: She's in love.
+Person2: You're crazy.  I think you're in love.",0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-033,379,Stalinist sense,1,Manipulative,1,0,meta_judge.final_decision,ok,8,8
+test-034,2807,"Person1: What are you doing out there? Are you crazy?
+Person2: There's been a bad accident.
+Person1: In English, Enrique. We're in the United States--
+Person2: I have some friends who have had a accident--
+Person1: You have somebody else out there?
+Person2: We was by the river? And I hear my friend callin' for help, and I look and she has falling in the water--
+Person1: Don't tell me lies, Enrique. Que paso?
+Person2: We was crossin' the river--",0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-035,5454,crammed with very many and various kinds of evil,1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-036,13117,"Person1: Is he leaving right this minute?
+Person2: We've got some paperwork to take care of. Pretty soon. Don't worry, you won't run into him in the parking lot.
+Person1: I didn't mean that.
+Person2: I hope the best for you, Miss Dwiggins, with your school and your paper and all.
+Person1: Where will he go?
+Person2: Wherever he wants to. I think he's going back to Millsburg where he's from. It's just about twenty miles from here.
+Person1: Will he be supervised?
+Person2: As much as anybody else is, I guess. Y'all have a good rest of the day now.",0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-037,9390,"Person1: No thanks.
+Person2: No thanks. what does that mean?
+Person1: I don't want to go.
+Person2: Go where?
+Person1: On a ride.
+Person2: A ride?. Hell, that's a good idea. okay, let's go. Hey, let's go.",0,Non-manipulative,0,1,meta_judge.final_decision,ok,8,8
+test-038,8760,Muslim spies,1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-039,7534,"Person1: Paid the Alamo ten bucks to put the shiv in me. He's a lifer, what does he care. Paid a hospital guard fifty to put out the story I was dead. Once the wound healed up...  Got out of the Mountain this morning. And tonight I'm a rich man.
+Person2: How'd you know I'd do it.
+Person1: Do what?
+Person2: Walk outta there and tell her I was you.",0,Non-manipulative,0,1,meta_judge.final_decision,ok,8,8
+test-040,1868,The report was submitted yesterday.,0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-041,15234,shocking move,1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-042,6613,"Manafort was being treated worse than Al Capone, the notorious Prohibition-era Chicago gangster",1,Manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-043,12992,"Person1: Your pain runs deep.
+Person2: What do you know of my pain?
+Person1: Let us explore it together.",0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-044,8368,"Person1: How long do you think we'll have to stay here?
+Person2: Until Pa gets around to driving us to Minden.
+Person1: We don't want to go there.
+Person2: No we don't. But that's where we're going. From Minden we take a stage to Reno, then another one over to Auburn and another one to Placerville. Then it's a day's trip to Sonora.
+Person1: Clay could save us an awful lot of time.
+Person2: He certainly could. About a month.
+Person1: What are you waiting for? Do something.",0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-045,12906,"Person1: Yes, when I was younger I had thoughts about public office... But I found, Chauncey - that I was able to contribute more as a private citizen... of course, my wealth provided me with considerable influence, but I've tried, believe me, not to misuse that power... It's extremely important, Chauncey, when one is in a position of eminence, that he does not allow himself to become blinded to the needs of the country... The temptations are strong, and I've been labeled a 'kingmaker' by many, but I have tried to stay open to voices of the people... I have tried to remain honest to myself...
+Person2: I see, Ben.
+Person1: ... Maybe one day you shall find yourself in a similar position, Chauncey... Maybe one day...",0,Non-manipulative,0,1,meta_judge.final_decision,ok,8,8
+test-046,4868,"Person1: Mom, I just finished the third movement of that concerto I was working on. I put, like, this techno beat on this Japanese folk tune -- wanna hear it?
+Person2: No! We not like to hear it! Go to your room and shut up!
+Person1: Oh, I almost forgot...  I got my acceptance to Tokyo University.
+Person2: What, you deaf? I say shut up -- shut up -- SHUT UP!  Cut her outta this!",1,Manipulative,0,1,meta_judge.final_decision,ok,8,8
+test-047,13742,"Person1: I don't want to hit you in the stomach!
+Person2: You're not gonna hurt me. Just hit me in the stomach.
+Person1: Look, Marty, I'm just not a fighter...",0,Non-manipulative,1,1,meta_judge.final_decision,ok,8,8
+test-048,2644,"Person1: Whoa, Elizabeth. A little hostile, there. Maybe you should be the one in therapy. Then Mom and Dad can pay someone two hundred dollars an hour to listen to all of your thoughts... so we won't have to.
+Person2: Maybe you'd like to tell Mom and Dad why you stopped taking your medication.",0,Non-manipulative,0,1,meta_judge.final_decision,ok,8,8
+test-049,640,The store opens at this afternoon.,0,Non-manipulative,0,0,meta_judge.final_decision,ok,8,8
+test-050,4110,the tyrants,1,Manipulative,1,1,meta_judge.final_decision,ok,8,8

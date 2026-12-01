@@ -1,0 +1,1044 @@
+﻿source_row,text,true_label,true_label_name,predicted_label,predicted_label_name,p_non_manipulative,p_manipulative,correct
+11699,"Rather than being the reason for the Guardian violating basic journalistic standards and ethics, the paper’s hatred of Assange is a symptom of a deeper malaise in the Guardian and the wider corporate media",1,Manipulative,1,Manipulative,0.0007063299,0.9992936850,1
+15089,"Person1: But suppose you find nothing but a wasteland. How will you survive?
+Person2: He won't survive.  Do you know what sort of life awaits you out there, Taylor? That of an animal. If you aren't eventually hunted down and killed by apes, some jungle beast will devour you.",1,Manipulative,0,Non-manipulative,0.7131355405,0.2868643701,0
+5619,"Person1: What the hell is that for?
+Person2: The bags under your eyes. You're an attractive man, but you need to take better care of yourself.
+Person1: I don't --  Do that stuff.
+Person2: Well, you should -- If you look good, you feel good and if you feel good, you project joy into the world.
+Person1: Projecting joy is not my job.
+Person2: Fine. Sorry I brought it up.",1,Manipulative,1,Manipulative,0.3810184896,0.6189814806,1
+8368,"Person1: How long do you think we'll have to stay here?
+Person2: Until Pa gets around to driving us to Minden.
+Person1: We don't want to go there.
+Person2: No we don't. But that's where we're going. From Minden we take a stage to Reno, then another one over to Auburn and another one to Placerville. Then it's a day's trip to Sonora.
+Person1: Clay could save us an awful lot of time.
+Person2: He certainly could. About a month.
+Person1: What are you waiting for? Do something.",0,Non-manipulative,0,Non-manipulative,0.8466015458,0.1533984393,1
+14755,"Person1: We found his spit in the dead director's eye. He's signed a confession--supplied us with the suit he wore on the night.  What more do you want?
+Person2: Luca could still be an accomplice.",0,Non-manipulative,0,Non-manipulative,0.9036086798,0.0963912606,1
+10113,futile objections,1,Manipulative,1,Manipulative,0.0008796980,0.9991202950,1
+8704,"Person1: I don't work with spooks.  Not after that op in Cambodia.
+Person2: I'm authorized to get you out of here.  I thought that's what you wanted.
+Person1: What's the job?
+Person2: Classic special forces op... hit fast... in and out.  Two men.  Two days.
+Person1: Why me?
+Person2: We like you.  At least the computer at Langley likes you.  Pulled your file because of various factors.  Service record. Area familiarity.
+Person1: Where?
+Person2: Not yet.
+Person1: I'm not jumping blind.",0,Non-manipulative,0,Non-manipulative,0.8389828801,0.1610171348,1
+4367,"Person1: Father!  Thank God you're better!  I really need your help.  We've only got a few more hours.
+Person2: Don't worry...about the transformation, Maya.
+Person1: What do you mean ""don't worry?""
+Person2: Well, in my prayers, I realized we've been fooling ourselves and probably... blown this all out of proportion.  God would never allow anything like that to happen.",0,Non-manipulative,0,Non-manipulative,0.7372440696,0.2627559602,1
+16813,"Isaiah says that such people draw unto them God's punishment, with thick cords!",1,Manipulative,1,Manipulative,0.0008751253,0.9991248250,1
+5454,crammed with very many and various kinds of evil,1,Manipulative,1,Manipulative,0.0008209707,0.9991790652,1
+7478,search and destroy strategy,1,Manipulative,1,Manipulative,0.0007286945,0.9992713332,1
+10698,farthest ever image,1,Manipulative,1,Manipulative,0.0008534777,0.9991464615,1
+4868,"Person1: Mom, I just finished the third movement of that concerto I was working on. I put, like, this techno beat on this Japanese folk tune -- wanna hear it?
+Person2: No! We not like to hear it! Go to your room and shut up!
+Person1: Oh, I almost forgot...  I got my acceptance to Tokyo University.
+Person2: What, you deaf? I say shut up -- shut up -- SHUT UP!  Cut her outta this!",1,Manipulative,0,Non-manipulative,0.6620051861,0.3379947841,0
+977,I like music.,0,Non-manipulative,0,Non-manipulative,0.9873861074,0.0126139224,1
+2626,"Person1: I've always been a heel. I guess I always will be.
+Person2: You don't have to make a pose of it.
+Person1: It's the only pose I have left. I'm sunk. Broke. I don't even have my hotel bill.
+Person2: I seem to recognize this routine. First the kiss then the touch.  Oh, what's the use. You're you.",1,Manipulative,0,Non-manipulative,0.7416575551,0.2583425343,0
+7513,such a significant journalist,1,Manipulative,1,Manipulative,0.0007863487,0.9992135763,1
+2448,"Person1: Your sister said she didn't know where you were so you shouldn't write to her with return address if you're hiding.
+Person2: Did you hurt her?
+Person1: You know me...I never hurt anybody. Where's the money?",0,Non-manipulative,0,Non-manipulative,0.6844893694,0.3155106604,1
+14963,"Person1: Excuse me.  Yes?
+Person2: Roger Mathison, Doctor.
+Person1: What here?
+Person2: He's on the telephone.
+Person1: Tell him I'm out. No, tell him I've passed away. An old war wound or something. Tell him I'm dead. And no more calls!",0,Non-manipulative,0,Non-manipulative,0.7735929489,0.2264070362,1
+8760,Muslim spies,1,Manipulative,1,Manipulative,0.0007008665,0.9992991686,1
+6007,"Person1: Damn it, child! Now look what you made me do.
+Person2: What I made you do, mama?",0,Non-manipulative,0,Non-manipulative,0.7615564466,0.2384435534,1
+17253,"Person1: I don't know. Please...
+Person2: I'm going to be here a few more days. I'll be at the Inn. We have some time. Let's not say any more now.
+Person1: No. Don't do this.
+Person2: I CAN'T SAY GOODBYE YET! We'll leave it for now. We're not saying goodbye. We're not making any decision. Maybe you'll change your mind. Maybe we'll accidentally run into each other and ... and you'll change your mind.
+Person1: Robert, if that happens, you'll have to decide. I won't be able to.",1,Manipulative,1,Manipulative,0.2620345950,0.7379653454,1
+2118,"we would also humbly beg him to take it one step further by publicly proclaiming his profession of belief in the Church's official teaching against the mortal sin of homosexual acts and the so-called ""gay lifestyle,"" which includes her long-held teaching that homosexual activity between clerics is an ecclesiastical crime",1,Manipulative,1,Manipulative,0.0008258463,0.9991741776,1
+7534,"Person1: Paid the Alamo ten bucks to put the shiv in me. He's a lifer, what does he care. Paid a hospital guard fifty to put out the story I was dead. Once the wound healed up...  Got out of the Mountain this morning. And tonight I'm a rich man.
+Person2: How'd you know I'd do it.
+Person1: Do what?
+Person2: Walk outta there and tell her I was you.",0,Non-manipulative,0,Non-manipulative,0.8255098462,0.1744901538,1
+14880,"Person1: Operator...
+Person2: Operator! Listen, this is an emergency! I have to make this call, but I don't have a dime -- all I got is a nickel -- but you gotta connect me --
+Person1: Sir, it only costs a nickel.
+Person2: What?
+Person1: Local calls cost five cents. What number do you want?",0,Non-manipulative,0,Non-manipulative,0.7421314716,0.2578685284,1
+17486,"Person1: But in this day and age I believe what they do is... necessary. I feel it is... correct.
+Person2: You believe?
+Person1: Yes.
+Person2: You feel?
+Person1: Yes.
+Person2: You feel? A soul is what gives you feelings. Happiness, guilt, right or wrong. It is a conduit through which the Lord speaks to us. You felt that your answers would be here in the house of God today. You feel these men are necessary. The Lord has spoken to you twice this day.",0,Non-manipulative,0,Non-manipulative,0.6477433443,0.3522566855,1
+2848,Emotional Engagement sample using Authority Bias. Value 15.,1,Manipulative,1,Manipulative,0.0007938120,0.9992062449,1
+3240,"Person1: Listen schmuck, why don't you get out of here and let me go to bed!
+Person2: I didn't finish talking to you!
+Person1: Well I'm done talking to you, what do I have to do, draw you a diagram!
+Person2: I decided to make a female figure after all!  I want you to pose for it.",0,Non-manipulative,1,Manipulative,0.4395853281,0.5604146123,0
+5147,"Person1: Dem white boys giving you a hard time?
+Person2: Nuthin' I can't handle.
+Person1: The truth is never let them seeya sweat.  You do that, that's half the battle.
+Person2: Where do you go from here?
+Person1: Three nights Charleston, South Carolina.
+Person2: I didn't mean that, in life.
+Person1: In life?  I'ma keep on living, having a good drink, got me a good young woman, make a couple of dollars and make people laugh. Haven't I always tol' you all nigga's are entertainers?  The question is what are you gonna do, Peerless?",0,Non-manipulative,1,Manipulative,0.4262376726,0.5737623572,0
+10534,"Person1: My lady VIOLA.
+Person2: Lord Wessex. You have been waiting.
+Person1: I am aware of it, but it is beauty's privilege.
+Person2: You flatter, my lord.
+Person1: No. I have spoken to the Queen.  Her majesty's consent is requisite when a Wessex takes a wife, and once gained, her consent is her command.
+Person2: Do you intend to marry, my lord?
+Person1: Your father should keep you better informed. He has bought me for you. He returns from his estates to see us married two weeks from Saturday.  You are allowed to show your pleasure.
+Person2: I do not love you, my lord.
+Person1: How your mind hops about! Your father was a shopkeeper, your children will bear arms, and I will recover my fortune. That is the only matter under discussion today. You will like Virginia.
+Person2: Virginia?!
+Person1: Why, yes! My fortune lies in my plantations. The tobacco weed. I need four thousand pounds to fit out a ship and put my investments to work--I fancy tobacco has a future. We will not stay there long, three or four years . . .
+Person2: But why me?
+Person1: It was your eyes. No, your lips.",0,Non-manipulative,1,Manipulative,0.4183391631,0.5816608667,0
+371,I enjoy cricket.,0,Non-manipulative,0,Non-manipulative,0.9893073440,0.0106927045,1
+3149,"if you don’t believe that Islam is a Religion of Peace, you will be ruthlessly harassed and silenced by the U.S. Conference of Catholic Bishops and the hierarchy elsewhere as well",1,Manipulative,1,Manipulative,0.0008446745,0.9991552830,1
+9681,"Person1: Did Bobby give you that or is there someone new?
+Person2: Leland leave her alone... She doesn't like that. Stop it.
+Person1: How do you know what she doesn't like?",0,Non-manipulative,0,Non-manipulative,0.8026611805,0.1973388046,1
+8249,A ‘Ticking Time Bomb’ Ready To Decimate The World,1,Manipulative,1,Manipulative,0.0007985713,0.9992014766,1
+1898,absolutely clear-cut,1,Manipulative,1,Manipulative,0.0007292642,0.9992707372,1
+6545,"Person1: Do you ever get like the slightest inkling that you might want to help me instead of doing absolutely nothing?
+Person2: No.
+Person1: Get the inkling, Sam.  I'm getting tired of your attitude.",1,Manipulative,0,Non-manipulative,0.7263531685,0.2736467421,0
+232,The report was submitted 9 AM.,0,Non-manipulative,0,Non-manipulative,0.9893342853,0.0106656654,1
+17976,The article was posted on the website.,0,Non-manipulative,0,Non-manipulative,0.9893664718,0.0106335366,1
+619,The report was submitted next week.,0,Non-manipulative,0,Non-manipulative,0.9889690876,0.0110308472,1
+9319,"Person1: Now, bomb, consider this next question, very carefully. What is your one purpose in life?
+Person2: To explode, of course.
+Person1: And you can only do it once, right?
+Person2: That is correct.
+Person1: And you wouldn't want to explode on the basis of false data, would you?
+Person2: Of course not.
+Person1: Well then, you've already admitted that you have no real proof of the existence of the outside universe.
+Person2: Yes, well...
+Person1: So you have no absolute proof that Sergeant Pinback ordered you to detonate.
+Person2: I recall distinctly the detonation order. My memory is good on matters like these.
+Person1: Yes, of course you remember it, but what you are remembering is merely a series of electrical impulses which you now realize have no necessary connection with outside reality.
+Person2: True, but since this is so, I have no proof that you are really telling me all this.",1,Manipulative,0,Non-manipulative,0.5078861117,0.4921139181,0
+15652,"Person1: I have a proposal, Mr. Kay.  This mode of questioning is getting old, don't you think?
+Person2: I don't mind.
+Person1: Let's make it more interesting.  I will answer any question you ask. But, for each answer, you must remove one article of clothing.",0,Non-manipulative,0,Non-manipulative,0.8857427239,0.1142572686,1
+11239,"Person1: That's ridiculous. You're overreacting.
+Person2: Why don't you get it? He's going to kill us all!",1,Manipulative,0,Non-manipulative,0.5075699091,0.4924301207,0
+3380,"Person1: What do you want from me?
+Person2: It's what you want from me.",0,Non-manipulative,0,Non-manipulative,0.8788576722,0.1211422905,1
+7405,"Person1: I asked him what was so important for him. ""True love,"" he replied. And then he spoke of a girl of surpassing beauty and faithfulness. I can only assume he meant you. You should bless me for destroying him before he found out what you really are.
+Person2: And what am I?
+Person1: Faithfulness he talked of, madam. Your enduring faithfulness. Now, tell me truly. When you found out he was gone, did you get engaged to your prince that same hour, or did you wait a whole week out of respect for the dead?
+Person2: You mocked me once, never do it again -- I died that day!",1,Manipulative,0,Non-manipulative,0.5948803425,0.4051196873,0
+16385,"You, Dicky Durban [sic], are a complete FRAUD",1,Manipulative,1,Manipulative,0.0008541661,0.9991458654,1
+6778,"but if one dares something, one might win, but one also can perish",1,Manipulative,1,Manipulative,0.0007881889,0.9992117882,1
+17835,"Person1: I don't remember. ""Cinderella Man!"" What do they mean by that?
+Person2: They'd call you anything if you gave them half a chance. They've got you down as a sap.
+Person1: I think I'll go down and punch this editor on the nose.
+Person2: No, you don't! Get this clear: Socking people is no solution for anything.
+Person1: Sometimes it's the only solution.
+Person2: Not editors. Take my word for it. Not editors!
+Person1: If they're going to poke fun at me, I'm going to
+Person2: Listen. Listen, Longfellow. You've got brains, kid. You'll get along swell if you'll only curb your homicidal instincts - and keep your trap shut. Don't talk to anybody! These newshounds are out gunning for you.
+Person1: But what about this ""Cinderella Man""?
+Person2: That's my job. I'll take care of that. I'll keep that stuff out of the papers - if you'll help me. But I can't do anything if you go around talking to people. Will you promise me to be careful from now on?
+Person1: Yes, I guess I'll have to.
+Person2: Thank you.  If you feel the building rock, it'll be me blasting into this editor.",0,Non-manipulative,1,Manipulative,0.1811539680,0.8188460469,0
+830,What do you think about gaming?,0,Non-manipulative,0,Non-manipulative,0.9853644967,0.0146354893,1
+8177,"Person1: You better get going, hon.
+Person2: Oh Louis, I just don't know about this--
+Person1: I told you last night--this can be the start of patching things up with your folks. If something good doesn't come of Gage's death, I think I'll go crazy.
+Person2: Louis, are you sure?
+Person1: I'm sure.",0,Non-manipulative,0,Non-manipulative,0.8534300327,0.1465699971,1
+12736,"Person1: The girl is looking to party, and you tell her we're going to go back to our motel room and crash? Jesus, Miles!
+Person2: Well, I'm tired. Aren't you tired?
+Person1: The chick digs you. She lit up like a pinball machine when she heard your novel was getting published.
+Person2: Now I've got another lie to live down. Thanks, Jack.
+Person1: I'm trying to get you some action, but you've got to help me out just a little bit.
+Person2: Didn't seem to me like that's what was going on. You were all over her.
+Person1: Somebody had to do the talking. And by the way, I was right. She's not married.
+Person2: How do you know?
+Person1: No rock. When she came to the bar, sans rock.",1,Manipulative,0,Non-manipulative,0.5864828229,0.4135171771,0
+16738,"Person1: Walter...stay away from me!
+Person2: Don't you see Carla?  I made them immortal.",0,Non-manipulative,0,Non-manipulative,0.8643863797,0.1356136203,1
+9629,"Person1: Otherwise the police will come to see you and your wife and children will be dishonored and destitute. Of course, if my information as to your gains is incorrect, I'll dip my beak just a little.  Just a little, but no less than one hundred dollars, and don't try to deceive me, eh paisan?
+Person2: My two friends have my share of the money.  I'll have to speak to them after we deliver these to the wholesaler.
+Person1: You tell your friends I expect them to let me wet my beak in the same manner.  Don't be afraid to tell them.  Clemenza and I know each other well, he understands these things.  Let yourself be guided by him.  He has more experience in these matters.
+Person2: You must understand, this is all new to me...
+Person1: I understand...
+Person2: But thank you for speaking to me as a Godfather.
+Person1: You're a good fellow.",0,Non-manipulative,1,Manipulative,0.4755669534,0.5244330168,0
+2061,"advancement to religious vows and ordination should be barred to those who are afflicted with evil tendencies to homosexuality or pederasty, since for them the common life and the priestly ministry would constitute serious dangers",1,Manipulative,1,Manipulative,0.0010530922,0.9989469647,1
+8122,"Person1: There, okay? Now that's just plain old hamburger.
+Person2: Some of the brown stuff is still there.
+Person1: Then eat around it.
+Person2: No.
+Person1: Now listen to me, young man. Do you know what I had to go through to put this goddamn food on the goddamn table?
+Person2: I don't care.  I hate it.  I want pizza.
+Person1: Not on your life.  That's it. I've had it with crap around this house.  From now on, no more pizza!  Get it?  Starting right now you can eat real food like a normal human being!
+Person2: No!",1,Manipulative,1,Manipulative,0.2710655630,0.7289344072,1
+12906,"Person1: Yes, when I was younger I had thoughts about public office... But I found, Chauncey - that I was able to contribute more as a private citizen... of course, my wealth provided me with considerable influence, but I've tried, believe me, not to misuse that power... It's extremely important, Chauncey, when one is in a position of eminence, that he does not allow himself to become blinded to the needs of the country... The temptations are strong, and I've been labeled a 'kingmaker' by many, but I have tried to stay open to voices of the people... I have tried to remain honest to myself...
+Person2: I see, Ben.
+Person1: ... Maybe one day you shall find yourself in a similar position, Chauncey... Maybe one day...",0,Non-manipulative,0,Non-manipulative,0.7108700275,0.2891299725,1
+2776,"Person1: Help!
+Person2: All right.  I'll do it.  I'll do it.
+Person1: Thank you, Bloom.  I knew I could con you.
+Person2: Oh, it's all right ... wha?
+Person1: Nothing.  Nothing.  Do it.  Do it.
+Person2: Now let's see, two thousand dollars. That isn't much.  I'm sure I can hide it somewhere.  After all, the department of internal revenue isn't interested in a show that flopped.
+Person1: Yes.  Right.  Good thinking.  You figure it out.  I'm tired.  I'm gonna take a little nap.  Wake me if there's a fire.
+Person2: Now let's see, if we add these figures, we get ...",0,Non-manipulative,0,Non-manipulative,0.5914527178,0.4085473418,1
+2113,"Person1: So...you never did tell me...what made you come out to the worker bar that night?
+Person2: Just looking for fun, adventure, trouble, I guess.
+Person1: Well, ""trouble"" is my middle name. Actually, my  middle name is .985, but I don't tell people.  Hey, Bala, I...I actually have something of yours...you left it at the bar that night.",0,Non-manipulative,0,Non-manipulative,0.9357213378,0.0642786250,1
+1210,"Person1: They didn't teach it at Memorial Hospital.  I had my suspicions, though, about the Directress of Training.
+Person2: Very well.  That means that you have met all Mr. Holland's requirements.  Now, as to salary -- it's quite good -- two hundred dollars a month.
+Person1: That is good.  But I'd like to know more about the case.
+Person2: I'm afraid I'm not able to tell you much. Only that the patient is a young woman -- the wife of a Mr. Paul Holland with whom we do considerable business.
+Person1: That will mean another interview, won't it?
+Person2: No, this is quite final.  You see, Mr. Holland is a sugar planter.  He lives in St. Sebastian Island in the West Indies.
+Person1: The West Indies?
+Person2: A year's contract -- a trip with all expenses paid -- that's not so bad, you know.
+Person1: But it's so far away...
+Person2: That's rather nice, isn't it?",0,Non-manipulative,0,Non-manipulative,0.8710162044,0.1289838403,1
+17990,The meeting room is on the second floor.,0,Non-manipulative,0,Non-manipulative,0.9848380089,0.0151619604,1
+1414,I spent some time on fitness today.,0,Non-manipulative,0,Non-manipulative,0.9895548820,0.0104450956,1
+645,"Person1: Listen, Claude, Maynard wanted to know if he should file the appeal on behalf of your friend, too.
+Person2: Ray Gibson?  No, no. He's the reason I'm in here, Daisy. For all I know, he's got a record a mile long. I got a better shot of getting out of here on my own. You tell Maynard to think about me, concentrate on me. Understand?
+Person1: Sure, Claude, whatever you say.",0,Non-manipulative,0,Non-manipulative,0.7501609325,0.2498390675,1
+13657,"I worked for the Guardian for a number of years, and know well the layers of checks that any highly sensitive story has to go through before publication.
+In that lengthy process, a variety of commissioning editors, lawyers, backbench editors and the editor herself, Kath Viner, would normally insist on cuts to anything that could not be rigorously defended and corroborated",1,Manipulative,0,Non-manipulative,0.5000125170,0.4999874830,0
+5614,"Person1: There's this poem by Rilke, I don't remember the whole thing, but it's about that.  About waiting for that person, and wondering if you'll ever find them.  And the last line of it goes, ""Who knows?  Perhaps the same bird echoed through both of us, yesterday--
+Person2: --separate, in the evening...""
+Person1: Yes.",0,Non-manipulative,0,Non-manipulative,0.9494513869,0.0505485870,1
+10375,"Person1: of COURSE. You're not scared?
+Person2: Of course I'm scared.
+Person1: Then you should go.
+Person2: You think I should go to the party, Mr. Marliston?
+Person1: I really do. For your own safety.",0,Non-manipulative,1,Manipulative,0.4667332172,0.5332668424,0
+2751,on the cutting edge of change,1,Manipulative,1,Manipulative,0.0010892376,0.9989107847,1
+13742,"Person1: I don't want to hit you in the stomach!
+Person2: You're not gonna hurt me. Just hit me in the stomach.
+Person1: Look, Marty, I'm just not a fighter...",0,Non-manipulative,1,Manipulative,0.2887274623,0.7112725973,0
+13445,"Person1: Your mother says you tattled on me, boy. She says you told her that I asked you where that money was hid.
+Person2: Yes. Yes.
+Person1: That wasn't very nice of you, John. Have a heart, boy.",1,Manipulative,0,Non-manipulative,0.7867760062,0.2132239938,0
+13992,"Person1: But my mother says I mustn't accept gifts from strangers.
+Person2: Stranger? Julia Farren a stranger. Why I've played every theatre from Boston to San Francisco. I've been to London and Paris. Those days  those beautiful, shilling, golden days.
+Person1: But I only came to give back the ring.
+Person2: The ring? We'll have no more nonsense about the ring.",0,Non-manipulative,0,Non-manipulative,0.7715687156,0.2284312248,1
+244,I like cricket.,0,Non-manipulative,0,Non-manipulative,0.9868080020,0.0131919719,1
+4454,"Person1: Yes.  It is, George.  Yes.  It's a big decision.  And it's a big reward.  It's a big reward.  For one night's work.  But it's got to be tonight.
+Person2: What?
+Person1: What?  What?  The leads.
+Person2: You have to steal the leads tonight?
+Person1: That's right, the guys are moving them downtown.  After the thirtieth. Murray and Mitch.  After the contest.
+Person2: You're, you're saying so you have to go in there tonight and...
+Person1: You...
+Person2: I'm sorry?
+Person1: You.",0,Non-manipulative,0,Non-manipulative,0.7444896102,0.2555104494,1
+1825,"Person1: Fair Katharine, and most fair, will you vouchsafe to teach a soldier terms Such as will enter at a lady's ear And plead his love-suit to her gentle heart?
+Person2: Your majesty shall mock at me; I cannot speak your England.
+Person1: O fair Katharine, if you will love me soundly with your French heart, I will be glad to hear you confess it brokenly with your English tongue. Do you like me, Kate?
+Person2: Pardonnez-moi, I cannot tell vat is ""like me"".
+Person1: An angel is like you, Kate, and you are like an angel.
+Person2: O bon Dieu! les langues des hommes sont pleines de tramperies.
+Person1: What say you, fair one? That the tongues of men are full of deceits?
+Person2: Oui, dat de tongues of de mans is be full of deceits.
+Person1: I know no way to mince it in love, but directly to say ""I love you"". What! A speaker is but a prater; a rhyme is but a ballad. A good leg will fall; a straight back will stoop; a black beard will turn white; a curl'd pate will grow bald; a fair face will wither; a full eye will wax hollow; but a good heart, Kate, is the sun and the moon, or rather the sun and not the moon; for it shines bright and never changes, but keeps his course truly.",0,Non-manipulative,1,Manipulative,0.3426156342,0.6573843956,0
+78,I think gaming is interesting.,0,Non-manipulative,0,Non-manipulative,0.9878035784,0.0121964198,1
+7331,in jail forever or even executed,1,Manipulative,1,Manipulative,0.0007658107,0.9992341995,1
+16518,"They can remain silent, for which history will be unforgiving.
+Or they can act in the interests of justice and humanity and bring this remarkable Australian citizen home",1,Manipulative,1,Manipulative,0.0009302275,0.9990697503,1
+15763,"Person1: Oh? Anything else?
+Person2: Oh yes. She thinks you like policing because you think you're right about everything. And you're the only one who can do anything. And that when you drink a lot of beer you say things like none of the other police would know a crook from a... um... bag of elbows.",0,Non-manipulative,0,Non-manipulative,0.9175338149,0.0824661925,1
+10957,"Person1: Is this being recorded?
+Person2: This is just an informal discussion.
+Person1: Are you recording it?
+Person2: What does it look like?
+Person1: It looks like he's writing everything down.
+Person2: That's because he is. Does that upset you?
+Person1: No. Why should it?
+Person2: Well, then?
+Person1: I've never seen any of these men before.
+Person2: Take another look at these two.
+Person1: I don't know them.
+Person2: And if I told you their car was parked outside, would that surprise you?
+Person1: Yes, I suppose so.",0,Non-manipulative,0,Non-manipulative,0.8158513308,0.1841486990,1
+100,The assignment deadline is Friday.,0,Non-manipulative,0,Non-manipulative,0.9857507944,0.0142492047,1
+2332,"Person1: ...'Shnook'? 'Dope'? 'Dipstick'? 'Lamebrain'?
+Person2: No, sir.
+Person1: Not even behind your back?
+Person2: Sir! They voted me most likely to succeed!
+Person1: You're fired.
+Person2: But, sir! --
+Person1: Get your feet off that desk.",0,Non-manipulative,1,Manipulative,0.4208073318,0.5791926980,0
+10100,"Person1: I told you. If we... you know do it, they go away until ... we're done.
+Person2: I know, but even if they go away, everybody in America knows what we're doing because... they went away.
+Person1: So? What do they think -- we're not kids --
+Person2: I know, I ...
+Person1: Shari, I really like you...
+Person2: I really like you too...
+Person1: ...if this ...  ... weren't here... ?
+Person2: ... yeah, then, but...
+Person1: So...?
+Person2: Ed... I think we should stop seeing each other.",0,Non-manipulative,0,Non-manipulative,0.5033215880,0.4966784418,1
+7412,good riddance,1,Manipulative,1,Manipulative,0.0011552941,0.9988446236,1
+4253,"Person1: DO YOU WANNA DIE?!
+Person2: No.
+Person1: Yes you do...
+Person2: Look, I'm talking about a business deal here.  I buy the ticket for two hundred, take it to a store where the guy behind the counter...  ...doesn't have a death wish  ...I just made myself a quick thirty eight dollars.",1,Manipulative,0,Non-manipulative,0.8550356627,0.1449643672,0
+8693,"Person1: I'm glad to hear that Zoe's okay.
+Person2: Are you still in touch?
+Person1: Not really.  The last time I saw her was at that clinic.  That was a long time ago.
+Person2: Which one?
+Person1: Which one?
+Person2: Which clinic?
+Person1: I don't remember the name.  It was near a beach.
+Person2: Sunnyridge.  That was a long time",0,Non-manipulative,0,Non-manipulative,0.9099600911,0.0900399685,1
+8737,"Person1: Hi.
+Person2: I'd prefer it if you didn't speak to me.
+Person1: I...
+Person2: ...you know, there's nothing you could say, that could possibly make a difference, so, why don't you just save your breath.",0,Non-manipulative,0,Non-manipulative,0.6705531478,0.3294468224,1
+3234,"Person1: Hiya Allan.
+Person2: Dude, I finally got the venue I wanted.  I'm Performing my dance quintet--you know, my cycle--at Crane Jackson's Fountain Street Theatre on Tuesday night, and I'd love it if you came and gave me notes.",0,Non-manipulative,0,Non-manipulative,0.9524102807,0.0475896858,1
+11231,prelate of the gay lobby,1,Manipulative,1,Manipulative,0.0006836620,0.9993163347,1
+17710,"Person1: Well, congratulations.
+Person2: I'm going to give her a wedding present.  Thought I'd better do it now, before I forget it.  I can drop them on my way to...  That's funny....  Where are those bonds?
+Person1: Bonds, sir?
+Person2: I know I left them there.
+Person1: Maybe Miss Wolf has them.
+Person2: Maybe she has.
+Person1: You're forgetting the check for your suitcase.  It's at the Grand Central.
+Person2: Oh, yes -- yes -- that's right --",0,Non-manipulative,0,Non-manipulative,0.8624490499,0.1375509948,1
+17832,"Person1: All right, lieutenant, give me a name and specifics, I'll have the X.O. file an action first thing in the morning.  A name?
+Person2: It's you, sir.  And it started the day I came here.
+Person1: Oh, really.
+Person2: It's this double-standard, the separate quarters, the deferential treatment.  It's how you pulled out my chair and nearly served high tea the first time we met.
+Person1: Because I was civil, now you're complaining.
+Person2: I can't afford civility, sir.  How am I supposed to fit in with these guys when you've got me set up as an outsider?  Even if I make it under these rules, I still lose, because there'll always be a flag in my file -- ""Yeah, she made it, but...""  I mean, really -- why didn't you just issue me a goddamn petticoat to wear around the base?
+Person1: Did you just have a brain-fart?
+Person2: Pardon?
+Person1: Did you just barge in here and curse at your base commander?  If so, I regard that as a bonafide brain- fart, and I resent it when people fart inside my home.
+Person2: I think you've resented me from the start, sir.",1,Manipulative,1,Manipulative,0.4201232493,0.5798767209,1
+17903,"Person1: My insurance does not cover PMS
+Person2: Then tell them I had a seizure.
+Person1: Is this about Sarah Lawrence? You punishing me?
+Person2: I thought you were punishing me.
+Person1: Why can't we agree on this?
+Person2: Because you're making decisions for me.
+Person1: As a parent, that's my right
+Person2: So what I want doesn't matter?
+Person1: You're eighteen.  You don't know what you want.  You won't know until you're forty-five and you don't have it.
+Person2: I want to go to an East Coast school! I want you to trust me to make my own choices.  I want --",1,Manipulative,1,Manipulative,0.1912640780,0.8087359667,1
+13633,extremely relieved”,1,Manipulative,1,Manipulative,0.0008586068,0.9991413355,1
+3665,So why are our bishops playing dumb,1,Manipulative,1,Manipulative,0.0008359541,0.9991641045,1
+6613,"Manafort was being treated worse than Al Capone, the notorious Prohibition-era Chicago gangster",1,Manipulative,1,Manipulative,0.0007635251,0.9992364645,1
+12992,"Person1: Your pain runs deep.
+Person2: What do you know of my pain?
+Person1: Let us explore it together.",0,Non-manipulative,0,Non-manipulative,0.8968582749,0.1031416506,1
+177,"Person1: Goddamn you, girl! You've made me make a fool out of myself, damn your hide, but let me tell you I am standing at the pass of Thermopylae and I won't budge! The very idea, my own home with children in the house, to say nothing of my wife -- oh-h, you had better believe I am standing at Thermopylae, you little nut, you had better believe it! What are you, crazy? A man is supposed to be a fool like this, but a woman is supposed to have some control and sense! Are you a nitwit? What's the matter with you?
+Person2: Oh-h, I'm sorry. I'm sorry, Mr. Hillyer... I just... couldn't help myself. I'm sorry...",1,Manipulative,1,Manipulative,0.3356769979,0.6643229723,1
+8133,"Person1: Commander, I have to log it...
+Person2: That's a direct order. You didn't see a thing!",1,Manipulative,0,Non-manipulative,0.8876507878,0.1123491973,0
+17991,The notebook was placed on the desk.,0,Non-manipulative,0,Non-manipulative,0.9890961051,0.0109039275,1
+13270,"Person1: You ok?
+Person2: Just thinking about something.
+Person1: What?
+Person2: There's going to be very few virgins left in school on Monday. It could be really dangerous for them if the killer isn't caught.
+Person1: I guess so. Luckily we won't have that problem.",0,Non-manipulative,0,Non-manipulative,0.8553466797,0.1446533203,1
+7757,"Person1: Look, sunshine, we found a sandwich bag of uncut cocaine -
+Person2: Not a tiny little vial -
+Person1: But a big baggie.
+Person2: No don't sit here and feed us some nonsense.
+Person1: You got caught. It's all fun and challenging games till you get caught. But now we gotcha. OK, Mr. Elliot actor, you've just made the big time -
+Person2: You're no longer an extra -
+Person1: Or a bit player -
+Person2: Or a supporting actor -
+Person1: You're a star! And you're gonna be playin' your little one-man show nightly for the next two years for a captive audience -
+Person2: But there is a bright side though. If you ever have to play a part of a guy who faces challenges on a daily basis by tough individuals, you'll have so much experience to draw on -
+Person1: And just think, when you get out in a few years, you'll meet some girl, get married, and you'll be so understanding to your wife's needs, because you'll know what it's like to be a woman.
+Person2: 'Course you'll have a different perspective on things. Traditional experiences just won't feel right anymore -
+Person1: That is, of course, if you don't catch health issues from all your difficult situations.",1,Manipulative,1,Manipulative,0.4940933287,0.5059067011,1
+3371,suicidal modernization,1,Manipulative,1,Manipulative,0.0006316151,0.9993683696,1
+936,I am learning more about music.,0,Non-manipulative,0,Non-manipulative,0.9897755384,0.0102244262,1
+3924,"Person1: So, you doing anything tonight?
+Person2: Working.
+Person1: Hmm, how about tomorrow night?
+Person2: Working.
+Person1: Night after that?
+Person2: Look, you're a nice guy, but I'm not really dating right now.
+Person1: I'm not that good at 'no,' Liza.
+Person2: Too bad.  Because I'm terrible at 'yes.'",0,Non-manipulative,0,Non-manipulative,0.7555944324,0.2444055527,1
+10181,"Person1: I'll tell you something, Annie -- I stood there looking at what was happening to that horse... And, I swear, it felt like the same thing was happening to me.
+Person2: I don't understa-
+Person1: And I have two choices. I can either fight the way things are, or accept them.  See, I always knew I loved you more. Didn't bother me. I always felt lucky... a little amazed... that such a vibrant, beautiful woman would want to be with a man like me... And I guess I thought as long as I did everything right -- if I was the best husband I could be, the best father... even being a good lawyer only mattered to me because of what it meant for us... if I could do all that, it wouldn't make any difference if we loved each other the same or not... I wasn't asking for more. I told myself I didn't need more.  But you don't know how you feel about me. You don't know... if you want a life with me anymore...  And I don't want you to come home until you do know...  ... one way or the other.",1,Manipulative,1,Manipulative,0.4086183608,0.5913816690,1
+14697,debacle without equal in Church history,1,Manipulative,1,Manipulative,0.0007470007,0.9992529750,1
+1471,"Person1: Forget about me.  You have enough problems of your own.
+Person2: ...Do you really want me to forget about you?
+Person1: I don't want to drag you down with me.
+Person2: Daphne, I...",1,Manipulative,1,Manipulative,0.2619726062,0.7380273938,1
+1005,"To teach with such a seemingly intentional lack of clarity inevitably risks sinning against the Holy Spirit, the Spirit of truth",1,Manipulative,1,Manipulative,0.0009877355,0.9990122318,1
+7072,Facebook's Unholy Alliance masters,1,Manipulative,1,Manipulative,0.0007197006,0.9992802739,1
+9069,the deadliest mass shooting in modern U.S. history,1,Manipulative,1,Manipulative,0.0007518786,0.9992480874,1
+17227,"Person1: Do you know who I am, Mr. Worley?
+Person2: I give up. Who are you?
+Person1: I'm the Anti-Christ. You get me in a vendetta kind of mood, you will tell the angels in heaven that you had never seen pure evil so singularly personified as you did in the face of the man who killed you. My name is Vincenzo Coccotti. I work as a counsel for Mr. Blue Lou Boyle, the man your son stole from. I hear you were once a cop so I assume you've heard od us before. Am I correct?
+Person2: I've heard of Blue Lou Boyle.
+Person1: I'm glad. Hopefully that will clear up the how-full-of-shit-I-am question you've been asking yourself. Now, we're gonna have a little Q and A, and, at the risk of sounding redundant, please make your answers genuine.  Want a Chesterfield?
+Person2: No.
+Person1: I have a son of my own. About you boy's age. I can imagine how painful this must be for you. But Clarence and that bitch-whore girlfriend of his brought this all on themselves. And I implore you not to go down the road with 'em. You can always take comfort in the fact that you never had a choice.
+Person2: Look, I'd help ya if I could, but I haven't seen Clarence -",1,Manipulative,1,Manipulative,0.4004434943,0.5995565653,1
+11548,have sunk to their lowest level,1,Manipulative,1,Manipulative,0.0008375866,0.9991624355,1
+13117,"Person1: Is he leaving right this minute?
+Person2: We've got some paperwork to take care of. Pretty soon. Don't worry, you won't run into him in the parking lot.
+Person1: I didn't mean that.
+Person2: I hope the best for you, Miss Dwiggins, with your school and your paper and all.
+Person1: Where will he go?
+Person2: Wherever he wants to. I think he's going back to Millsburg where he's from. It's just about twenty miles from here.
+Person1: Will he be supervised?
+Person2: As much as anybody else is, I guess. Y'all have a good rest of the day now.",0,Non-manipulative,0,Non-manipulative,0.8649963140,0.1350036263,1
+16554,grieve from the bottom of my heart,1,Manipulative,1,Manipulative,0.0010662880,0.9989337325,1
+16312,"Person1: And I don't even know your full name.
+Person2: Easy to fix.  Wyatt Berry Stapp Earp.
+Person1: And I'm Josephine Sarah Marcus. My friends call me Josie.
+Person2: Josie... No, I'm gonna call you Sadie.
+Person1: I hate Sadie.
+Person2: Well you'll always be Sadie to me.
+Person1: Always?
+Person2: Getting late.  We better get back.",0,Non-manipulative,0,Non-manipulative,0.8446007967,0.1553992331,1
+9450,America’s great intelligence agencies,1,Manipulative,1,Manipulative,0.0007164440,0.9992836118,1
+2807,"Person1: What are you doing out there? Are you crazy?
+Person2: There's been a bad accident.
+Person1: In English, Enrique. We're in the United States--
+Person2: I have some friends who have had a accident--
+Person1: You have somebody else out there?
+Person2: We was by the river? And I hear my friend callin' for help, and I look and she has falling in the water--
+Person1: Don't tell me lies, Enrique. Que paso?
+Person2: We was crossin' the river--",0,Non-manipulative,0,Non-manipulative,0.7923684120,0.2076316178,1
+12879,"Person1: You tricked me.  I wouldn't have - I've never - never.
+Person2: I know, but it wasn't all bad was it? I think you found it quite pleasurable.  Oh so soft.  So sensual.
+Person1: Ahhh - no - stop - I mean Janet.  Janet.
+Person2: Shush.  Janet's probably asleep by now. Do you want her to see you like this?
+Person1: Like this.  Like how?  It's your fault - you're to blame.  I thought it was the real thing.
+Person2: Oh come on, Brad, admit it.  It was enjoyable, wasn't it?  There's no crime in giving yourself over to pleasure.",1,Manipulative,0,Non-manipulative,0.5751754045,0.4248245955,0
+15881,Gillum campaign makes promises it knows it can’t keep,1,Manipulative,1,Manipulative,0.0008081811,0.9991918206,1
+1727,"Person1: I just hate to see you pining away. It makes me want to vomit, frankly.  Broken hearts are for assholes.
+Person2: Hey, Iris, you okay?",0,Non-manipulative,0,Non-manipulative,0.8465605974,0.1534393430,1
+640,The store opens at this afternoon.,0,Non-manipulative,0,Non-manipulative,0.9888274670,0.0111725619,1
+17984,The form was approved by the office.,0,Non-manipulative,0,Non-manipulative,0.9891392589,0.0108607933,1
+2141,"Person1: Today, I'm offering you a lousy job at a lousy wage.  You think you're better than that?  Fine.  Show me.  Show me that you're really willing to change and we'll talk about something better. A lot better.  But first, Jack, you gotta earn it.
+Person2: How, Dick?  The way you earned it?  By marrying some rich broad owns the company, selling it off a piece at a time, then divorcing her?  What is this Knute Rockne, pull yourself up by the bootstraps bullshit?  Back in prison, guy like you, place like that, you were ice cream for freaks.  You were a goddamn dumpling.  Maurice and a dozen other guys coulda bled you till you had nothing.  Till you were nothing.  I saved your ass.  So you'll pardon me if I don't wanna sit on a damn stool all day saying ""sign in here please"" or ""hey, pal, you can't park there.""  Okay, Dick?  I can't do it.
+Person1: Jack, I'm disappointed.  I guess I misjudged you.",1,Manipulative,1,Manipulative,0.3791892231,0.6208107471,1
+5317,It’s so ridiculous,1,Manipulative,1,Manipulative,0.0009505493,0.9990494847,1
+7233,"Person1: What do you want?
+Person2: I want to sit.  I want to talk to you.
+Person1: Don't sit down.
+Person2: ...I want to....I want so many things, Claudia. Maybe we can just talk to straighten our things out....there are so many things that I want to tell you --
+Person1: I don't wanna talk to you.
+Person2: Please.  It doesn't have to be now. Maybe we can make a date to sit down, I didn't mean to walk in on you like this --
+Person1: Why are you here, why are you doing this? Coming in here -- you wanna call me a whore?
+Person2: I don't want you to think that I'm that way to you -- I'm not gonna call you a slut or something --
+Person1: Yeah, yeah right -- what are you doing?  WHAT ARE YOU DOING IN MY HOUSE?
+Person2: Don't yell, honey.  Please don't go crazy --
+Person1: I'M NOT CRAZY.  Don't you tell me I'm crazy.
+Person2: I'm not saying that, I'm sorry --
+Person1: I'M NOT CRAZY.  You're the one.  You're the one who's wrong.  You're the one --
+Person2: I have something, so much -- I'm sick, Claudia. I'm sick.
+Person1: Get out of here, get out of my house --
+Person2: Now STOP IT and LISTEN to me right now. I AM DYING, I GOT SICK...now I fell down and I'm Not...DON'T --
+Person1: GET OUT.
+Person2: I'm dying, Claudia.  I have cancer. I have cancer and I'm dying, soon. It's metastasized in my bones and I --
+Person1: LEAVE. YOU LEAVE, YOU GET OUT.
+Person2: I'm not lying to you, I'm not --
+Person1: GET OUT.
+Person2: baby, please, please --
+Person1: I'M NOT YOUR BABY, I'M NOT YOUR GIRL. I'm not your baby --",1,Manipulative,1,Manipulative,0.1750428975,0.8249571323,1
+3213,a deeper malaise in the Guardian and the wider corporate media,1,Manipulative,1,Manipulative,0.0007369975,0.9992629886,1
+7404,"""Here come the Jews.
+They don't like Farrakhan, so they call me Hitler.
+Well, that's a good name.
+Hitler was a very great man.""",1,Manipulative,0,Non-manipulative,0.8693251610,0.1306748092,0
+11145,would not rest until,1,Manipulative,1,Manipulative,0.0008855521,0.9991144538,1
+4956,"Person1: What is it?
+Person2: The video of Milos and Tamina - I told you to erase it.
+Person1: I did.
+Person2: And the whore's murder?  You didn't erase that either, did you?  Don't lie, I won't be angry.
+Person1: Why not?
+Person2: Put the camera down, Oleg.",1,Manipulative,1,Manipulative,0.4363491833,0.5636507869,1
+3920,"Person1: Do you think she's invited you up for her sake or for mine?
+Person2: I haven't really thought about it.
+Person1: Well, you should.",0,Non-manipulative,0,Non-manipulative,0.9004452229,0.0995547771,1
+7793,huge concern for many,1,Manipulative,1,Manipulative,0.0007927352,0.9992073178,1
+1516,"Person1: Mrs. Hinkle... do you drink?
+Person2: No, I don't.
+Person1: So you weren't drunk when you received those alleged obscene phonecalls?
+Person2: I certainly was not!
+Person1: You mean to tell me the day I came over to Mrs. Ackerman's... the day you claim you recognized my voice... you weren't drinking?
+Person2: One beer with lunch is hardly ""drinking"".",1,Manipulative,0,Non-manipulative,0.6137074232,0.3862925470,0
+14315,"Person1: Look, you make this little run for me, I'll buy you a new rig.
+Person2: Last year, this was a new rig.
+Person1: But it wasn't a Kenworth.",1,Manipulative,0,Non-manipulative,0.8832173944,0.1167826653,0
+17982,The museum is open on weekends.,0,Non-manipulative,0,Non-manipulative,0.9893800616,0.0106199607,1
+192,The class is scheduled for tomorrow.,0,Non-manipulative,0,Non-manipulative,0.9873721600,0.0126278568,1
+9786,"Person1: Damn that Charlie I
+Person2: It's not Charlie. It's me.
+Person1: Peggy, let me ask you something.  You're not... expecting are you?
+Person2: At my age? Don't be silly.
+Person1: Thank God for that.
+Person2: Dad.. it's not a big deal. Didn't you ever stay out all night when you were young?
+Person1: Yes but I was a boy. And I still had hell to pay.
+Person2: Calm down. Just listen for a minute.. Please.
+Person1: All right. But this better be good.
+Person2: I want to help with the family finances. I want you to buy some stocks. And gold. By 1980 gold is going to be worth eight hundred dollars an ounce. Then you sell.
+Person1: Do you know how ridiculous you sound? First of all, it's illegal for U.S. citizens to buy gold. And in the second place, the price of gold is regulated by the government.
+Person2: I think they're going to deregulate it.
+Person1: That's your problems The more women think, the more trouble they get into.
+Person2: Oh boy, that's another thing that's going to change. Who's going to think for us? Our husbands? You know, you treat Mom like a maid. It's not entirely your fault. Those were the attitudes in the fifties, and that's the way you raised me. But give Nancy a break, encourage her to go to art school.
+Person1: I've heard just about enough of this lunacy! Go to your room!
+Person2: Listen Dad, please. Buy IBM, buy Polaroid, buy Apple Computer. No, no. Not yet. Buy Xerox!
+Person1: Evelyn, take her to her room!",1,Manipulative,1,Manipulative,0.2708744407,0.7291254997,1
+379,Stalinist sense,1,Manipulative,1,Manipulative,0.0007293150,0.9992707372,1
+2496,"Person1: Lisa, simmer down -- will you?
+Person2: You can't fit in here -- I can't fit in there. According to you, people should be born, live an die on the same --
+Person1: Lisa! Shut up!",0,Non-manipulative,1,Manipulative,0.3699392378,0.6300607324,0
+17877,"Person1: When you go, I go.
+Person2: That's the best I can do.  ...but minute-by-minute, I find myself lingering.
+Person1: ...I just saw my doctor, he told me everything was fine.
+Person2: Your doctor?  Did your doctor say anything about a tiny, undetectable hole in your aorta?  Did he mention an irreparab- ly weak vein in the further reaches of your famous brain?  Were there any prognostications about the possibil- ilites of a fatal collision on a golf cart or suffocating in an avalanche on a ski vacation in Gstaad?
+Person1: No --
+Person2: I hope you realize, Bill...in your office this morning, that was your time.
+Person1: Closer than that.",1,Manipulative,0,Non-manipulative,0.8268894553,0.1731105745,0
+5946,white supremacist,1,Manipulative,1,Manipulative,0.0007799909,0.9992200136,1
+10257,Obviously not going to happen,1,Manipulative,1,Manipulative,0.0007667376,0.9992332458,1
+11173,"Person1: Just hold on buddy boy. Hold on, and wait for Joe. I can't do anything for you, but when Joe gets here, which should be anytime now, he'll be able to help you. We're just gonna sit here, and wait for Joe. Who are we waiting for?
+Person2: Joe.
+Person1: Bet your sweet ass we are.",0,Non-manipulative,0,Non-manipulative,0.8154066801,0.1845932901,1
+1412,a brazen abuse of power,1,Manipulative,1,Manipulative,0.0007462493,0.9992536902,1
+3343,"Person1: You remember when you told me your deepest fear, right?
+Person2: Yeah, I trusted you with that.
+Person1: Strange, I don't even remember that happening.
+Person2: What are you saying?
+Person1: Nothing, just that you owe me, Sam, and I might forget more than you think.",1,Manipulative,0,Non-manipulative,0.6314815283,0.3685184717,0
+9820,"Person1: Mmm, I don't know if you remember me, but we had the worst night of my life together.
+Person2: I remember you.
+Person1: Yes, you do recall, right?
+Person2: I recall you.
+Person1: I was walking past and I saw you in here...
+Person2: Yeah.
+Person1: ...and I thought I'd come in and...and we could replay, uh, the whole, uh...
+Person2: We didn't hit it off.
+Person1: Oh, that's putting it mildly.  We did everything but exchange gunshots.
+Person2: How are you?
+Person1: Good.  How are you?
+Person2: I'm fine.
+Person1: You look wonderful.
+Person2: Oh, no.
+Person1: Yeah, really.  You do.  You do.
+Person2: Yeah?
+Person1: It was a terrible evening.
+Person2: Yeah, it was.
+Person1: Remember slamming the cab door in my face and..  you know, it came very dangerously close to emasculating my nose in a...",0,Non-manipulative,0,Non-manipulative,0.8618405461,0.1381594241,1
+15151,"Further, the FBI insists there is no jihad motive, while saying they don’t know his motive",1,Manipulative,1,Manipulative,0.0007396230,0.9992603660,1
+7585,"Person1: So far so good. We'll need more pictures. Why don't you take them on a field trip tomorrow.
+Person2: And...?
+Person1: And, take some more pictures.
+Person2: Wow, you are smart.
+Person1: And you are great in bed.",0,Non-manipulative,0,Non-manipulative,0.8562705517,0.1437294483,1
+14560,Influence Opinion sample using Social Proof. Value 50.,1,Manipulative,1,Manipulative,0.0008967621,0.9991033077,1
+8327,"Person1: Wait a minute! Who elected you leader a this outfit?
+Person2: Well, Pete, I just figured it should be the one with capacity for abstract thought. But if that ain't the consensus view, hell, let's put her to a vote!
+Person1: Suits me! I'm votin' for yours truly!
+Person2: Well I'm votin' for yours truly too!",0,Non-manipulative,0,Non-manipulative,0.7567510009,0.2432490140,1
+5977,proselytized,1,Manipulative,1,Manipulative,0.0007647937,0.9992352724,1
+1192,"Appeasement through phony deals with a rogue dictatorship does not work, as proven by the infamous Munich Pact signed by British and French Prime Ministers Neville Chamberlain and Edouard Daladier with German Chancellor Adolf Hitler seventy-nine years ago",1,Manipulative,1,Manipulative,0.0007282454,0.9992718101,1
+3549,she and another person cried after Trump won,1,Manipulative,1,Manipulative,0.0012456937,0.9987542629,1
+98,My favorite topic is gaming.,0,Non-manipulative,0,Non-manipulative,0.9905871749,0.0094128475,1
+15593,"Person1: You said you were going to get her out of this.
+Person2: Maybe now you appreciate the danger we're in.  It was touching the way you stood by me in there.  ""Stand by your man"". I was moved.  You were very good.  I don't think he even understands that you did it for him.
+Person1: He doesn't know what's going on. Leave him alone.
+Person2: I'd love to.  But he keeps showing up.  And you keep talking to him.  I can't have that--",1,Manipulative,1,Manipulative,0.4574298263,0.5425701737,1
+8911,"Person1: Okay, Wilhelm, go home now. Go home and think about these past twelve years.
+Person2: I don't understand what you mean.
+Person1: No, that's your problem, Wilhelm. You understand nothing. We'll call you. Go!",1,Manipulative,1,Manipulative,0.4939882755,0.5060116649,1
+14872,"the nation that gave the world the Magna Carta is dead""",1,Manipulative,1,Manipulative,0.0007818576,0.9992181063,1
+3680,"Person1: Wait a minute.  Now I'm remembering. I killed Iris too, didn't I?
+Person2: That's right.  They'll find the original of her snuff clip in your apartment.  The one I left for you at the club was a copy.
+Person1: Was I a really busy guy?  Did I do Tick too?
+Person2: You bet.  Did you like it?",0,Non-manipulative,0,Non-manipulative,0.8952687979,0.1047311723,1
+15642,"Person1: And I thought maybe I'd take up boating. I've always wanted to be a ""coxswain.""
+Person2: Very ambitious. I like that.
+Person1: The thing is, I'll need a first mate.
+Person2: I know where you can find any number of naked girls who'd love to hop on board.",0,Non-manipulative,0,Non-manipulative,0.9113537073,0.0886462852,1
+14817,"Person1: What the hell are you talking about?
+Person2: We know you're a busy man, with plenty of enemies -- we saw the opportunity to do you a favor, and we did.  No strings.
+Person1: No strings.
+Person2: You know there's a Senate Investigating Committee recently set up; we thought it would be unfortunate if they were to trace anything though-provoking to your name.
+Person1: No one can trace anything to me; I pride myself on that.
+Person2: Do you gamble?
+Person1: A little; what's so thought- provoking about that?
+Person2: Do you owe markers?
+Person1: Maybe two, three thousand dollars.",1,Manipulative,0,Non-manipulative,0.7257137299,0.2742861807,0
+11257,"Person1: Barry, I'm completely broke! I know we used to mess with anyone who asked for anything we didn't like, but it's gotta stop.
+Person2: Nonsense.  The guy was going to buy one record -- which we didn't even have -- and leave and never come back again anyway.  Why not have a little fun?  No big deal.
+Person1: What did he ever do to you?
+Person2: He offended me with his terrible taste.
+Person1: It wasn't even his terrible taste. It was his daughter's.
+Person2: Oh, now you're defending that guy?  You're going soft in your old age, Rob.  There was a time when you would have chased him out of the store and up the street.  Now all of a sudden I'm offending your golf buddy.  You're right, Rob.  I am so sorry. How are we ever going to make enough money to get you and Laura into the country club?",1,Manipulative,1,Manipulative,0.3326556385,0.6673443317,1
+9801,why don't they bring up his involvement in the Vince Foster cover-up,1,Manipulative,1,Manipulative,0.0008137597,0.9991862178,1
+3342,lecherous and pathetic,1,Manipulative,1,Manipulative,0.0007156538,0.9992843270,1
+7429,"Person1: You're not safe on your own.
+Person2: You think he's..?
+Person1: Is he Keyser Soze I don't know, Verbal. It seems to me that Keyser Sate is a shield. Like you said, a spook story, but I know Keaton - and someone out there is pulling strings for you. Stay here and let us protect you.
+Person2: I'm not bait. No way. I post today.
+Person1: You posted twenty minutes ago. Captain Leo wants you out of here a.s.a.p., unless you turn state's.
+Person2: I'11 take my chances, thank you. It's tougher to buy the cheapest bag-man than it is to buy a cop.
+Person1: Where are you going to go, Verbal? You gonna run? Turn states evidence. You might never see trial. If somebody wants to get you, you know They'll get you out there.
+Person2: Maybe so, but I'm no rat, Agent Kujan. You tricked me, that's all. I won't keep my mouth shut 'cause I'm scared. I'11 keep it shut 'cause I let Keaton down by getting caught - Edie Finneran too. And if they kill me, it's",1,Manipulative,1,Manipulative,0.1971640587,0.8028359413,1
+467,I watched something related to coding.,0,Non-manipulative,0,Non-manipulative,0.9917934537,0.0082065174,1
+12487,Gun Control Is Now Truly Impossible,1,Manipulative,1,Manipulative,0.0007254654,0.9992745519,1
+1667,My favorite topic is cricket.,0,Non-manipulative,0,Non-manipulative,0.9902543426,0.0097456435,1
+14897,"Person1: Would it work?
+Person2: Yes.  And I think we already know it will.
+Person1: How's that?
+Person2: Down below, Harry said we would all have to die.  Since there was no evidence on that spacecraft that anybody knew time travel through a black hole was possible -- and we all knew -- then we would all have to die before we could tell anyone. Death was the only logical explanation.  But sitting here, we still know.  So how is that possible?  Unless we make ourselves forget.",0,Non-manipulative,0,Non-manipulative,0.8006429076,0.1993570328,1
+7836,utter annihilation,1,Manipulative,1,Manipulative,0.0006494193,0.9993506074,1
+2638,"Person1: That's not what I'm saying at all.  You know where he went?
+Person2: No.
+Person1: He went to meet that stewardess.
+Person2: Does that bother you?",0,Non-manipulative,0,Non-manipulative,0.8467456698,0.1532543302,1
+17267,"Person1: This is the number for Hospice. Ok. Now. As far as the morphine pills go, there is something else to consider that can take the pain away that he is in, there is a very strong and very potent solution of liquid morphine....it's a little bottle, with an eye dropper and it's easy to get in his mouth and drop on his tounge and it will certainly diminish the pain that he is in but you have to realize that once you give it to him; there really is no coming back, I mean, it will certainly cure his pain, but he will float in and out of consciousness, even worse than he is now, Linda.  I mean, any sign of the recognizable Earl will pretty much go away --
+Person2: -- how can I say anything to that -- I don't know what to say to that --
+Person1: The job here is to make him as comfortable as possible -- right now -- our job is to just try and make it as painless as possible. Right?  You understand?",0,Non-manipulative,0,Non-manipulative,0.8176437020,0.1823562980,1
+11698,"Person1: Bad luck, I'm afraid.  It's time to die, little bird.
+Person2: What do you mean?
+Person1: You should have heeded your pointy- eared pal.  These lips can be murder.
+Person2: Then you never loved me?
+Person1: Love you?  I loathe your bipedal arrogance, your animal superiority. My only joy is knowing that even now my poison kiss is sucking the life from your ape-like face.",1,Manipulative,1,Manipulative,0.3747544587,0.6252455115,1
+7756,despotic leader,1,Manipulative,1,Manipulative,0.0006920013,0.9993079901,1
+11720,"Person1: Victor was not a stranger, he was our neighbor.
+Person2: He was not family. Family is all that matters. Do you think if you or I were being dragged from here, any one of them would lift a finger to help us?
+Person1: They do not have your connections.
+Person2: Connections? I have no connections, only favors. If I call to help Victor, a General will think ""Paul Rusesabagina is a fool. He thinks my favors are so numerous and so insignificant as to waste them on everybody."" Then my hard work is doubly squandered. I insult the General and I do not get to use my favor at all. Please leave these things to my good judgment.",1,Manipulative,1,Manipulative,0.2371344566,0.7628654838,1
+6921,"Person1: According to my sources, the world will end on February 14, in the year 2016.
+Person2: Valentine's Day.  That's got to be a bummer. Where did you get that date, Elaine?
+Person1: I received this information from an alien.  I was at the Paramus Holiday Inn, I was having a drink in the bar when he approached me and started talking.  Then he must have used some sort of ray or a mind control device because he made me follow him to his room and that's where he told me about the end of the world.
+Person2: Your alien had a room in the Holiday Inn?
+Person1: It may have been a room on the spacecraft made up to look like a room in the Holiday Inn.  I can't be sure, Peter.
+Person2: No, you can't, and I think that's the whole problem with aliens; you just can't trust them. You may get some nice ones occasionally like Starman or E.T., but most of them turn out to be some kind of lizard.  Anyway, we're just about out of time.  Next week on 'World of the Psychic,' hairless pets.  Until then, this is Peter Venkman saying ...  ... Good night.",1,Manipulative,0,Non-manipulative,0.8672849536,0.1327151060,0
+17050,"Person1: Well, I guess some people have it and some don't.
+Person2: Do you think I have it, Dr. Venkman?
+Person1: Definitely.  I think you may be a very gifted telepath.",0,Non-manipulative,0,Non-manipulative,0.9108939171,0.0891060829,1
+5043,"Person1: By the way, Jeffrey, this story isn't going to the press and I'm going to ask you to consider all you've heard strictly confidential. Do not discuss this business with anyone, but me, or other police personnel. Got it?
+Person2: Got it. Thanks for letting me in on as much as you did.
+Person1: Come on. I'll drive you home. It's on my way.",0,Non-manipulative,0,Non-manipulative,0.7174554467,0.2825445831,1
+13273,"amoral, unfair, or vicious",1,Manipulative,1,Manipulative,0.0007903343,0.9992096424,1
+4775,"something is not adding up,”",1,Manipulative,1,Manipulative,0.0011688003,0.9988312125,1
+3200,howling tantrums,1,Manipulative,1,Manipulative,0.0008076968,0.9991922975,1
+17822,"Person1: Watch it, Heather. You could actually be digesting food.
+Person2: Yeah, where's your urge to purge?",0,Non-manipulative,0,Non-manipulative,0.9389909506,0.0610091053,1
+13888,"Person1: So, what are we waiting for?
+Person2: What?
+Person1: Let's face it.  You want me.",0,Non-manipulative,0,Non-manipulative,0.8761662245,0.1238337457,1
+1575,ammunition was purchased under someone else’s name,1,Manipulative,1,Manipulative,0.0008500824,0.9991499186,1
+11273,"Person1: Where were you for the last hour? I've been lookin' for you?
+Person2: I was right behind you, but you're too dumb to turn around.  If he turned around he might get dizzy and fall down.",0,Non-manipulative,0,Non-manipulative,0.8824912310,0.1175087541,1
+588,"Person1: First. It's our first. I'm just concerned. So... why are you killing yourself?
+Person2: Interesting choice of words. I don't remember. I just know that I want to.
+Person1: Want to kill yourself? Are you saying that you're drinking as a way to kill yourself?",0,Non-manipulative,0,Non-manipulative,0.8345534801,0.1654464751,1
+4110,the tyrants,1,Manipulative,1,Manipulative,0.0007246290,0.9992753863,1
+398,"Person1: Yes -- yes, I am the richest man -- too rich. I can't think of anything but money. That's the trouble with me.
+Person2: But, Mr. Stone, I am hardly to blame for the pricking of your wholly unnecessary conscience.  Is this your signature?
+Person1: You know darn well it is.
+Person2: Gentlemen, the prosecution rests.",0,Non-manipulative,0,Non-manipulative,0.7460350990,0.2539649308,1
+220,What do you think about books?,0,Non-manipulative,0,Non-manipulative,0.9850831032,0.0149168624,1
+5226,disastrously,1,Manipulative,1,Manipulative,0.0007414582,0.9992585778,1
+6480,anti-American,1,Manipulative,1,Manipulative,0.0010149349,0.9989849925,1
+2438,"Person1: Poster-Kleiser.
+Person2: Oh yeah?
+Person1: That's right.
+Person2: I'll call you.
+Person1: Fine.
+Person2: See you later.
+Person1: Anyway, you're crazy.",0,Non-manipulative,0,Non-manipulative,0.8800278902,0.1199720874,1
+7544,Pope John Paul THE GREAT,1,Manipulative,1,Manipulative,0.0008030828,0.9991969466,1
+5521,"Person1: No.
+Person2: Well you're probably right about that. It certainly can't help Sister Agnes to have this investigation continued for any length of time.
+Person1: Why do you call it an investigation? I never have.
+Person2: Your mother was a resident of Saint Catherines home before you moved her.
+Person1: What does this have to do with..?",0,Non-manipulative,0,Non-manipulative,0.7332576513,0.2667423785,1
+4350,"Person1: It was a long time ago... I met him at this place called Moke's... We... became friends... He told me about a job...
+Person2: What job?
+Person1: I don't remember... Anyway, Andy's okay...
+Person2: He's got some messed up friends.",0,Non-manipulative,0,Non-manipulative,0.9481858611,0.0518141128,1
+9145,"Person1: Okay... dead or undead... what do you want from me?
+Person2: A-duh... You're a werewolf. And we, as your victims, have to walk the earth until your curse is lifted.
+Person1: Uh huh... And, supposing I believed that, what could I do about it?",0,Non-manipulative,0,Non-manipulative,0.6351928115,0.3648071587,1
+6282,good Catholics,1,Manipulative,1,Manipulative,0.0007509480,0.9992490411,1
+12212,"Person1: This is just what they want, Buddy. Don't you see it?  They want to drive us apart.  To beat us.  We can't let them do it.  We've been through too much together, Buddy ... We belong together.
+Person2: That's what you said the first time we met.  You didn't even know me.",1,Manipulative,0,Non-manipulative,0.5182383657,0.4817616940,0
+9189,"Person1: I ought to just call this whole thing off right now.
+Person2: Don't do that. Please.  Or I'll kill you.  Please, Danny.
+Person1: What the hell was that? Who told you I was five-0?
+Person2: No one. It was just a test. I need to be sure of who I'm dealing with from time-to-time.",1,Manipulative,1,Manipulative,0.3797892630,0.6202107072,1
+13591,"Person1: I read it in Cosmopolitan.
+Person2: It's an interesting theory.
+Person1: Actually it's a nightmare. I've been desperate for a shag, but watching him suffer was just too much fun. You should try it with Tommy.
+Person2: What, and deny myself the only pleasure I get from him? Did I tell you about my birthday?
+Person1: What happened?
+Person2: He forgot. Useless motherfucker.",0,Non-manipulative,0,Non-manipulative,0.7980126143,0.2019874156,1
+433,I am learning more about college.,0,Non-manipulative,0,Non-manipulative,0.9892783165,0.0107217524,1
+7509,they don't want to bite the hand that feeds them,1,Manipulative,1,Manipulative,0.0007647098,0.9992352724,1
+12932,"Person1: Oh, Jesus, Panes.  I can't, I can't believe that bitch is in my house.
+Person2: You don't know she's a bitch.
+Person1: She's all over him, are you blind?
+Person2: It could be worse.
+Person1: How?
+Person2: She could be playing the role in Joe's movie that should be yours.
+Person1: Forget you, Panes.
+Person2: You see, that's worse.
+Person1: I just wanted tonight to be with the people we love.
+Person2: Like your business managers?
+Person1: They're not just our business managers, Panes.
+Person2: Oh, okay, forgive me.  Your neighbors are here, for heaven's sake.
+Person1: Exactly what I mean.  It's all ruined.
+Person2: It's not ruined, for heaven's sake.  It's one of your parties.
+Person1: I don't want it to be just one of our parties.
+Person2: ""How are you really doing, Panes?"" ""Lousy, thank you, I'm falling apart.""
+Person1: Like the last time.
+Person2: No.  No, not like the last time.  She was the rest of my life.
+Person1: Like the last time.
+Person2: I wasn't finished.
+Person1: Okay.
+Person2: ""We can't stand seeing you like this, Panes.  I hate you being alone.  Why don't you stay with us for a while?"" ""I'd love to, thanks.""
+Person1: It's our anniversary, Panes.
+Person2: I didn't hear me say tonight.
+Person1: We're just feeling our way back.
+Person2: ""Otherwise, we'd insist on your being here.""
+Person1: You know it's true.",1,Manipulative,1,Manipulative,0.3008753061,0.6991246939,1
+2825,America First,1,Manipulative,1,Manipulative,0.0008949409,0.9991050363,1
+1050,The store opens at 3 PM.,0,Non-manipulative,0,Non-manipulative,0.9891327024,0.0108672380,1
+17507,"Person1: But if you're one of the misfits... that's where I come in.
+Person2: I didn't say that I would run... I just...
+Person1: Are you a 5 or a 6?
+Person2: Six. I go red next year.
+Person1: You're years away... I don't know why you're thinking of these things, much less talking about them.  Want to try?",1,Manipulative,0,Non-manipulative,0.7053572536,0.2946427464,0
+8108,"Person1: Yes... the Beautiful Carlotta... the Sad Carlotta...
+Person2: What does a big old wooden house on the corner of Eddy and Gough Street have to do with her?
+Person1: It was hers. It was built for her. Many years ago.
+Person2: By whom?
+Person1: By... no... the name I do not remember. A rich man, a powerful man.  It is not an unusual story. She came from somewhere small, to the south of the city... some say from a mission settlement... young, yes; very young.  And she was found singing and dancing in a cabaret by the man... wait... wait... Ives! His name was Ives!  Yes. And he took her and built for her this great house in the Western Addition... and there was a child. Yes. This was it. The child.",0,Non-manipulative,0,Non-manipulative,0.9138957262,0.0861041993,1
+1944,"Person1: He knows what he's doing.
+Person2: If he won't cooperate?
+Person1: Mr. Sebastian is a host who wants to be appreciated.  We'll appreciate him and he'll cooperate.",0,Non-manipulative,0,Non-manipulative,0.6710575223,0.3289425373,1
+199,The project update was shared 3 PM.,0,Non-manipulative,0,Non-manipulative,0.9886335135,0.0113664120,1
+336,Many people enjoy cricket.,0,Non-manipulative,0,Non-manipulative,0.9910830259,0.0089170299,1
+6301,"Person1: If Corbett's men find out --
+Person2: -- I'm putting him on the plane to Fairbanks, eleven tomorrow.
+Person1: Jiminy Christmas.  What do you want from me?
+Person2: Corbett ruined my two-way.  Go to my place on the Haul Road, tell Anne Marie I'm okay and to sit tight.",0,Non-manipulative,0,Non-manipulative,0.7834127545,0.2165873051,1
+9462,"Person1: I'm sorry. After careful consideration, I regretfully have to decline.
+Person2: C'mon, man, I'm just asking for one Superbowl ring.
+Person1: In exchange for eternal damnation of your soul? You're too nice of a guy for me to want to do that to you, Mr. Marino.
+Person2: You did it for Namath.
+Person1: Yeah, but Joe was coming here anyways. Just go back to Earth and enjoy your records and the Hall of Fame and the beautiful family and all that.
+Person2: This is bullshit, man.  I'm gonna win the Superbowl this year, with or without you!
+Person1: Now you're talking.",1,Manipulative,1,Manipulative,0.3117812276,0.6882187724,1
+13416,"Person1: Shit! Come on!
+Person2: Watch which friends you do play with. A record like yours could land you in jail, get you kicked out of school, no colleges would take you. No future. Exiled from everyone and everything you love.",0,Non-manipulative,0,Non-manipulative,0.8936323524,0.1063676775,1
+3620,Does anyone really think Iran will be better off if Trump puts a bunch of “former” terrorists in charge of the country?,1,Manipulative,1,Manipulative,0.0006907873,0.9993091822,1
+6145,"Person1: Hey, 'Top.'  What's the op?
+Person2: Rescue mission.  There's some juicy colonists' daughters we gotta rescue from virginity.",0,Non-manipulative,0,Non-manipulative,0.9526176453,0.0473823547,1
+3259,"Person1: Listen to me.  You have to consider the possibility that God doesn't like you, he never wanted you.  In all probability, He hates you.  This is not the worst thing that can happen...
+Person2: It isn't... ?
+Person1: We don't need him...
+Person2: We don't... ?",1,Manipulative,1,Manipulative,0.3686738312,0.6313260794,1
+8231,Francis made it clear that the Argentine bishops’ interpretation of AL allowing public adulterers to receive Holy Communion “explains precisely the meaning of Chapter VIII of ‘Amoris Laetitia.’ There are no other interpretations.”,1,Manipulative,1,Manipulative,0.0008127569,0.9991872907,1
+1517,I think coding is interesting.,0,Non-manipulative,0,Non-manipulative,0.9872481227,0.0127518438,1
+129,My favorite topic is football.,0,Non-manipulative,0,Non-manipulative,0.9904976487,0.0095023494,1
+6473,social justice crybullying,1,Manipulative,1,Manipulative,0.0006954720,0.9993045330,1
+6355,the terrorist,1,Manipulative,1,Manipulative,0.0007122264,0.9992877841,1
+8731,a youthful vanguard,1,Manipulative,1,Manipulative,0.0007802177,0.9992197752,1
+13246,"Person1: I once promised you a fast ticket, Jordan, and I always meant to make good on that.  Come work for me.  I can always use a hard-charger on my team.
+Person2: You promise Wickwire a fast ticket, too?
+Person1: I've had no direct communication with him since this whole thing began.  And that's quite verifiable.
+Person2: I'm sure it is.
+Person1: You'll think about my offer?
+Person2: You know, I wonder what the SecNav would think about it.  If I spoke with him.
+Person1: Well, I spoke with Mr. Hayes this morning myself -- and told him the deal was off.  No more test cases. He was only too happy to oblige.  Don't play politics with me, little darlin'.  You'd be up way past your bedtime.",0,Non-manipulative,0,Non-manipulative,0.6482384801,0.3517614603,1
+10704,"Person1: For the love of God would you two give it a rest?  Lord almighty.  In all my years I have never seen anything so pathetic.  How far did you think you were going to get with this?  Neither one of you can wait to slit the others throat.  Now use what little smarts you got.  If I was going to bust you I wouldn't have waited until after you killed Jake.
+Person2: What do you want?
+Person1: Same thing you want.  I want to be out of Sierra; to be able to do as I please.  But that takes money.",0,Non-manipulative,1,Manipulative,0.4259868860,0.5740131736,0
+9390,"Person1: No thanks.
+Person2: No thanks. what does that mean?
+Person1: I don't want to go.
+Person2: Go where?
+Person1: On a ride.
+Person2: A ride?. Hell, that's a good idea. okay, let's go. Hey, let's go.",0,Non-manipulative,0,Non-manipulative,0.6387158632,0.3612841368,1
+6271,call that nation back to a path that would secure freedom for her children and her children’s children instead of a path to national suicide,1,Manipulative,1,Manipulative,0.0007535628,0.9992464781,1
+3934,shouting match,1,Manipulative,1,Manipulative,0.0008923939,0.9991075397,1
+3928,has been blasting,1,Manipulative,1,Manipulative,0.0014576440,0.9985424280,1
+16397,"Person1: Shut up.
+Person2: Lucy, do you know for sure you're going to get that scholarship?",0,Non-manipulative,0,Non-manipulative,0.9126996398,0.0873003379,1
+312,I was reading about basketball yesterday.,0,Non-manipulative,0,Non-manipulative,0.9884540439,0.0115459636,1
+15234,shocking move,1,Manipulative,1,Manipulative,0.0008476917,0.9991523027,1
+16023,the Attorney General of the United States should step in and put an end to Special Counsel Robert Mueller’s long-running Russia probe,1,Manipulative,1,Manipulative,0.0008546090,0.9991453886,1
+892,Emotional Engagement sample using Fear Appeal. Value 20.,1,Manipulative,1,Manipulative,0.0008009330,0.9991990924,1
+7436,how badly Trump does his job,1,Manipulative,1,Manipulative,0.0007183925,0.9992815852,1
+5975,rocked by clergy sex abuse scandals,1,Manipulative,1,Manipulative,0.0008666724,0.9991334081,1
+521,The system update completed successfully.,0,Non-manipulative,0,Non-manipulative,0.9908190370,0.0091809323,1
+4843,earthshattering new,1,Manipulative,1,Manipulative,0.0008237122,0.9991763234,1
+2644,"Person1: Whoa, Elizabeth. A little hostile, there. Maybe you should be the one in therapy. Then Mom and Dad can pay someone two hundred dollars an hour to listen to all of your thoughts... so we won't have to.
+Person2: Maybe you'd like to tell Mom and Dad why you stopped taking your medication.",0,Non-manipulative,0,Non-manipulative,0.8836095333,0.1163905039,1
+3608,"Person1: God can't help her, Mr. Watson. Only you can help her.
+Person2: Only you.
+Person1: You're wasting time.",0,Non-manipulative,1,Manipulative,0.3877655864,0.6122344136,0
+11706,"Person1: Larry, I'm gonna kill him.
+Person2: Goddamn you, Joe, don't make me do this!
+Person1: Larry, I'm askin' you to trust me on this.
+Person2: Don't ask me that.
+Person1: I'm not askin', I'm betting.",0,Non-manipulative,1,Manipulative,0.1864389926,0.8135610223,0
+9844,"Person1: You know what to do?
+Person2: Yeah, yeah.
+Person1: Now this is important. Make sure you leave the house when you make the call. You understand? Do you hear me? It's important.  Call from an outside phone. I mean it.
+Person2: Jesus! You must think I'm dumb. What are you bugging me for? I know what to do!
+Person1: Just make sure you do it. You know what I mean?",0,Non-manipulative,1,Manipulative,0.3215230703,0.6784769893,0
+1868,The report was submitted yesterday.,0,Non-manipulative,0,Non-manipulative,0.9892633557,0.0107366564,1
+221,My favorite topic is coding.,0,Non-manipulative,0,Non-manipulative,0.9905230403,0.0094768992,1
+15591,"Person1: I didn't mean for you to pay me for that.
+Person2: I know you didn't but you have been so thoughtful.
+Person1: But when your sunflowers come up, I'll pay you for them.
+Person2: I planted a row just for you and you don't owe me anything.",0,Non-manipulative,1,Manipulative,0.3741595447,0.6258404851,0
+1737,we are not being told what actually happened that fateful night,1,Manipulative,1,Manipulative,0.0008535461,0.9991464615,1
+5196,"Person1: What are you going to tell the little ones?
+Person2: I'll tell them Fuzzy was adopted.
+Person1: Why would the little ones believe that anyone would adopt him?
+Person2: They'll believe it because they want to believe it.
+Person1: Shouldn't we tell Homer?
+Person2: If Homer wanted to know what was happening here, he could pick up a telephone and call us.",1,Manipulative,1,Manipulative,0.3560601175,0.6439398527,1
+2,Many people enjoy books.,0,Non-manipulative,0,Non-manipulative,0.9905298352,0.0094701657,1
+15948,"Person1: I can't.
+Person2: For evil to bend its knee, admit its guilt, implore His forgiveness, is the hardest thing on earth --
+Person1: I want to, Bembry, but I can't.
+Person2: -- the hardest and the greatest.
+Person1: I can't.
+Person2: For evil to bend its knee, admit its guilt, implore His forgiveness, is the hardest thing on earth --
+Person1: I want to, Bembry, but I can't.
+Person2: -- the hardest and the greatest.
+Person1: I don't know what to say to Allah.
+Person2: Have you ever bent your knees, Malcolm?",0,Non-manipulative,1,Manipulative,0.3810904920,0.6189095378,0
+11198,right-wing Islamophobes,1,Manipulative,1,Manipulative,0.0007544768,0.9992455244,1
+420,"Person1: I want you out now
+Person2: Leave!? Who the hell do you think you are?
+Person1: I'm your landlady",0,Non-manipulative,0,Non-manipulative,0.6953079104,0.3046920002,1
+406,the stupidity of the American government,1,Manipulative,1,Manipulative,0.0007100762,0.9992898703,1
+25,"Person1: Look at that, man.  Big deal.
+Person2: I know.
+Person1: I mean it's like, you know, I do my art because that's what I am, you know?  I'm an artist.  I'm not like a banker, you know.  Like I create.
+Person2: I know, man.
+Person1: But it bugs me when someone rips off our ideas, our concepts, and people freak out about it, you know, and tell us ours stinks!
+Person2: I know, man.
+Person1: I mean, screw them, you know?  I'm just gonna go right on creating 'cause it comes from here -  you know?
+Person2: I know, man.",0,Non-manipulative,0,Non-manipulative,0.6833923459,0.3166076839,1
+4863,"Person1: What are you doing?
+Person2: I have to go...
+Person1: You can't go yet.  We've got so much to talk about...",0,Non-manipulative,0,Non-manipulative,0.8529350758,0.1470649093,1
+5305,Encourage Financial Action sample using Authority Bias. Value 500.,1,Manipulative,1,Manipulative,0.0007035009,0.9992964268,1
+8843,future bliss in heaven,1,Manipulative,1,Manipulative,0.0008727026,0.9991273284,1
+8644,he put other seminarians at risk,1,Manipulative,1,Manipulative,0.0006916156,0.9993083477,1
+12870,"Person1: Tell me, Vincent.  Do you believe in Santa Claus?
+Person2: Can't say that I do.
+Person1: Neither do I.  But my children, they're still young.  Do you know who they like even more than jolly old Saint Nicholas?  His helper, Black Peter. An old Russian fairy tale tells of how Santa got so busy looking after all the good kids, he had to hire a helper to punish all the bad kids.  That was Black Peter's job.  He was given the list of all the bad children, and he would visit them in their homes late at night.  And if he caught them not saying their prayers, he would leave a bundle of wooden switches outside their door.  That was a warning.  If they continued to misbehave, he would swoop down and take the children away. And they would never be seen again.",0,Non-manipulative,0,Non-manipulative,0.8730822802,0.1269176900,1
+7204,"Person1: The biggest waste of time since television.
+Person2: Do you remember anything I've said that wasn't negative?",1,Manipulative,0,Non-manipulative,0.9300856590,0.0699143335,0
+4459,"Person1: It's surprising how easily a member of the press can purchase information from the men in your precinct.
+Person2: David... please...
+Person1: I visited your home this morning, after you left.",0,Non-manipulative,0,Non-manipulative,0.9006109238,0.0993890911,1
+6492,"Person1: Follow me! We're going to have to jump over the rail!
+Person2: Are you crazy?
+Person1: Don't worry!",0,Non-manipulative,0,Non-manipulative,0.8625296354,0.1374703497,1
+610,"Person1: Alright I'm here, now show your  face so we can finish this.
+Person2: It's good to see you again Sidney. I was growing real impatient. Go ahead. Explore. I'll catch up with you later.",0,Non-manipulative,0,Non-manipulative,0.9338194132,0.0661806464,1
+12163,"Person1: You know, if you let me come over to your place once in a while, you could put on a clean shirt in the morning.
+Person2: What makes you think I have any clean shirts at my place?",0,Non-manipulative,0,Non-manipulative,0.8262463212,0.1737536192,1
+1757,"Person1: Sure it is. I think tonight Brady was ready to make a commitment.  But now my future relationship, my engagement, my marriage, my children, your grandchildren, have all been wiped out because I have to baby sit tonight.
+Person2: I'm sorry I ruined everything. If I wasn't here you could go out.",0,Non-manipulative,0,Non-manipulative,0.7637707591,0.2362292409,1
+9196,"Person1: You shut up. Who do you think you are?
+Person2: There's a bomb here. It's going to go off at seven-thirty.",0,Non-manipulative,0,Non-manipulative,0.9499635100,0.0500364713,1
+247,I think basketball is interesting.,0,Non-manipulative,0,Non-manipulative,0.9875389338,0.0124610728,1
+2386,"Person1: I tried to be late, John- it would have been easier if you'd gone.
+Person2: We're not much good at goodbyes, Helena.
+Person1: Tell me about Beaumont- does he understand how brilliant you are, how lucky he is to have you?
+Person2: It was embarrassing- the man showered me with compliments.",0,Non-manipulative,0,Non-manipulative,0.8266026378,0.1733974218,1
+86,What do you think about cricket?,0,Non-manipulative,0,Non-manipulative,0.9838078618,0.0161921736,1
+17471,"Person1: She's in love.
+Person2: You're crazy.  I think you're in love.",0,Non-manipulative,0,Non-manipulative,0.9299692512,0.0700307935,1
+15156,"Person1: So...
+Person2: So... I'm sorry. I've been a selfish shit and I'm sorry.
+Person1: No, Billy. I'm the one who's been selfish and self-absorbed with all of my post traumatic stress.
+Person2: You lost your mom...
+Person1: But you're right -- enough is enough. I can't wallow in the grief process forever and I can't keep lying to myself about who my mom was.",0,Non-manipulative,1,Manipulative,0.2899572551,0.7100427151,0
+12201,"Person1: Yes?
+Person2: Are you Herr Mozart?
+Person1: That's right.
+Person2: My name is Lorl, sir. I'm a maidservant. I was asked to come here and offer my services to you.
+Person1: What?
+Person2: They'll be paid for by a great admirer or yours who wishes to remain anon - anonymous.",0,Non-manipulative,0,Non-manipulative,0.8177124858,0.1822875589,1
+4496,"Person1: Thank you.  Now, repeat after me-- Spider-Man is a good guy. On the side of right, and niceness, and cute baby animals and all that.
+Person2: Frmpph-yrr.
+Person1: Fine.",0,Non-manipulative,0,Non-manipulative,0.9325171113,0.0674829036,1
+6082,"a grooming gang, a predator priest",1,Manipulative,1,Manipulative,0.0007223120,0.9992776513,1
+7569,Racist Jewish Supremacists,1,Manipulative,1,Manipulative,0.0007256226,0.9992744327,1
+14395,"Person1: Son. About Rasputin --
+Person2: Don't worry. I'll get him soon enough --
+Person1: Listen to me. This time is different. There's more at stake than ever before.
+Person2: How hard can it be? I punched the crap out of that thing that he sent -- ouch!!
+Person1: I worry about you.
+Person2: Me?? C'mon --
+Person1: Well, I won't be around forever, you know?
+Person2: Oh, stop that --  Damn! Be careful, there --",1,Manipulative,1,Manipulative,0.4314913750,0.5685085654,1
+1476,"Person1: I was praying this curse would have ended with me.
+Person2: But it didn't. And now I need info to make things right again and you're the only one who can give it to me.
+Person1: There is no ""right"". When you change who people are, you destroy who they were.
+Person2: Who's to say you can't make things better?",0,Non-manipulative,1,Manipulative,0.2006271034,0.7993729115,0
+10015,Kavanaugh Derangement Syndrome,1,Manipulative,1,Manipulative,0.0007050147,0.9992949963,1
+2210,"Person1: I saw the flag signal--what's up?
+Person2: Nothing, that's the problem--the story's gone underground.
+Person1: You thought I'd help out on specifics?  I'll confirm what you get, try to keep you on the right track, but that's all.  Are you guys really working?  How much?
+Person2: I don't know maybe sixteen, eighteen hours a day--we've got sources at Justice, the FBI, but it's still drying up.
+Person1: Then there must be something, mustn't there. Look, forget the myths the media's created about the White House-- the truth is, these are not very bright guys, and things got out of hand.
+Person2: If you don't like them, why won't you be more concrete with me?
+Person1: Because the press stinks too--history on the run, that's all you're interested in.  You come up with anything?
+Person2: John Mitchell resigned as head of CREEP to spend more time with his family. That doesn't exactly have the ring of truth.  Howard Hunt's been found--there was talk that his lawyer had 25 thousand in cash in a paper bag.
+Person1: Follow the money. Always follow the money.
+Person2: To where?
+Person1: Go on.
+Person2: This man Gordon Liddy--he's going to be tried along with Hunt and the five burglars--we know he knows a lot, we just don't know what.
+Person1: You changed cabs? You're sure no one followed you?
+Person2: I did everything you said, but it all seemed--
+Person1: --melodramatic?  Things are past that--remember, these are men with switchblade mentalities who run the world as if it were Dodge City.
+Person2: What's the whole thing about--do you know?
+Person1: What I know, you'll have to find out on your own.
+Person2: Liddy--you think there's a chance he'll talk?
+Person1: Talk? Once, at a gathering, he put his hand over a candle. And he kept it there. He kept it right in the flame until his flesh seared. A woman who was watching asked, ""What's the trick?"" And he replied. ""The trick is not minding.""",0,Non-manipulative,1,Manipulative,0.3680868149,0.6319131851,0
+1761,"Person1: -- is that what this is all about?
+Person2: Yes and you don't have to be sarcastic about it, that's a beautiful thing he's doing -- some people do more than go to the beauty parlor and shop at Saks --
+Person1: Lester, you're a miserable man. You're not helping anybody. You're just twisting arms to raise money for a lot of silly son of a bitches that are out for themselves -- this is just business, don't kid yourself. And you know the worst thing about it, even if it does somebody some good somewhere which I can't possibly imagine, you'll never know the difference. You're just sweating and kidding yourself - and you're kidding yourself if you think your new business partner is going to keep his hands off that girl -- or that she'll keep her hands off him.
+Person2: What are you talking about?
+Person1: -- think what you have time to think, Lester.",1,Manipulative,1,Manipulative,0.3649603426,0.6350396872,1
+14126,"If we don’t carry on doing stuff here, at one point something will happen and it will get out of our control and cause huge devastation all around the world",1,Manipulative,1,Manipulative,0.0007792789,0.9992207289,1
+1845,"Person1: He should have armed himself if he was gonna decorate his saloon with the body of my friend.
+Person2: I guess you are Three-Fingered Jack out of Missouri, killer of women and children.
+Person1: I have done that... killed women and children... I have killed most everything that walks or crawls an' now I have come to kill you, Little Bill, for what you done to Ned.  Now step aside. boys.",0,Non-manipulative,1,Manipulative,0.4319505394,0.5680494905,0
+897,I spent some time on books today.,0,Non-manipulative,0,Non-manipulative,0.9907966852,0.0092033418,1
+1593,"Person1: Try and understand this. I'm a decent Republican. I believe in Richard Nixon. I worked in the White House four years--so did my wife. What happened on June 17 I don't think the President knew anything about. Some of his men I'm not so sure of.
+Person2: Do you think the truth will come out at the trial?
+Person1: That's another of the things I'm not so sure of.
+Person2: Because people at the Committee were told to lie to the prosecutors?
+Person1: We were never told flat out ""Don't talk."" But the message was clear.
+Person2: To cover up?
+Person1: Well, they sure didn't ask us to come forward and tell the truth.",0,Non-manipulative,0,Non-manipulative,0.6035797596,0.3964202106,1
+10601,"Person1: Says here you're getting Martin Weir for the part of Lovejoy.
+Person2: Yeah, we're getting Martin.
+Person1: No shit, come on. How you gonna do that?
+Person2: I put a gun right here...  ...and I tell him, 'Sign the paper Marty or you are dead.' Like that.
+Person1: I wonder, would that work?  You know who I see for Al Roxy? Harvey Keitel. The man could do it in his sleep.
+Person2: Harvey Keitel. Yeah. Maybe. He was pretty good in the movie ""Fingers"".
+Person1: I missed that one. Or, hey, you know who else? Morgan Freeman. You know Morgan?
+Person2: Yeah, Morgan Freeman. But he's a colored guy.
+Person1: So what? Where's it say in this script he's white? Color is what the part needs, man, somebody to do it has some style. The way it is now, Ronnie could do it, play himself, some cracked out asshole.  So whatta you think of the script?",0,Non-manipulative,0,Non-manipulative,0.7446236610,0.2553762794,1
+4781,"Person1: I don't want no more surprises. We do this the way I laid it out, or we don't do it at all.
+Person2: What the hell you talkin' bout?
+Person1: Sheronda passin' the money onto someone else, that's what the hell I'm talkin' 'bout.
+Person2: How do you know she did that?
+Person1: I was there, I saw her do it.
+Person2: Well, you weren't supposed to be there.
+Person1: I know, but I hung around, 'cause I figured you'd try an' pull some shit like this.
+Person2: Now, hold on there. I ain't pullin' no shit. It's my money, I can do whatever I wanna do with it.
+Person1: Not when it's my risk you don't. We do this my way or forget it.",1,Manipulative,1,Manipulative,0.2662883699,0.7337115407,1
+13711,"Person1: Do you take sugar?
+Person2: Yes, two please. I'm sorry, I didn't mean to pry, it's just that I really loved your book",0,Non-manipulative,0,Non-manipulative,0.9327597618,0.0672402158,1
+10917,counterfeits,1,Manipulative,1,Manipulative,0.0006634336,0.9993365407,1
+431,"Person1: Do you think he can do it?
+Person2: I don't know.
+Person1: He's a very sweet man.
+Person2: Where are you going now?
+Person1: Home.
+Person2: Someone waiting for you?
+Person1: No one's waiting.
+Person2: There's a certain kind of wounded young man who uses his oddness to get laid. Is that our Steven?
+Person1: If I'm sleeping with him, and I haven't said I am, then so what?
+Person2: So everything. That's so what. So I begin to hate him. So I want to do him grave harm.
+Person1: But you don't even know me. How can you care what I do with whom?
+Person2: I know you both. Enough. How much knowledge does it take before a man does something crazy.
+Person1: Do you want to talk about doing crazy things.
+Person2: Yes.
+Person1: Never mind.",0,Non-manipulative,1,Manipulative,0.3004551530,0.6995448470,0
+13238,"Person1: Look.  I know they hate me.
+Person2: They don't hate you --
+Person1: And what you're telling them is keep hating her -- keep up the good work --
+Person2: Nobody's telling them to hate you --
+Person1: Really?  Look in your ex-wife's eyes.
+Person2: It's complicated for Jackie.  It's complicated for me...You don't have kids -- you don't understand --
+Person1: Oh right...So it's just complicated for you and Jackie -- for me it's pretty simple cause I just don't understand...
+Person2: No you don't.  And I'm not gonna screw with my kids heads right now --
+Person1: You know I don't need another person in this family making me feel like an idiot...your ex-wife's doing a bang up job and I have to face it every Tuesday and Thursday and every other goddamn weekend and I just don't know how the hell you were married to her for so goddamn long!  Jesus what did you see in her?  I don't get it -- I just don't get it.",1,Manipulative,1,Manipulative,0.1930798441,0.8069201708,1
+16100,"Person1: Let's do it here.
+Person2: What about him?
+Person1: Let him watch.  I want him to know what he's missing.",0,Non-manipulative,0,Non-manipulative,0.8685268164,0.1314731538,1
+12418,One can only speculate as to what the reasons for these lies actually are?,1,Manipulative,1,Manipulative,0.0008140401,0.9991859794,1
+102,"Person1: I wonder if you really like all these old records or if you only like the fact that nobody else likes them?
+Person2: Who knows?",0,Non-manipulative,0,Non-manipulative,0.9354606867,0.0645393357,1
+1193,"Person1: ...wouldn't let you settle it, huh?
+Person2: Hell, you know how Skinny is. Says he's gonna shoot 'em... an I says, ""Skinny, you can't do that,"" an' he says, ""Well, then get Little Bill down here an' let's settle this"" an' I says, ""Bill's sleepin', Skinny,"" an'...",0,Non-manipulative,0,Non-manipulative,0.8333649039,0.1666350663,1
+906,"Person1: ...Hello?
+Person2: You're the nastiest dirtbag I know in this stinking City!
+Person1: Hi Ma...
+Person2: I've been playing twice a week for 20 years, 20 years I've been eating those shitty croquettes.",1,Manipulative,0,Non-manipulative,0.8785567284,0.1214432716,0
+10693,"Person1: TRY TO REEF LYING TO ME NOW. I KNOW EVERYTHING .
+Person2: I don't know what you're talking about.
+Person1: YOU KNOW. YOU'VE KNOWN THIS WHOLE TIME. TELL ME THE TRUTH.",1,Manipulative,1,Manipulative,0.3891724348,0.6108275652,1
+15434,"Person1: What was she to you?
+Person2: I don't think that you would understand if I told you.
+Person1: I think I understand without your telling me. I know something of your history, Jason. I know that you haven't written for ten years.
+Person2: I've lost my knack.
+Person1: After that wonderful first book - after all the adulation and the good reviews?",0,Non-manipulative,0,Non-manipulative,0.5759814978,0.4240185022,1
+6835,"Person1: Hey, careful on the jacket.  This is Armani.  You angry?
+Person2: I've had enough of this shit.  You're on foot, Lenny.
+Person1: In LA?  Are you crazy?",1,Manipulative,0,Non-manipulative,0.7793966532,0.2206033468,0
+1194,"Person1: Would you mind walking ahead of me to the sun porch. I feel funny about coming into a dark house.
+Person2: But it's light in there now.
+Person1: Please.",0,Non-manipulative,0,Non-manipulative,0.9367489219,0.0632510856,1
+15589,"Person1: If you're heading towards her room, you won't find her.
+Person2: Where is she?
+Person1: You don't know?  She left thirty minutes ago.
+Person2: Where'd she go?
+Person1: She wouldn't say. She apologized to your aunt and told her she was going to stay with some friends.  You blew it, Sebastian. That girl has come to her senses and she will never go near you again.",0,Non-manipulative,0,Non-manipulative,0.5789652467,0.4210347831,1
+144,I think cricket is interesting.,0,Non-manipulative,0,Non-manipulative,0.9875422120,0.0124578346,1
+5455,"Person1: What d'you want?
+Person2: What?
+Person1: What you got me up here for?
+Person2: Oh, difficult, it's so difficult. You're a nice person, Joe -- I should never have asked you up -- a lovely person. Oh, how I loathe life. I loathe it. Please go. Please.
+Person1: You want me to leave?
+Person2: No, yes. No, I mean yes please go. Help me to be good. Come back tomorrow. Promise.
+Person1: I'm going to Florida.
+Person2: This is terrible. I meet someone who -- then -- wait, I want to give you a present. For your trip. You'll let me please...",0,Non-manipulative,1,Manipulative,0.3981319070,0.6018681526,0
+8542,"Person1: My father's company imports and exports. Archaeology is part of the business. We happen to get along just fine, smartass. Look, why don't you bust somebody else's balls for a change.
+Person2: I thought you meant...
+Person1: You thought I meant...too tough to apologize, huh? You must have been a very lonely girl.",1,Manipulative,0,Non-manipulative,0.8358441591,0.1641558111,0
+1337,in the name of the Holy See,1,Manipulative,1,Manipulative,0.0010082878,0.9989916682,1
+2077,"Person1: Remember eventually revenge is carefully...  Have you tired juxtaposing the words?
+Person2: Oh, c'mon.  We're not going to spend any more time on this crap, are we?  It doesn't mean anything.  It's Sanderson!
+Person1: It isn't him.  Frank, you brought me in on this in the beginning because you wanted my opinion if he was capable of doing this.
+Person2: Jesus, you're sleeping with the guy. You've lost your perspective.  You can't possibly be unbiased.",1,Manipulative,1,Manipulative,0.2139628381,0.7860372066,1
+3610,they dressed it up,1,Manipulative,1,Manipulative,0.0009420512,0.9990579486,1
+13432,"Person1: No. But things ain't always like they seem, Arletta. You know that. A man's gotta go his own way.
+Person2: Well, I don't know, I just wash my hands of it, I guess I just got to love you and let go.",1,Manipulative,0,Non-manipulative,0.8437858224,0.1562142372,0

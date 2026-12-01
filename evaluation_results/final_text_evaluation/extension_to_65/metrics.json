@@ -1,0 +1,486 @@
+{
+  "evaluation": "SignalGuard end-to-end text orchestration evaluation, extended to 65",
+  "status": "partial",
+  "started_at_utc": "2026-11-30T18:58:10.727635+00:00",
+  "finished_at_utc": "2026-11-30T18:59:43.798704+00:00",
+  "maximum_extension_runtime_seconds": 5400,
+  "stop_reason": "extension_error:KeyError",
+  "selected_sample_count": 65,
+  "completed_sample_count": 51,
+  "recorded_sample_count": 51,
+  "failed_sample_count": 0,
+  "failed_samples": [],
+  "incomplete_sample_count": 0,
+  "degraded_sample_count": 0,
+  "degraded_sample_ids": [],
+  "not_attempted_sample_ids": [
+    "test-052",
+    "test-053",
+    "test-054",
+    "test-055",
+    "test-056",
+    "test-057",
+    "test-058",
+    "test-059",
+    "test-060",
+    "test-061",
+    "test-062",
+    "test-063",
+    "test-064",
+    "test-065"
+  ],
+  "class_mapping": {
+    "0": "Neutral / non-manipulative",
+    "1": "Manipulative"
+  },
+  "class_distribution": {
+    "selected": {
+      "0": 32,
+      "1": 33
+    },
+    "completed": {
+      "0": 26,
+      "1": 25
+    },
+    "failed": {
+      "0": 0,
+      "1": 0
+    },
+    "not_attempted": {
+      "0": 6,
+      "1": 8
+    }
+  },
+  "split_verification": {
+    "test_split_rows": 298,
+    "test_split_class_distribution": {
+      "0": 149,
+      "1": 149
+    },
+    "selected_sample_count": 65,
+    "selected_class_distribution": {
+      "0": 32,
+      "1": 33
+    },
+    "additional_sample_count": 15,
+    "additional_class_distribution": {
+      "0": 7,
+      "1": 8
+    },
+    "seed": 42,
+    "saved_splits_available": true,
+    "training_text_overlap_count": 0,
+    "validation_text_overlap_count": 0,
+    "training_source_row_overlap_count": 0,
+    "validation_source_row_overlap_count": 0,
+    "independence_verified": true
+  },
+  "model_and_dataset": {
+    "test_csv_sha256": "7b03d8360892393dac659f8985fb1165f9c2e272e0f1dda6a22e0ca315c5412a",
+    "training_csv_sha256": "52efd8943fd842f1bd189e730fcebc78f86c975fdfae720e9b98ad4a26b5edd2",
+    "validation_csv_sha256": "121f8b0c210f05ab312a9bf377f382c640e5c1d55b5907938325f24de3c99f2d",
+    "roberta_model_dir": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\ai_models\\roberta",
+    "roberta_config_sha256": "bfc24bba8edd96e9be2d189ebdaa852dfef4cb9f0408d5196e0b615ac914fa62",
+    "roberta_weights_sha256": "35e4dda1ad809a02cf46810acc17c94cdc7a9ab11c730e9df7d6c307240cfb74",
+    "production_pipeline": "orchestrator.analyze(text), text input only",
+    "llm_model": "openai/gpt-oss-120b",
+    "provider": "existing Groq integration",
+    "local_models_loaded_once_in_extension_process": true,
+    "sample_processing": "sequential; only test-051 through test-065",
+    "base_evaluation_metrics": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_text_evaluation\\metrics.json",
+    "base_evaluation_completed_count": 50
+  },
+  "latency": {
+    "samples_with_measured_latency": 34,
+    "total_seconds": 2851.768,
+    "mean_seconds": 83.8755294117647,
+    "median_seconds": 86.3945,
+    "max_seconds": 113.239
+  },
+  "api_usage": {
+    "provider": "Groq",
+    "model": "openai/gpt-oss-120b",
+    "credential_check": {
+      "status": "passed"
+    },
+    "request_count": 26,
+    "successful_request_count": 21,
+    "failed_request_count": 5,
+    "rate_limit_response_count": 5,
+    "token_usage": {
+      "prompt_tokens": 14897,
+      "completion_tokens": 6927,
+      "total_tokens": 21824,
+      "requests_with_usage_reported": 21
+    },
+    "latency_seconds": {
+      "total": 25.3918,
+      "mean": 0.9766076923076923,
+      "max": 2.0245
+    },
+    "retry_wait_count": 2,
+    "retry_waits": [
+      {
+        "sample_id": "test-050",
+        "seconds": 12,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-051",
+        "seconds": 9,
+        "source": "provider_reset_header"
+      }
+    ],
+    "requests": [
+      {
+        "sample_id": "api_key_preflight",
+        "purpose": "credential_preflight",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1202,
+        "prompt_tokens": 76,
+        "completion_tokens": 69,
+        "total_tokens": 145
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3706,
+        "prompt_tokens": 409,
+        "completion_tokens": 396,
+        "total_tokens": 805
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3459,
+        "prompt_tokens": 399,
+        "completion_tokens": 272,
+        "total_tokens": 671
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9149,
+        "prompt_tokens": 390,
+        "completion_tokens": 328,
+        "total_tokens": 718
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.7601,
+        "prompt_tokens": 405,
+        "completion_tokens": 200,
+        "total_tokens": 605
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1965,
+        "prompt_tokens": 408,
+        "completion_tokens": 301,
+        "total_tokens": 709
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1373,
+        "prompt_tokens": 380,
+        "completion_tokens": 343,
+        "total_tokens": 723
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1031,
+        "prompt_tokens": 387,
+        "completion_tokens": 290,
+        "total_tokens": 677
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.019,
+        "prompt_tokens": 397,
+        "completion_tokens": 263,
+        "total_tokens": 660
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 2.0047,
+        "prompt_tokens": 1969,
+        "completion_tokens": 791,
+        "total_tokens": 2760
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.038,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.036,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1054,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.8887,
+        "prompt_tokens": 2374,
+        "completion_tokens": 690,
+        "total_tokens": 3064
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1639,
+        "prompt_tokens": 411,
+        "completion_tokens": 213,
+        "total_tokens": 624
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8692,
+        "prompt_tokens": 401,
+        "completion_tokens": 236,
+        "total_tokens": 637
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.0365,
+        "prompt_tokens": 392,
+        "completion_tokens": 225,
+        "total_tokens": 617
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9587,
+        "prompt_tokens": 407,
+        "completion_tokens": 202,
+        "total_tokens": 609
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8611,
+        "prompt_tokens": 410,
+        "completion_tokens": 239,
+        "total_tokens": 649
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9276,
+        "prompt_tokens": 382,
+        "completion_tokens": 235,
+        "total_tokens": 617
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4267,
+        "prompt_tokens": 389,
+        "completion_tokens": 199,
+        "total_tokens": 588
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.6144,
+        "prompt_tokens": 399,
+        "completion_tokens": 215,
+        "total_tokens": 614
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3985,
+        "prompt_tokens": 1854,
+        "completion_tokens": 435,
+        "total_tokens": 2289
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0365,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0338,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-051",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 2.0245,
+        "prompt_tokens": 2258,
+        "completion_tokens": 785,
+        "total_tokens": 3043
+      }
+    ]
+  },
+  "stage_metrics": {
+    "RoBERTa": {
+      "n": 51,
+      "accuracy": 0.8823529411764706,
+      "precision": 0.9130434782608695,
+      "recall": 0.84,
+      "f1": 0.8749999999999999,
+      "balanced_accuracy": 0.8815384615384616,
+      "specificity": 0.9230769230769231,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          24,
+          2
+        ],
+        [
+          4,
+          21
+        ]
+      ],
+      "coverage_of_selected": 0.7846153846153846
+    },
+    "Judge": {
+      "n": 51,
+      "accuracy": 0.7058823529411765,
+      "precision": 0.631578947368421,
+      "recall": 0.96,
+      "f1": 0.7619047619047619,
+      "balanced_accuracy": 0.7107692307692308,
+      "specificity": 0.46153846153846156,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          12,
+          14
+        ],
+        [
+          1,
+          24
+        ]
+      ],
+      "coverage_of_selected": 0.7846153846153846
+    },
+    "Meta-Judge": {
+      "n": 51,
+      "accuracy": 0.7058823529411765,
+      "precision": 0.6470588235294118,
+      "recall": 0.88,
+      "f1": 0.7457627118644068,
+      "balanced_accuracy": 0.7092307692307692,
+      "specificity": 0.5384615384615384,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          14,
+          12
+        ],
+        [
+          3,
+          22
+        ]
+      ],
+      "coverage_of_selected": 0.7846153846153846
+    }
+  },
+  "metric_positive_class": "Manipulative (label 1)"
+}

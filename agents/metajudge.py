@@ -1,14 +1,17 @@
 import json
 from typing import Any, Dict, List, Optional
 from .base import BaseAgent
+from services.llm_service import record_parse_retry
 from .judge import INCONCLUSIVE
 from .prompts import META_JUDGE_SYSTEM_PROMPT, META_JUDGE_USER_PROMPT
+from .prompts_v2 import META_JUDGE_V2_SYSTEM_PROMPT, META_JUDGE_V2_USER_PROMPT
 from .verdicts import (
     BENIGN_LABELS as _BENIGN_LABELS,
     MANIPULATION,
     MANIPULATION_LABELS as _MANIPULATION_LABELS,
     MIN_VALID_AGENT_VERDICTS,
     agent_verdict,
+    build_compact_summary,
     normalize_verdict,
 )
 
@@ -30,6 +33,8 @@ class MetaJudgeAgent(BaseAgent):
             agent_name="Meta Judge Agent",
             system_prompt_template=META_JUDGE_SYSTEM_PROMPT,
             user_prompt_template=META_JUDGE_USER_PROMPT,
+            v2_system_prompt_template=META_JUDGE_V2_SYSTEM_PROMPT,
+            v2_user_prompt_template=META_JUDGE_V2_USER_PROMPT,
         )
 
     def get_labels(self) -> List[str]:
@@ -40,25 +45,23 @@ class MetaJudgeAgent(BaseAgent):
     # ------------------------------------------------------------------
 
     def _compute_agreement(
-        self, analysis: Dict[str, Any], final_manipulative: Optional[bool] = None
+        self,
+        analysis: Dict[str, Any],
+        final_manipulative: Optional[bool] = None,
+        pipeline_version: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Deterministically compute agreement between the *valid* verdicts.
+        Note: in v2, agreement is post-hoc metadata and is NOT an input to the
+        final gate decision, and the Emotion classifier vote is removed.
 
-        Sources that cast a vote: RoBERTa, the Emotion classifier (weak signal),
+        Sources that cast a vote: RoBERTa, (Emotion in legacy mode only),
         the Judge (only if it produced a decision) and every specialist agent that
         responded with a recognised verdict. Failed / unavailable agents,
         unrecognised labels and the descriptive Relationship agent abstain - they
-        are never counted as benign votes or as conflicts. Equivalent labels
-        ("none", "no_manipulation", "Non-Manipulative" ...) are normalised first.
-
-        final_manipulative: agreement is measured against this final decision; when
-        None it is measured against the majority.
-
-        Returns agreement_score, conflicting_agents, majority ("manipulation" |
-        "benign" | "tie"), majority_manipulative (strict majority only), vote counts,
-        valid_signals, valid_agents and insufficient (too few valid agent verdicts).
+        are never counted as benign votes or as conflicts.
         """
+        pv = pipeline_version or analysis.get("pipeline_version", "legacy")
         signals: List[tuple[str, bool]] = []
 
         # RoBERTa — prefer the explicit boolean flag, else normalise the label.
@@ -70,10 +73,11 @@ class MetaJudgeAgent(BaseAgent):
             if verdict:
                 signals.append(("RoBERTa", verdict == MANIPULATION))
 
-        # Emotion — treat non-neutral primary emotion as a weak manipulation signal
-        emotion = analysis.get("emotion_output") or {}
-        primary = str(emotion.get("primary_emotion") or "neutral")
-        signals.append(("Emotion", primary.lower() not in ("neutral", "joy", "surprise")))
+        # Emotion — removed in v2; kept in legacy only for backward compatibility.
+        if pv != "v2":
+            emotion = analysis.get("emotion_output") or {}
+            primary = str(emotion.get("primary_emotion") or "neutral")
+            signals.append(("Emotion", primary.lower() not in ("neutral", "joy", "surprise")))
 
         # Judge — a failed / inconclusive Judge casts no vote.
         judge = analysis.get("judge") or {}
@@ -85,7 +89,7 @@ class MetaJudgeAgent(BaseAgent):
         # Specialist agents — only valid verdicts vote.
         valid_agents = 0
         for agent_key, agent_result in (analysis.get("agents") or {}).items():
-            verdict = agent_verdict(agent_key, agent_result)
+            verdict = agent_verdict(agent_key, agent_result, pipeline_version=pv)
             if verdict:
                 valid_agents += 1
                 signals.append((agent_key, verdict == MANIPULATION))
@@ -131,7 +135,9 @@ class MetaJudgeAgent(BaseAgent):
     # Failure handling
     # ------------------------------------------------------------------
 
-    def failure_result(self, analysis: Dict[str, Any], error: str) -> Dict[str, Any]:
+    def failure_result(
+        self, analysis: Dict[str, Any], error: str, pipeline_version: Optional[str] = None
+    ) -> Dict[str, Any]:
         """
         Result used when the Meta Judge LLM step failed or returned an invalid label.
 
@@ -145,10 +151,11 @@ class MetaJudgeAgent(BaseAgent):
 
         ``error`` must already be a SAFE message (see services.llm_service.public_error).
         """
+        pv = pipeline_version or analysis.get("pipeline_version", "legacy")
         error = str(error)[:300]
 
         try:
-            pre = self._compute_agreement(analysis)
+            pre = self._compute_agreement(analysis, pipeline_version=pv)
         except Exception:
             pre = {
                 "agreement_score": 0.0, "conflicting_agents": [], "majority": "tie",
@@ -167,7 +174,7 @@ class MetaJudgeAgent(BaseAgent):
         if judge_positive or clear_majority:
             source = "judge" if judge_positive else "majority_vote"
             try:
-                agree = self._compute_agreement(analysis, True)
+                agree = self._compute_agreement(analysis, True, pipeline_version=pv)
             except Exception:
                 agree = pre
             return {
@@ -175,6 +182,7 @@ class MetaJudgeAgent(BaseAgent):
                 "confidence": 0.0,
                 "agreement_score": agree["agreement_score"],
                 "conflicting_agents": agree["conflicting_agents"],
+                "evidence": [],
                 "reasoning": (
                     f"Meta Judge unavailable ({error}). Fell back to {source}; "
                     "this result was not verified by the Meta Judge. Human review required."
@@ -230,45 +238,55 @@ class MetaJudgeAgent(BaseAgent):
     # Public interface
     # ------------------------------------------------------------------
 
-    def analyze(self, analysis: Dict[str, Any]) -> Dict[str, Any]:
+    def analyze(self, analysis: Dict[str, Any], pipeline_version: str = "legacy") -> Dict[str, Any]:
         """
-        Produce the final decision from the completed shared analysis dictionary.
+        Produce the final decision (or v2 audit) from the completed shared analysis dictionary.
         Never calls any service, model, or agent.
         """
         if not isinstance(analysis, dict):
             raise TypeError("MetaJudgeAgent.analyze expects the shared analysis dictionary.")
 
+        if pipeline_version == "v2":
+            findings_payload = build_compact_summary(analysis, include_judge=True)
+        else:
+            findings_payload = analysis
+
         prompt = self.build_prompt(
             text=str(analysis.get("text_analyzed", "")),
-            agent_findings=json.dumps(analysis, ensure_ascii=False, indent=2, default=str),
+            pipeline_version=pipeline_version,
+            agent_findings=json.dumps(findings_payload, ensure_ascii=False, indent=2, default=str),
         )
 
         parsed: Dict[str, Any] = {}
         for attempt in range(1, 3):
-            parsed = self.parse_response(self.call_llm(prompt))
-            if parsed.get("label") in self.get_labels():
+            parsed = self.parse_response(self.call_llm(prompt), pipeline_version=pipeline_version)
+            if parsed.get("status") != "error" and parsed.get("label") in self.get_labels():
                 break
             if attempt == 1:
+                record_parse_retry()
                 print(f"[{self.agent_name}] JSON parse failed, retrying...")
 
         # Invalid response: never fall back to a clean verdict (see failure_result)
         final_label = parsed.get("label")
-        if final_label not in self.get_labels():
+        if parsed.get("status") == "error" or final_label not in self.get_labels():
             # Technical detail -> backend log only; the result carries a safe message.
             print(f"[{self.agent_name}] Invalid decision label after 2 attempts: {final_label!r}")
-            return self.failure_result(analysis, "The analysis model returned an invalid response.")
+            return self.failure_result(
+                analysis, "The analysis model returned an invalid response.", pipeline_version=pipeline_version
+            )
 
         # Agreement is computed from the valid verdicts only (never taken from the
         # LLM's self-reported numbers) and measured against the final decision.
-        pre = self._compute_agreement(analysis, final_label == "manipulation")
+        pre = self._compute_agreement(analysis, final_label == "manipulation", pipeline_version=pipeline_version)
         agreement_score = pre["agreement_score"]
         conflicting_agents = pre["conflicting_agents"]
 
-        return {
+        out: Dict[str, Any] = {
             "final_decision": final_label,
             "confidence": parsed.get("confidence", 0.0),
             "agreement_score": agreement_score,
             "conflicting_agents": conflicting_agents,
+            "evidence": parsed.get("evidence", []),
             "reasoning": parsed.get("reasoning", "Meta Judge could not produce reasoning."),
             "final_summary": (
                 f"Meta Judge final decision: {final_label} "
@@ -283,3 +301,10 @@ class MetaJudgeAgent(BaseAgent):
             "valid_signals": pre["valid_signals"],
             "agreement_insufficient": pre["insufficient"],
         }
+
+        if pipeline_version == "v2":
+            raw_issues = parsed.get("audit_issues")
+            out["audit_passed"] = bool(parsed.get("audit_passed", True))
+            out["audit_issues"] = [str(x) for x in raw_issues] if isinstance(raw_issues, list) else []
+
+        return out

@@ -56,6 +56,7 @@ def _executive_summary(analysis: Dict[str, Any]) -> str:
     confidence = meta.get("confidence", judge.get("confidence", 0.0))
     status     = meta.get("status") if "final_decision" in meta else judge.get("status")
     risk       = _risk_level(decision, confidence, status)
+    pipeline_version = analysis.get("pipeline_version", "legacy")
 
     lines = []
 
@@ -63,6 +64,11 @@ def _executive_summary(analysis: Dict[str, Any]) -> str:
         lines.append(
             "This content has been classified as MANIPULATIVE by a fallback "
             "(unverified by the Meta Judge; confidence not available)."
+        )
+    elif decision == "no_manipulation" and status == "degraded":
+        lines.append(
+            "This content fell back to RoBERTa NON-MANIPULATIVE due to an incomplete "
+            "agent/judge run (unverified, NOT verified clean; human review required)."
         )
     elif decision == "manipulation":
         lines.append(
@@ -84,7 +90,8 @@ def _executive_summary(analysis: Dict[str, Any]) -> str:
     # finding. Benign / neutral / "none" / unknown labels, descriptive labels
     # (Relationship) and failed agents are never techniques or evidence.
     manip_agents = [
-        (k, v) for k, v in agents.items() if is_manipulation_finding(k, v)
+        (k, v) for k, v in agents.items()
+        if is_manipulation_finding(k, v, pipeline_version=pipeline_version)
     ]
     if manip_agents:
         techniques = ", ".join(f"{v['label']} ({k})" for k, v in manip_agents[:4])
@@ -110,7 +117,7 @@ def _executive_summary(analysis: Dict[str, Any]) -> str:
 
     # Targeted vulnerabilities (valid manipulation findings only)
     vuln = agents.get("vulnerability", {})
-    if is_manipulation_finding("vulnerability", vuln):
+    if is_manipulation_finding("vulnerability", vuln, pipeline_version=pipeline_version):
         lines.append(f"Targeted vulnerability: {vuln['label']}.")
 
     # Key evidence
@@ -346,7 +353,8 @@ def _fmt_json(analysis: Dict[str, Any]) -> Dict[str, Any]:
                 "reasoning":  v.get("reasoning"),
                 "evidence":   v.get("evidence", []),
                 "available":  is_agent_available(v),
-                "verdict":    agent_verdict(k, v),
+                "verdict":    agent_verdict(k, v, pipeline_version=analysis.get("pipeline_version", "legacy")),
+                **({"evidence_verified": v.get("evidence_verified")} if "evidence_verified" in v else {}),
             }
             for k, v in agents.items()
         },
@@ -375,6 +383,10 @@ def _fmt_json(analysis: Dict[str, Any]) -> Dict[str, Any]:
         "integrity":        analysis.get("integrity") or build_integrity(analysis),
         "risk_level":       _risk_level(meta.get("final_decision", ""), meta.get("confidence", 0.0), meta.get("status")),
         "executive_summary": _executive_summary(analysis),
+        **({"pipeline_version": analysis["pipeline_version"]} if "pipeline_version" in analysis else {}),
+        **({"prompt_hash": analysis["prompt_hash"]} if "prompt_hash" in analysis else {}),
+        **({"gate": analysis["gate"]} if "gate" in analysis else {}),
+        **({"evidence_groups": analysis["evidence_groups"]} if "evidence_groups" in analysis else {}),
     }
 
 

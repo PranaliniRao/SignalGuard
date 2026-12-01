@@ -1,0 +1,4046 @@
+{
+  "evaluation": "SignalGuard standalone automated text evaluation",
+  "status": "complete",
+  "started_at_utc": "2026-12-01T07:37:40.248469+00:00",
+  "finished_at_utc": "2026-12-01T07:52:43.980588+00:00",
+  "maximum_runtime_seconds": 5400,
+  "stop_reason": null,
+  "selected_sample_count": 50,
+  "completed_sample_count": 50,
+  "recorded_sample_count": 50,
+  "failed_sample_count": 0,
+  "failed_samples": [],
+  "incomplete_sample_count": 0,
+  "incomplete_samples": [],
+  "degraded_sample_count": 0,
+  "degraded_samples": [],
+  "not_attempted_sample_ids": [],
+  "class_mapping": {
+    "0": "Neutral / non-manipulative",
+    "1": "Manipulative"
+  },
+  "class_distribution": {
+    "selected": {
+      "0": 25,
+      "1": 25
+    },
+    "completed": {
+      "0": 25,
+      "1": 25
+    },
+    "failed": {
+      "0": 0,
+      "1": 0
+    },
+    "not_attempted": {
+      "0": 0,
+      "1": 0
+    }
+  },
+  "split_verification": {
+    "test_split_rows": 298,
+    "test_split_class_distribution": {
+      "0": 149,
+      "1": 149
+    },
+    "selected_class_distribution": {
+      "0": 25,
+      "1": 25
+    },
+    "seed": 42,
+    "selected_per_class": 25,
+    "saved_splits_available": true,
+    "training_text_overlap_count": 0,
+    "validation_text_overlap_count": 0,
+    "training_source_row_overlap_count": 0,
+    "validation_source_row_overlap_count": 0,
+    "independence_verified": true,
+    "training_split_available": true,
+    "training_split_rows": 2380,
+    "training_overlap_verification": "verified_no_overlap",
+    "validation_split_available": true,
+    "validation_split_rows": 298,
+    "validation_overlap_verification": "verified_no_overlap"
+  },
+  "model_and_dataset": {
+    "test_csv_sha256": "7b03d8360892393dac659f8985fb1165f9c2e272e0f1dda6a22e0ca315c5412a",
+    "training_csv_sha256": "52efd8943fd842f1bd189e730fcebc78f86c975fdfae720e9b98ad4a26b5edd2",
+    "validation_csv_sha256": "121f8b0c210f05ab312a9bf377f382c640e5c1d55b5907938325f24de3c99f2d",
+    "roberta_model_dir": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\good - Copy\\SignalGuard_Final\\ai_models\\roberta",
+    "roberta_config_sha256": "bfc24bba8edd96e9be2d189ebdaa852dfef4cb9f0408d5196e0b615ac914fa62",
+    "roberta_weights_sha256": "35e4dda1ad809a02cf46810acc17c94cdc7a9ab11c730e9df7d6c307240cfb74",
+    "label_mapping": {
+      "0": "Neutral / non-manipulative",
+      "1": "Manipulative"
+    },
+    "production_pipeline": "orchestrator.analyze(text), text input only",
+    "llm_model": "openai/gpt-oss-120b",
+    "provider": "existing Groq integration",
+    "local_models_loaded_once": true,
+    "sample_processing": "sequential"
+  },
+  "latency": {
+    "samples_with_measured_latency": 50,
+    "total_seconds": 4261.347,
+    "mean_seconds": 85.22694,
+    "median_seconds": 85.155,
+    "max_seconds": 149.117
+  },
+  "api_usage": {
+    "provider": "Groq",
+    "model": "openai/gpt-oss-120b",
+    "credential_check": {
+      "status": "passed"
+    },
+    "request_count": 307,
+    "successful_request_count": 101,
+    "failed_request_count": 206,
+    "rate_limit_response_count": 206,
+    "token_usage": {
+      "prompt_tokens": 89138,
+      "completion_tokens": 39550,
+      "total_tokens": 128688,
+      "requests_with_usage_reported": 101
+    },
+    "latency_seconds": {
+      "total": 155.4921,
+      "mean": 0.5064889250814332,
+      "max": 4.6649
+    },
+    "retry_wait_count": 94,
+    "retry_waits": [
+      {
+        "sample_id": "test-041",
+        "seconds": 12,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-041",
+        "seconds": 15,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 1,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 10,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 1,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 14,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-042",
+        "seconds": 16,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 8,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 11,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 8,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 4,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 22,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 20,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-043",
+        "seconds": 1,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 2,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 8,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 11,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 1,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 14,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-044",
+        "seconds": 2,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 14,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 2,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 12,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 1,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 2,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-045",
+        "seconds": 21,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-046",
+        "seconds": 9,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-046",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-046",
+        "seconds": 8,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-046",
+        "seconds": 2,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-046",
+        "seconds": 15,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-046",
+        "seconds": 19,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-046",
+        "seconds": 9,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-046",
+        "seconds": 9,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 1,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 8,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 9,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 4,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 12,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-047",
+        "seconds": 22,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-048",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-048",
+        "seconds": 1,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-048",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-048",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-048",
+        "seconds": 8,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-048",
+        "seconds": 4,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-048",
+        "seconds": 13,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-048",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-048",
+        "seconds": 13,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-049",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-049",
+        "seconds": 1,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-049",
+        "seconds": 12,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-049",
+        "seconds": 4,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-049",
+        "seconds": 12,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-049",
+        "seconds": 15,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-049",
+        "seconds": 6,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 3,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 11,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 2,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 7,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 5,
+        "source": "provider_reset_header"
+      },
+      {
+        "sample_id": "test-050",
+        "seconds": 8,
+        "source": "provider_reset_header"
+      }
+    ],
+    "requests": [
+      {
+        "sample_id": "api_key_preflight",
+        "purpose": "credential_preflight",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3783,
+        "prompt_tokens": 76,
+        "completion_tokens": 54,
+        "total_tokens": 130
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1566,
+        "prompt_tokens": 795,
+        "completion_tokens": 270,
+        "total_tokens": 1065
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1563,
+        "prompt_tokens": 796,
+        "completion_tokens": 268,
+        "total_tokens": 1064
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3471,
+        "prompt_tokens": 782,
+        "completion_tokens": 401,
+        "total_tokens": 1183
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.947,
+        "prompt_tokens": 795,
+        "completion_tokens": 250,
+        "total_tokens": 1045
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4112,
+        "prompt_tokens": 863,
+        "completion_tokens": 448,
+        "total_tokens": 1311
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8359,
+        "prompt_tokens": 778,
+        "completion_tokens": 269,
+        "total_tokens": 1047
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.0394,
+        "prompt_tokens": 779,
+        "completion_tokens": 218,
+        "total_tokens": 997
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.2937,
+        "prompt_tokens": 769,
+        "completion_tokens": 411,
+        "total_tokens": 1180
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.096,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0482,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.9,
+        "prompt_tokens": 1508,
+        "completion_tokens": 618,
+        "total_tokens": 2126
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0576,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0593,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-041",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.7951,
+        "prompt_tokens": 1520,
+        "completion_tokens": 679,
+        "total_tokens": 2199
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0443,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0679,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0667,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4493,
+        "prompt_tokens": 701,
+        "completion_tokens": 530,
+        "total_tokens": 1231
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0541,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0608,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.2535,
+        "prompt_tokens": 702,
+        "completion_tokens": 359,
+        "total_tokens": 1061
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0599,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0566,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1487,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0481,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.5011,
+        "prompt_tokens": 688,
+        "completion_tokens": 485,
+        "total_tokens": 1173
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.091,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0564,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3715,
+        "prompt_tokens": 701,
+        "completion_tokens": 402,
+        "total_tokens": 1103
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0356,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0502,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4313,
+        "prompt_tokens": 769,
+        "completion_tokens": 416,
+        "total_tokens": 1185
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0448,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0475,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1545,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8963,
+        "prompt_tokens": 684,
+        "completion_tokens": 311,
+        "total_tokens": 995
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1263,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0864,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.7419,
+        "prompt_tokens": 685,
+        "completion_tokens": 468,
+        "total_tokens": 1153
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0682,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0758,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.5293,
+        "prompt_tokens": 675,
+        "completion_tokens": 380,
+        "total_tokens": 1055
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0572,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0573,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.256,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 2.3926,
+        "prompt_tokens": 1682,
+        "completion_tokens": 735,
+        "total_tokens": 2417
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0531,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0533,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.2195,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-042",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 2.4179,
+        "prompt_tokens": 1726,
+        "completion_tokens": 963,
+        "total_tokens": 2689
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0559,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0521,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3737,
+        "prompt_tokens": 867,
+        "completion_tokens": 316,
+        "total_tokens": 1183
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0815,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0884,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.2451,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8649,
+        "prompt_tokens": 868,
+        "completion_tokens": 297,
+        "total_tokens": 1165
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0539,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.103,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.2693,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3311,
+        "prompt_tokens": 854,
+        "completion_tokens": 433,
+        "total_tokens": 1287
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1003,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1019,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4931,
+        "prompt_tokens": 867,
+        "completion_tokens": 382,
+        "total_tokens": 1249
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0997,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1026,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.2222,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0789,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.5361,
+        "prompt_tokens": 935,
+        "completion_tokens": 466,
+        "total_tokens": 1401
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0896,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1024,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3898,
+        "prompt_tokens": 850,
+        "completion_tokens": 304,
+        "total_tokens": 1154
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0798,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0533,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0628,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0605,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3642,
+        "prompt_tokens": 851,
+        "completion_tokens": 339,
+        "total_tokens": 1190
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1075,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0437,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4287,
+        "prompt_tokens": 841,
+        "completion_tokens": 365,
+        "total_tokens": 1206
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0389,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0883,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 2.5351,
+        "prompt_tokens": 2430,
+        "completion_tokens": 840,
+        "total_tokens": 3270
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0989,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0877,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.172,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0521,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-043",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 4.6649,
+        "prompt_tokens": 2554,
+        "completion_tokens": 1959,
+        "total_tokens": 4513
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0416,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0589,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.2652,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0601,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8655,
+        "prompt_tokens": 668,
+        "completion_tokens": 221,
+        "total_tokens": 889
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1037,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1701,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.073,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0572,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.771,
+        "prompt_tokens": 669,
+        "completion_tokens": 162,
+        "total_tokens": 831
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0376,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0359,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9661,
+        "prompt_tokens": 655,
+        "completion_tokens": 201,
+        "total_tokens": 856
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0837,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.2081,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8915,
+        "prompt_tokens": 668,
+        "completion_tokens": 210,
+        "total_tokens": 878
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1001,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0627,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.0738,
+        "prompt_tokens": 736,
+        "completion_tokens": 220,
+        "total_tokens": 956
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0408,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0363,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1416,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0596,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.0527,
+        "prompt_tokens": 651,
+        "completion_tokens": 205,
+        "total_tokens": 856
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0776,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.6874,
+        "prompt_tokens": 652,
+        "completion_tokens": 196,
+        "total_tokens": 848
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0869,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0422,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1024,
+        "prompt_tokens": 642,
+        "completion_tokens": 330,
+        "total_tokens": 972
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0808,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0692,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.6954,
+        "prompt_tokens": 1379,
+        "completion_tokens": 607,
+        "total_tokens": 1986
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0388,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0486,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.2437,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0517,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-044",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.9542,
+        "prompt_tokens": 1493,
+        "completion_tokens": 693,
+        "total_tokens": 2186
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0819,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1031,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.0768,
+        "prompt_tokens": 666,
+        "completion_tokens": 195,
+        "total_tokens": 861
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0425,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0401,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.2365,
+        "prompt_tokens": 667,
+        "completion_tokens": 193,
+        "total_tokens": 860
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9411,
+        "prompt_tokens": 653,
+        "completion_tokens": 238,
+        "total_tokens": 891
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0777,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.106,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.89,
+        "prompt_tokens": 666,
+        "completion_tokens": 185,
+        "total_tokens": 851
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0899,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1128,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3005,
+        "prompt_tokens": 734,
+        "completion_tokens": 339,
+        "total_tokens": 1073
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0335,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0547,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1123,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9439,
+        "prompt_tokens": 649,
+        "completion_tokens": 203,
+        "total_tokens": 852
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0339,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0388,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1897,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1019,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.0741,
+        "prompt_tokens": 650,
+        "completion_tokens": 188,
+        "total_tokens": 838
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0979,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0398,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1694,
+        "prompt_tokens": 640,
+        "completion_tokens": 203,
+        "total_tokens": 843
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0611,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.3797,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0915,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1041,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0768,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4423,
+        "prompt_tokens": 1380,
+        "completion_tokens": 531,
+        "total_tokens": 1911
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0487,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0376,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-045",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 2.4373,
+        "prompt_tokens": 1445,
+        "completion_tokens": 844,
+        "total_tokens": 2289
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0565,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4511,
+        "prompt_tokens": 711,
+        "completion_tokens": 366,
+        "total_tokens": 1077
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.062,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0448,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.5016,
+        "prompt_tokens": 712,
+        "completion_tokens": 367,
+        "total_tokens": 1079
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1143,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.6191,
+        "prompt_tokens": 698,
+        "completion_tokens": 535,
+        "total_tokens": 1233
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.3288,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0983,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.6274,
+        "prompt_tokens": 711,
+        "completion_tokens": 522,
+        "total_tokens": 1233
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0471,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.04,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1016,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3096,
+        "prompt_tokens": 779,
+        "completion_tokens": 377,
+        "total_tokens": 1156
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0363,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0393,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.2556,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8997,
+        "prompt_tokens": 694,
+        "completion_tokens": 320,
+        "total_tokens": 1014
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.038,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0397,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.132,
+        "prompt_tokens": 695,
+        "completion_tokens": 365,
+        "total_tokens": 1060
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4001,
+        "prompt_tokens": 685,
+        "completion_tokens": 482,
+        "total_tokens": 1167
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0574,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0402,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 2.2411,
+        "prompt_tokens": 1857,
+        "completion_tokens": 830,
+        "total_tokens": 2687
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0563,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.06,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1499,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0584,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-046",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 3.062,
+        "prompt_tokens": 1893,
+        "completion_tokens": 1197,
+        "total_tokens": 3090
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9942,
+        "prompt_tokens": 736,
+        "completion_tokens": 259,
+        "total_tokens": 995
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1005,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1049,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1124,
+        "prompt_tokens": 737,
+        "completion_tokens": 227,
+        "total_tokens": 964
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0467,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0376,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1425,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0352,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.6203,
+        "prompt_tokens": 723,
+        "completion_tokens": 564,
+        "total_tokens": 1287
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0628,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0739,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3531,
+        "prompt_tokens": 736,
+        "completion_tokens": 420,
+        "total_tokens": 1156
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0398,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0508,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1244,
+        "prompt_tokens": 804,
+        "completion_tokens": 304,
+        "total_tokens": 1108
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.044,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0402,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1319,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.094,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.171,
+        "prompt_tokens": 719,
+        "completion_tokens": 236,
+        "total_tokens": 955
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1183,
+        "prompt_tokens": 720,
+        "completion_tokens": 306,
+        "total_tokens": 1026
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0812,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0412,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8868,
+        "prompt_tokens": 710,
+        "completion_tokens": 273,
+        "total_tokens": 983
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0819,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0873,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.9931,
+        "prompt_tokens": 1458,
+        "completion_tokens": 621,
+        "total_tokens": 2079
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0515,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0448,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-047",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.9954,
+        "prompt_tokens": 1499,
+        "completion_tokens": 735,
+        "total_tokens": 2234
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4272,
+        "prompt_tokens": 668,
+        "completion_tokens": 414,
+        "total_tokens": 1082
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0575,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0589,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1115,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1009,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.2143,
+        "prompt_tokens": 669,
+        "completion_tokens": 350,
+        "total_tokens": 1019
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0479,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0631,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1409,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1411,
+        "prompt_tokens": 655,
+        "completion_tokens": 329,
+        "total_tokens": 984
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0495,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0415,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1619,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1048,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.2103,
+        "prompt_tokens": 668,
+        "completion_tokens": 322,
+        "total_tokens": 990
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9286,
+        "prompt_tokens": 736,
+        "completion_tokens": 236,
+        "total_tokens": 972
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0798,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.102,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9297,
+        "prompt_tokens": 651,
+        "completion_tokens": 204,
+        "total_tokens": 855
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0647,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.06,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1294,
+        "prompt_tokens": 652,
+        "completion_tokens": 250,
+        "total_tokens": 902
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1056,
+        "prompt_tokens": 642,
+        "completion_tokens": 322,
+        "total_tokens": 964
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.08,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0441,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.7629,
+        "prompt_tokens": 1357,
+        "completion_tokens": 520,
+        "total_tokens": 1877
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0427,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0582,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-048",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 3.0216,
+        "prompt_tokens": 1410,
+        "completion_tokens": 1210,
+        "total_tokens": 2620
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0703,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0476,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.3596,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0443,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.9939,
+        "prompt_tokens": 665,
+        "completion_tokens": 178,
+        "total_tokens": 843
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0842,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0968,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1007,
+        "prompt_tokens": 666,
+        "completion_tokens": 183,
+        "total_tokens": 849
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1053,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8481,
+        "prompt_tokens": 652,
+        "completion_tokens": 187,
+        "total_tokens": 839
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0717,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0393,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.7853,
+        "prompt_tokens": 665,
+        "completion_tokens": 182,
+        "total_tokens": 847
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0392,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0375,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.3214,
+        "prompt_tokens": 733,
+        "completion_tokens": 261,
+        "total_tokens": 994
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8192,
+        "prompt_tokens": 648,
+        "completion_tokens": 177,
+        "total_tokens": 825
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.124,
+        "prompt_tokens": 649,
+        "completion_tokens": 181,
+        "total_tokens": 830
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8219,
+        "prompt_tokens": 639,
+        "completion_tokens": 186,
+        "total_tokens": 825
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0916,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0418,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 2.0583,
+        "prompt_tokens": 1330,
+        "completion_tokens": 572,
+        "total_tokens": 1902
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0414,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0404,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-049",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 2.1734,
+        "prompt_tokens": 1388,
+        "completion_tokens": 674,
+        "total_tokens": 2062
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0532,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0582,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0743,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0416,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0704,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8993,
+        "prompt_tokens": 667,
+        "completion_tokens": 183,
+        "total_tokens": 850
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1239,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0542,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.7378,
+        "prompt_tokens": 668,
+        "completion_tokens": 182,
+        "total_tokens": 850
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0588,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.987,
+        "prompt_tokens": 654,
+        "completion_tokens": 204,
+        "total_tokens": 858
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.059,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0547,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.8546,
+        "prompt_tokens": 667,
+        "completion_tokens": 191,
+        "total_tokens": 858
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0695,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1206,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.2321,
+        "prompt_tokens": 735,
+        "completion_tokens": 221,
+        "total_tokens": 956
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0843,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0918,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.1088,
+        "prompt_tokens": 650,
+        "completion_tokens": 186,
+        "total_tokens": 836
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 0.6764,
+        "prompt_tokens": 651,
+        "completion_tokens": 175,
+        "total_tokens": 826
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0884,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0918,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.1045,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0435,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.0799,
+        "prompt_tokens": 641,
+        "completion_tokens": 255,
+        "total_tokens": 896
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0818,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0642,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.8994,
+        "prompt_tokens": 1318,
+        "completion_tokens": 480,
+        "total_tokens": 1798
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0433,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "rate_limited",
+        "status_code": 429,
+        "latency_seconds": 0.0469,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      {
+        "sample_id": "test-050",
+        "purpose": "production_pipeline",
+        "model": "openai/gpt-oss-120b",
+        "status": "success",
+        "status_code": null,
+        "latency_seconds": 1.4861,
+        "prompt_tokens": 1313,
+        "completion_tokens": 429,
+        "total_tokens": 1742
+      }
+    ]
+  },
+  "stage_metrics": {
+    "RoBERTa": {
+      "n": 50,
+      "accuracy": 0.86,
+      "precision": 0.8461538461538461,
+      "recall": 0.88,
+      "f1": 0.8627450980392156,
+      "balanced_accuracy": 0.86,
+      "specificity": 0.84,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          21,
+          4
+        ],
+        [
+          3,
+          22
+        ]
+      ],
+      "coverage_of_selected": 1.0
+    },
+    "Judge": {
+      "n": 50,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1": 0.28571428571428575,
+      "balanced_accuracy": 0.5,
+      "specificity": 0.8,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          20,
+          5
+        ],
+        [
+          20,
+          5
+        ]
+      ],
+      "coverage_of_selected": 1.0
+    },
+    "Meta-Judge": {
+      "n": 50,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 0.32,
+      "f1": 0.39024390243902435,
+      "balanced_accuracy": 0.5,
+      "specificity": 0.68,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          17,
+          8
+        ],
+        [
+          17,
+          8
+        ]
+      ],
+      "coverage_of_selected": 1.0
+    },
+    "Complete v2 pipeline": {
+      "n": 50,
+      "accuracy": 0.9,
+      "precision": 0.9166666666666666,
+      "recall": 0.88,
+      "f1": 0.8979591836734694,
+      "balanced_accuracy": 0.9,
+      "specificity": 0.92,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          23,
+          2
+        ],
+        [
+          3,
+          22
+        ]
+      ],
+      "coverage_of_selected": 1.0
+    }
+  },
+  "metric_positive_class": "Manipulative (label 1)"
+}

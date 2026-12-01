@@ -1,0 +1,12 @@
+{
+  "calibrated": false,
+  "note": "Provisional uncalibrated defaults; replace via evaluation/calibrate_gate.py on validation.csv.",
+  "lo": 0.10,
+  "hi": 0.90,
+  "n_rescue": 4,
+  "g_rescue": 2,
+  "m_veto": 4,
+  "allow_override": true,
+  "validation_sha256": null,
+  "calibrated_at": null
+}

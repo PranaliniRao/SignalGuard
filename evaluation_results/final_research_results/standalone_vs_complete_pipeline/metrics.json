@@ -1,0 +1,133 @@
+{
+  "evaluation": "Standalone RoBERTa versus complete SignalGuard text pipeline; original 50-sample subset",
+  "created_at_utc": "2026-11-30T19:18:41.287126+00:00",
+  "status": "complete",
+  "sample_count": 50,
+  "class_mapping": {
+    "0": "Non-manipulative",
+    "1": "Manipulative"
+  },
+  "positive_class": "Manipulative (label 1)",
+  "class_distribution": {
+    "0": 25,
+    "1": 25
+  },
+  "same_sentences_and_labels_verified": true,
+  "source": {
+    "held_out_test_csv": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Retraining\\dataset\\test.csv",
+    "held_out_test_csv_sha256": "7b03d8360892393dac659f8985fb1165f9c2e272e0f1dda6a22e0ca315c5412a",
+    "original_50_pipeline_predictions": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_text_evaluation\\predictions.csv",
+    "original_50_selection": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_text_evaluation\\selected_samples.csv",
+    "standalone_roberta_298_predictions": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_roberta_evaluation\\predictions.csv",
+    "additional_extension_samples_included": 0
+  },
+  "final_pipeline_output": {
+    "production_field": "analysis.meta_judge.final_decision",
+    "evaluation_extraction": "analysis['meta_judge']['final_decision'] -> meta_judge_prediction",
+    "not_intermediate_judge_or_agent_vote": true
+  },
+  "verified_pipeline_components": {
+    "roberta": true,
+    "emotion_analysis": true,
+    "specialist_agents": [
+      "intent",
+      "vulnerability",
+      "emotion_exploitation",
+      "strategy",
+      "context",
+      "motive",
+      "bias",
+      "relationship"
+    ],
+    "specialist_agent_count": 8,
+    "judge": true,
+    "meta_judge": true,
+    "architecture_source": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\orchestrator.py",
+    "final_response_source": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\app.py",
+    "per_sample_specialist_counts_recorded_8_of_8": 33,
+    "per_sample_specialist_counts_missing": 17,
+    "note": "The saved run metrics mark all 50 samples complete with no degraded results; individual 8/8 counters are absent from earlier checkpoint rows."
+  },
+  "roberta_model_identity": {
+    "weights_sha256": "35e4dda1ad809a02cf46810acc17c94cdc7a9ab11c730e9df7d6c307240cfb74",
+    "config_sha256": "bfc24bba8edd96e9be2d189ebdaa852dfef4cb9f0408d5196e0b615ac914fa62",
+    "tokenizer_settings": {
+      "truncation": true,
+      "padding": true,
+      "max_length": 512
+    },
+    "inference_rerun": false
+  },
+  "metric_definitions": {
+    "accuracy": "(TP+TN)/N",
+    "precision": "TP/(TP+FP)",
+    "recall": "TP/(TP+FN)",
+    "f1_score": "2*precision*recall/(precision+recall)",
+    "balanced_accuracy": "(recall+specificity)/2",
+    "specificity": "TN/(TN+FP)",
+    "false_positive_rate": "FP/(FP+TN)",
+    "confusion_matrix_orientation": "true rows, predicted columns, class order [0,1]"
+  },
+  "systems": {
+    "Standalone RoBERTa": {
+      "sample_count": 50,
+      "accuracy": 0.88,
+      "precision": 0.9130434782608695,
+      "recall": 0.84,
+      "f1_score": 0.8749999999999999,
+      "balanced_accuracy": 0.88,
+      "specificity": 0.92,
+      "false_positive_rate": 0.08,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          23,
+          2
+        ],
+        [
+          4,
+          21
+        ]
+      ],
+      "confusion_matrix_row_normalized_percent_true_rows_predicted_columns_0_1": [
+        [
+          92.0,
+          8.0
+        ],
+        [
+          16.0,
+          84.0
+        ]
+      ]
+    },
+    "Complete SignalGuard Pipeline": {
+      "sample_count": 50,
+      "accuracy": 0.7,
+      "precision": 0.6470588235294118,
+      "recall": 0.88,
+      "f1_score": 0.7457627118644068,
+      "balanced_accuracy": 0.7,
+      "specificity": 0.52,
+      "false_positive_rate": 0.48,
+      "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+        [
+          13,
+          12
+        ],
+        [
+          3,
+          22
+        ]
+      ],
+      "confusion_matrix_row_normalized_percent_true_rows_predicted_columns_0_1": [
+        [
+          52.0,
+          48.0
+        ],
+        [
+          12.0,
+          88.0
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "offline_code_finding": "In MetaJudgeAgent.analyze, final_label is parsed before _compute_agreement(analysis, final_label == 'manipulation') is called. The emotion signal is used in agreement/conflict metadata after the LLM final label has already been selected; removing only that vote cannot change final_decision.",
+  "existing_artifacts_support_meaningful_pipeline_ablation": false,
+  "reason": "Saved predictions do not retain per-sample emotion outputs, specialist/Judge/Meta-Judge reasoning, or the full shared analysis. Removing emotion from the prompts/context could change the LLM decisions and cannot be reconstructed offline.",
+  "if_approved_future_experiment": "Run a paired 50-sample ablation with the identical frozen text/labels and model settings, withholding the emotion signal from the agreed component(s), then compare final decisions and paired metrics. Preserve the current run as control.",
+  "estimated_from_saved_33_samples": {
+    "token_measured_samples": 33,
+    "latency_measured_samples": 33,
+    "mean_total_tokens_per_sample": 12969.90909090909,
+    "mean_api_requests_per_sample": 30.96969696969697,
+    "estimated_total_tokens_for_50_samples": 648495,
+    "estimated_api_requests_for_50_samples": 1548,
+    "mean_latency_seconds_per_sample": 85.75360606060606,
+    "estimated_50_sample_duration_minutes": 71.5,
+    "caveat": "Rough extrapolation from only 33 rows with instrumentation; the original full 50-sample API usage is not completely recorded."
+  },
+  "no_api_calls_made": true
+}

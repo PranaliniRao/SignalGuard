@@ -434,3 +434,10 @@ class TestRegression:
         with pytest.raises(VisionServiceError) as exc:
             orch.analyze("C:/tmp/example.png")
         assert str(exc.value) == "Image analysis service is unavailable." and exc.value.status_code == 503
+
+    def test_legacy_mode_snapshot_unchanged_and_preserves_meta_evidence(self, groq, orch, local_models):
+        r = orch.analyze("Act now or lose everything.")
+        assert r["pipeline_version"] == "legacy"
+        assert r["meta_judge"]["final_decision"] == "manipulation"
+        assert r["meta_judge"]["evidence"] == ["m"]
+        assert "gate" not in r

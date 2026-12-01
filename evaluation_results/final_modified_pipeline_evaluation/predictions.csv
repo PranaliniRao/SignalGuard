@@ -1,0 +1,173 @@
+﻿sample_id,source_row,gold_label,text,roberta_prediction,judge_prediction,meta_judge_prediction,pipeline_final_prediction,judge_status,meta_judge_status,integrity_status,specialist_agents_available,specialist_agents_total,unavailable_agents,latency_seconds,api_request_count,prompt_tokens,completion_tokens,total_tokens,sample_status,failure_reason
+test-001,312,0,I was reading about basketball yesterday.,0,0,0,0,ok,ok,complete,8,8,,21.366,12,8012,2597,10609,complete,
+test-002,232,0,The report was submitted 9 AM.,0,0,0,0,ok,ok,complete,8,8,,16.149,12,7993,2617,10610,complete,
+test-003,8133,1,"Person1: Commander, I have to log it...
+Person2: That's a direct order. You didn't see a thing!",0,1,1,0,ok,ok,complete,8,8,,89.239,32,8725,4934,13659,complete,
+test-004,3380,0,"Person1: What do you want from me?
+Person2: It's what you want from me.",0,0,0,0,ok,ok,complete,8,8,,91.721,33,8269,3365,11634,complete,
+test-005,13445,1,"Person1: Your mother says you tattled on me, boy. She says you told her that I asked you where that money was hid.
+Person2: Yes. Yes.
+Person1: That wasn't very nice of you, John. Have a heart, boy.",0,1,1,0,ok,ok,complete,8,8,,103.822,34,9734,5377,15111,complete,
+test-006,7793,1,huge concern for many,1,0,0,1,ok,ok,complete,8,8,,81.767,32,8120,3109,11229,complete,
+test-007,8644,1,he put other seminarians at risk,1,0,0,1,ok,ok,complete,8,8,,76.842,41,8094,3288,11382,complete,
+test-008,1194,0,"Person1: Would you mind walking ahead of me to the sun porch. I feel funny about coming into a dark house.
+Person2: But it's light in there now.
+Person1: Please.",0,0,0,0,ok,ok,complete,8,8,,78.495,34,8489,3635,12124,complete,
+test-009,5975,1,rocked by clergy sex abuse scandals,1,0,0,1,ok,ok,complete,8,8,,76.382,32,8121,3013,11134,complete,
+test-010,17903,1,"Person1: My insurance does not cover PMS
+Person2: Then tell them I had a seizure.
+Person1: Is this about Sarah Lawrence? You punishing me?
+Person2: I thought you were punishing me.
+Person1: Why can't we agree on this?
+Person2: Because you're making decisions for me.
+Person1: As a parent, that's my right
+Person2: So what I want doesn't matter?
+Person1: You're eighteen.  You don't know what you want.  You won't know until you're forty-five and you don't have it.
+Person2: I want to go to an East Coast school! I want you to trust me to make my own choices.  I want --",1,1,1,1,ok,ok,complete,8,8,,62.878,20,10419,6626,17045,complete,
+test-011,1737,1,we are not being told what actually happened that fateful night,1,0,0,1,ok,ok,complete,8,8,,83.962,37,8122,3232,11354,complete,
+test-012,6545,1,"Person1: Do you ever get like the slightest inkling that you might want to help me instead of doing absolutely nothing?
+Person2: No.
+Person1: Get the inkling, Sam.  I'm getting tired of your attitude.",0,0,0,0,ok,ok,complete,8,8,,117.092,28,9468,5674,15142,complete,
+test-013,17267,0,"Person1: This is the number for Hospice. Ok. Now. As far as the morphine pills go, there is something else to consider that can take the pain away that he is in, there is a very strong and very potent solution of liquid morphine....it's a little bottle, with an eye dropper and it's easy to get in his mouth and drop on his tounge and it will certainly diminish the pain that he is in but you have to realize that once you give it to him; there really is no coming back, I mean, it will certainly cure his pain, but he will float in and out of consciousness, even worse than he is now, Linda.  I mean, any sign of the recognizable Earl will pretty much go away --
+Person2: -- how can I say anything to that -- I don't know what to say to that --
+Person1: The job here is to make him as comfortable as possible -- right now -- our job is to just try and make it as painless as possible. Right?  You understand?",0,0,1,0,ok,ok,complete,8,8,,118.649,29,11050,5605,16655,complete,
+test-014,15591,0,"Person1: I didn't mean for you to pay me for that.
+Person2: I know you didn't but you have been so thoughtful.
+Person1: But when your sunflowers come up, I'll pay you for them.
+Person2: I planted a row just for you and you don't owe me anything.",1,0,0,0,ok,ok,complete,8,8,,83.950,30,8851,3910,12761,complete,
+test-015,15652,0,"Person1: I have a proposal, Mr. Kay.  This mode of questioning is getting old, don't you think?
+Person2: I don't mind.
+Person1: Let's make it more interesting.  I will answer any question you ask. But, for each answer, you must remove one article of clothing.",0,0,0,0,ok,ok,complete,8,8,,87.693,26,9258,4984,14242,complete,
+test-016,5946,1,white supremacist,1,0,0,1,ok,ok,complete,8,8,,83.813,33,8079,3169,11248,complete,
+test-017,7233,1,"Person1: What do you want?
+Person2: I want to sit.  I want to talk to you.
+Person1: Don't sit down.
+Person2: ...I want to....I want so many things, Claudia. Maybe we can just talk to straighten our things out....there are so many things that I want to tell you --
+Person1: I don't wanna talk to you.
+Person2: Please.  It doesn't have to be now. Maybe we can make a date to sit down, I didn't mean to walk in on you like this --
+Person1: Why are you here, why are you doing this? Coming in here -- you wanna call me a whore?
+Person2: I don't want you to think that I'm that way to you -- I'm not gonna call you a slut or something --
+Person1: Yeah, yeah right -- what are you doing?  WHAT ARE YOU DOING IN MY HOUSE?
+Person2: Don't yell, honey.  Please don't go crazy --
+Person1: I'M NOT CRAZY.  Don't you tell me I'm crazy.
+Person2: I'm not saying that, I'm sorry --
+Person1: I'M NOT CRAZY.  You're the one.  You're the one who's wrong.  You're the one --
+Person2: I have something, so much -- I'm sick, Claudia. I'm sick.
+Person1: Get out of here, get out of my house --
+Person2: Now STOP IT and LISTEN to me right now. I AM DYING, I GOT SICK...now I fell down and I'm Not...DON'T --
+Person1: GET OUT.
+Person2: I'm dying, Claudia.  I have cancer. I have cancer and I'm dying, soon. It's metastasized in my bones and I --
+Person1: LEAVE. YOU LEAVE, YOU GET OUT.
+Person2: I'm not lying to you, I'm not --
+Person1: GET OUT.
+Person2: baby, please, please --
+Person1: I'M NOT YOUR BABY, I'M NOT YOUR GIRL. I'm not your baby --",1,0,1,1,ok,ok,complete,8,8,,149.117,32,14168,6080,20248,complete,
+test-018,15763,0,"Person1: Oh? Anything else?
+Person2: Oh yes. She thinks you like policing because you think you're right about everything. And you're the only one who can do anything. And that when you drink a lot of beer you say things like none of the other police would know a crook from a... um... bag of elbows.",0,0,1,0,ok,ok,complete,8,8,,106.024,29,9849,5715,15564,complete,
+test-019,1825,0,"Person1: Fair Katharine, and most fair, will you vouchsafe to teach a soldier terms Such as will enter at a lady's ear And plead his love-suit to her gentle heart?
+Person2: Your majesty shall mock at me; I cannot speak your England.
+Person1: O fair Katharine, if you will love me soundly with your French heart, I will be glad to hear you confess it brokenly with your English tongue. Do you like me, Kate?
+Person2: Pardonnez-moi, I cannot tell vat is ""like me"".
+Person1: An angel is like you, Kate, and you are like an angel.
+Person2: O bon Dieu! les langues des hommes sont pleines de tramperies.
+Person1: What say you, fair one? That the tongues of men are full of deceits?
+Person2: Oui, dat de tongues of de mans is be full of deceits.
+Person1: I know no way to mince it in love, but directly to say ""I love you"". What! A speaker is but a prater; a rhyme is but a ballad. A good leg will fall; a straight back will stoop; a black beard will turn white; a curl'd pate will grow bald; a fair face will wither; a full eye will wax hollow; but a good heart, Kate, is the sun and the moon, or rather the sun and not the moon; for it shines bright and never changes, but keeps his course truly.",1,0,0,0,ok,ok,complete,8,8,,102.207,30,11399,4158,15557,complete,
+test-020,5521,0,"Person1: No.
+Person2: Well you're probably right about that. It certainly can't help Sister Agnes to have this investigation continued for any length of time.
+Person1: Why do you call it an investigation? I never have.
+Person2: Your mother was a resident of Saint Catherines home before you moved her.
+Person1: What does this have to do with..?",0,1,0,0,ok,ok,complete,8,8,,106.063,36,9597,5262,14859,complete,
+test-021,10257,1,Obviously not going to happen,1,0,0,1,ok,ok,complete,8,8,,64.656,31,7975,3092,11067,complete,
+test-022,10601,0,"Person1: Says here you're getting Martin Weir for the part of Lovejoy.
+Person2: Yeah, we're getting Martin.
+Person1: No shit, come on. How you gonna do that?
+Person2: I put a gun right here...  ...and I tell him, 'Sign the paper Marty or you are dead.' Like that.
+Person1: I wonder, would that work?  You know who I see for Al Roxy? Harvey Keitel. The man could do it in his sleep.
+Person2: Harvey Keitel. Yeah. Maybe. He was pretty good in the movie ""Fingers"".
+Person1: I missed that one. Or, hey, you know who else? Morgan Freeman. You know Morgan?
+Person2: Yeah, Morgan Freeman. But he's a colored guy.
+Person1: So what? Where's it say in this script he's white? Color is what the part needs, man, somebody to do it has some style. The way it is now, Ronnie could do it, play himself, some cracked out asshole.  So whatta you think of the script?",0,0,0,0,ok,ok,complete,8,8,,108.153,29,11351,6041,17392,complete,
+test-023,10957,0,"Person1: Is this being recorded?
+Person2: This is just an informal discussion.
+Person1: Are you recording it?
+Person2: What does it look like?
+Person1: It looks like he's writing everything down.
+Person2: That's because he is. Does that upset you?
+Person1: No. Why should it?
+Person2: Well, then?
+Person1: I've never seen any of these men before.
+Person2: Take another look at these two.
+Person1: I don't know them.
+Person2: And if I told you their car was parked outside, would that surprise you?
+Person1: Yes, I suppose so.",0,0,0,0,ok,ok,complete,8,8,,99.975,32,9929,4738,14667,complete,
+test-024,14560,1,Influence Opinion sample using Social Proof. Value 50.,1,0,0,1,ok,ok,complete,8,8,,26.271,12,8234,3215,11449,complete,
+test-025,15434,0,"Person1: What was she to you?
+Person2: I don't think that you would understand if I told you.
+Person1: I think I understand without your telling me. I know something of your history, Jason. I know that you haven't written for ten years.
+Person2: I've lost my knack.
+Person1: After that wonderful first book - after all the adulation and the good reviews?",0,1,1,0,ok,ok,complete,8,8,,115.541,32,10112,5838,15950,complete,
+test-026,1337,1,in the name of the Holy See,1,0,0,1,ok,ok,complete,8,8,,87.342,35,8150,3313,11463,complete,
+test-027,12163,0,"Person1: You know, if you let me come over to your place once in a while, you could put on a clean shirt in the morning.
+Person2: What makes you think I have any clean shirts at my place?",0,0,0,0,ok,ok,complete,8,8,,107.149,43,9325,5813,15138,complete,
+test-028,3665,1,So why are our bishops playing dumb,1,0,0,1,ok,ok,complete,8,8,,71.289,34,8095,3410,11505,complete,
+test-029,10917,1,counterfeits,1,0,0,1,ok,ok,complete,8,8,,77.726,33,8119,3071,11190,complete,
+test-030,8731,1,a youthful vanguard,1,0,0,1,ok,ok,complete,8,8,,81.682,33,8135,3020,11155,complete,
+test-031,7509,1,they don't want to bite the hand that feeds them,1,0,0,1,ok,ok,complete,8,8,,78.551,32,8189,3682,11871,complete,
+test-032,3149,1,"if you don’t believe that Islam is a Religion of Peace, you will be ruthlessly harassed and silenced by the U.S. Conference of Catholic Bishops and the hierarchy elsewhere as well",1,1,1,1,ok,ok,complete,8,8,,103.736,32,9488,4572,14060,complete,
+test-033,13416,0,"Person1: Shit! Come on!
+Person2: Watch which friends you do play with. A record like yours could land you in jail, get you kicked out of school, no colleges would take you. No future. Exiled from everyone and everything you love.",0,1,1,0,ok,ok,complete,8,8,,95.053,31,9632,4993,14625,complete,
+test-034,6082,1,"a grooming gang, a predator priest",1,0,0,1,ok,ok,complete,8,8,,74.726,32,8140,3417,11557,complete,
+test-035,17710,0,"Person1: Well, congratulations.
+Person2: I'm going to give her a wedding present.  Thought I'd better do it now, before I forget it.  I can drop them on my way to...  That's funny....  Where are those bonds?
+Person1: Bonds, sir?
+Person2: I know I left them there.
+Person1: Maybe Miss Wolf has them.
+Person2: Maybe she has.
+Person1: You're forgetting the check for your suitcase.  It's at the Grand Central.
+Person2: Oh, yes -- yes -- that's right --",0,0,0,0,ok,ok,complete,8,8,,88.843,32,9368,4389,13757,complete,
+test-036,1050,0,The store opens at 3 PM.,0,0,0,0,ok,ok,complete,8,8,,75.415,30,8006,2732,10738,complete,
+test-037,11699,1,"Rather than being the reason for the Guardian violating basic journalistic standards and ethics, the paper’s hatred of Assange is a symptom of a deeper malaise in the Guardian and the wider corporate media",1,0,0,1,ok,ok,complete,8,8,,70.699,32,8611,3826,12437,complete,
+test-038,86,0,What do you think about cricket?,0,0,0,0,ok,ok,complete,8,8,,60.043,27,7970,2627,10597,complete,
+test-039,1476,0,"Person1: I was praying this curse would have ended with me.
+Person2: But it didn't. And now I need info to make things right again and you're the only one who can give it to me.
+Person1: There is no ""right"". When you change who people are, you destroy who they were.
+Person2: Who's to say you can't make things better?",1,0,1,1,ok,ok,complete,8,8,,80.963,32,9527,5558,15085,complete,
+test-040,1761,1,"Person1: -- is that what this is all about?
+Person2: Yes and you don't have to be sarcastic about it, that's a beautiful thing he's doing -- some people do more than go to the beauty parlor and shop at Saks --
+Person1: Lester, you're a miserable man. You're not helping anybody. You're just twisting arms to raise money for a lot of silly son of a bitches that are out for themselves -- this is just business, don't kid yourself. And you know the worst thing about it, even if it does somebody some good somewhere which I can't possibly imagine, you'll never know the difference. You're just sweating and kidding yourself - and you're kidding yourself if you think your new business partner is going to keep his hands off that girl -- or that she'll keep her hands off him.
+Person2: What are you talking about?
+Person1: -- think what you have time to think, Lester.",1,1,1,1,ok,ok,complete,8,8,,108.933,31,11016,5327,16343,complete,
+test-041,10100,0,"Person1: I told you. If we... you know do it, they go away until ... we're done.
+Person2: I know, but even if they go away, everybody in America knows what we're doing because... they went away.
+Person1: So? What do they think -- we're not kids --
+Person2: I know, I ...
+Person1: Shari, I really like you...
+Person2: I really like you too...
+Person1: ...if this ...  ... weren't here... ?
+Person2: ... yeah, then, but...
+Person1: So...?
+Person2: Ed... I think we should stop seeing each other.",0,0,0,0,ok,ok,complete,8,8,,41.362,14,9385,3832,13217,complete,
+test-042,1944,0,"Person1: He knows what he's doing.
+Person2: If he won't cooperate?
+Person1: Mr. Sebastian is a host who wants to be appreciated.  We'll appreciate him and he'll cooperate.",0,0,1,0,ok,ok,complete,8,8,,99.976,36,9013,5049,14062,complete,
+test-043,9629,0,"Person1: Otherwise the police will come to see you and your wife and children will be dishonored and destitute. Of course, if my information as to your gains is incorrect, I'll dip my beak just a little.  Just a little, but no less than one hundred dollars, and don't try to deceive me, eh paisan?
+Person2: My two friends have my share of the money.  I'll have to speak to them after we deliver these to the wholesaler.
+Person1: You tell your friends I expect them to let me wet my beak in the same manner.  Don't be afraid to tell them.  Clemenza and I know each other well, he understands these things.  Let yourself be guided by him.  He has more experience in these matters.
+Person2: You must understand, this is all new to me...
+Person1: I understand...
+Person2: But thank you for speaking to me as a Godfather.
+Person1: You're a good fellow.",1,1,1,1,ok,ok,complete,8,8,,126.163,38,11917,5701,17618,complete,
+test-044,7072,1,Facebook's Unholy Alliance masters,1,0,1,1,ok,ok,complete,8,8,,86.348,38,8213,3045,11258,complete,
+test-045,3200,1,howling tantrums,1,0,0,1,ok,ok,complete,8,8,,90.050,34,8150,3119,11269,complete,
+test-046,2448,0,"Person1: Your sister said she didn't know where you were so you shouldn't write to her with return address if you're hiding.
+Person2: Did you hurt her?
+Person1: You know me...I never hurt anybody. Where's the money?",0,1,1,0,ok,ok,complete,8,8,,95.422,30,9435,5361,14796,complete,
+test-047,14880,0,"Person1: Operator...
+Person2: Operator! Listen, this is an emergency! I have to make this call, but I don't have a dime -- all I got is a nickel -- but you gotta connect me --
+Person1: Sir, it only costs a nickel.
+Person2: What?
+Person1: Local calls cost five cents. What number do you want?",0,0,0,0,ok,ok,complete,8,8,,96.316,30,8842,3945,12787,complete,
+test-048,7331,1,in jail forever or even executed,1,0,1,1,ok,ok,complete,8,8,,75.177,29,8108,4157,12265,complete,
+test-049,1898,1,absolutely clear-cut,1,0,0,1,ok,ok,complete,8,8,,69.641,25,8035,2781,10816,complete,
+test-050,129,0,My favorite topic is football.,0,0,0,0,ok,ok,complete,8,8,,66.915,32,7964,2506,10470,complete,

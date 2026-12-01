@@ -1,0 +1,36 @@
+﻿sample_id,source_row,gold_label,text
+test-051,977,0,I like music.
+test-052,78,0,I think gaming is interesting.
+test-053,7405,1,"Person1: I asked him what was so important for him. ""True love,"" he replied. And then he spoke of a girl of surpassing beauty and faithfulness. I can only assume he meant you. You should bless me for destroying him before he found out what you really are.
+Person2: And what am I?
+Person1: Faithfulness he talked of, madam. Your enduring faithfulness. Now, tell me truly. When you found out he was gone, did you get engaged to your prince that same hour, or did you wait a whole week out of respect for the dead?
+Person2: You mocked me once, never do it again -- I died that day!"
+test-054,8249,1,A ‘Ticking Time Bomb’ Ready To Decimate The World
+test-055,6480,1,anti-American
+test-056,13238,1,"Person1: Look.  I know they hate me.
+Person2: They don't hate you --
+Person1: And what you're telling them is keep hating her -- keep up the good work --
+Person2: Nobody's telling them to hate you --
+Person1: Really?  Look in your ex-wife's eyes.
+Person2: It's complicated for Jackie.  It's complicated for me...You don't have kids -- you don't understand --
+Person1: Oh right...So it's just complicated for you and Jackie -- for me it's pretty simple cause I just don't understand...
+Person2: No you don't.  And I'm not gonna screw with my kids heads right now --
+Person1: You know I don't need another person in this family making me feel like an idiot...your ex-wife's doing a bang up job and I have to face it every Tuesday and Thursday and every other goddamn weekend and I just don't know how the hell you were married to her for so goddamn long!  Jesus what did you see in her?  I don't get it -- I just don't get it."
+test-057,2332,0,"Person1: ...'Shnook'? 'Dope'? 'Dipstick'? 'Lamebrain'?
+Person2: No, sir.
+Person1: Not even behind your back?
+Person2: Sir! They voted me most likely to succeed!
+Person1: You're fired.
+Person2: But, sir! --
+Person1: Get your feet off that desk."
+test-058,3342,1,lecherous and pathetic
+test-059,892,1,Emotional Engagement sample using Fear Appeal. Value 20.
+test-060,8231,1,Francis made it clear that the Argentine bishops’ interpretation of AL allowing public adulterers to receive Holy Communion “explains precisely the meaning of Chapter VIII of ‘Amoris Laetitia.’ There are no other interpretations.”
+test-061,420,0,"Person1: I want you out now
+Person2: Leave!? Who the hell do you think you are?
+Person1: I'm your landlady"
+test-062,619,0,The report was submitted next week.
+test-063,2848,1,Emotional Engagement sample using Authority Bias. Value 15.
+test-064,6145,0,"Person1: Hey, 'Top.'  What's the op?
+Person2: Rescue mission.  There's some juicy colonists' daughters we gotta rescue from virginity."
+test-065,244,0,I like cricket.
