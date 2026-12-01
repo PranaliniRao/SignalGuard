@@ -1,0 +1,77 @@
+{
+  "evaluation": "deployed RoBERTa only on exported held-out test split",
+  "status": "complete",
+  "started_at_utc": "2026-11-30T17:04:10.209515+00:00",
+  "duration_seconds": 226.156,
+  "dataset_path": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Retraining\\dataset\\test.csv",
+  "dataset_sha256": "7b03d8360892393dac659f8985fb1165f9c2e272e0f1dda6a22e0ca315c5412a",
+  "model_dir": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\ai_models\\roberta",
+  "model_weights_sha256": "35e4dda1ad809a02cf46810acc17c94cdc7a9ab11c730e9df7d6c307240cfb74",
+  "model_config_sha256": "bfc24bba8edd96e9be2d189ebdaa852dfef4cb9f0408d5196e0b615ac914fa62",
+  "tokenizer_sha256": "5e83fc1c71a1b085cbb5f0fc78e26f355cb3188a07f0607b9a05496c160d9475",
+  "tokenizer_settings": {
+    "truncation": true,
+    "padding": true,
+    "max_length": 512
+  },
+  "prediction_rule": "argmax of model softmax probabilities; unchanged from production service",
+  "inference": {
+    "device": "cpu",
+    "batch_size": 16,
+    "model_load_count": 1,
+    "local_files_only": true
+  },
+  "class_mapping": {
+    "0": "Neutral / non-manipulative",
+    "1": "Manipulative"
+  },
+  "class_distribution": {
+    "0": 149,
+    "1": 149
+  },
+  "saved_notebook_prediction_check": {
+    "saved_predictions_file": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Retraining\\test_predictions.csv",
+    "saved_predictions_exist": true,
+    "saved_rows": 298,
+    "dataset_rows_match_in_order": true,
+    "saved_model_checkpoint_available_for_hash_comparison": false,
+    "equivalent_to_current_deployed_model_established_before_inference": false,
+    "reason_not_reused": "The retraining export has no model weights in roberta_retrained, so its predictions cannot be proven to come from the currently deployed weights.",
+    "saved_prediction_label_agreement_count": 298,
+    "saved_prediction_label_agreement_rate": 1.0,
+    "max_absolute_probability_difference": 0.09301853528472903,
+    "saved_notebook_accuracy": 0.8355704697986577,
+    "saved_notebook_metrics_match_saved_predictions": true
+  },
+  "metrics": {
+    "sample_count": 298,
+    "class_distribution": {
+      "non_manipulative_0": 149,
+      "manipulative_1": 149
+    },
+    "positive_class": "Manipulative (label 1)",
+    "accuracy": 0.8355704697986577,
+    "precision": 0.8472222222222222,
+    "recall": 0.8187919463087249,
+    "f1_score": 0.8327645051194539,
+    "balanced_accuracy": 0.8355704697986577,
+    "specificity": 0.8523489932885906,
+    "false_positive_rate": 0.1476510067114094,
+    "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+      [
+        127,
+        22
+      ],
+      [
+        27,
+        122
+      ]
+    ]
+  },
+  "outputs": {
+    "confusion_matrix": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_roberta_evaluation\\confusion_matrix.png",
+    "performance_table": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_roberta_evaluation\\performance_table.png",
+    "predictions": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_roberta_evaluation\\predictions.csv",
+    "metrics": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\evaluation_results\\final_roberta_evaluation\\metrics.json"
+  }
+}

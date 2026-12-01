@@ -1,0 +1,18 @@
+{
+  "comparison": "Complete pipeline minus standalone RoBERTa, paired on same 50 samples",
+  "accuracy_difference": -0.18000000000000005,
+  "paired_bootstrap_95_ci": {
+    "low": -0.30000000000000004,
+    "high": -0.05999999999999994,
+    "method": "stratified paired percentile bootstrap",
+    "replicates": 10000,
+    "seed": 43
+  },
+  "exact_mcnemar": {
+    "method": "two-sided exact binomial test on discordant pairs",
+    "roberta_correct_pipeline_wrong": 12,
+    "roberta_wrong_pipeline_correct": 3,
+    "discordant_pairs": 15,
+    "p_value": 0.03515625
+  }
+}

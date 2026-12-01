@@ -1,0 +1,48 @@
+{
+  "threshold_frozen_before_test_assessment": true,
+  "selection_split": "validation.csv",
+  "validation_sha256": "121f8b0c210f05ab312a9bf377f382c640e5c1d55b5907938325f24de3c99f2d",
+  "validation_sample_count": 298,
+  "validation_class_distribution": {
+    "0": 149,
+    "1": 149
+  },
+  "positive_class": "Manipulative (label 1)",
+  "default_threshold": 0.5,
+  "selected_threshold": 0.16354204714298248,
+  "prediction_rule": "p_manipulative >= threshold",
+  "selection_rule": "Among all probability-induced operating points with validation recall >= 0.95, maximize specificity; ties choose the highest threshold.",
+  "selected_validation_metrics": {
+    "sample_count": 298,
+    "accuracy": 0.6845637583892618,
+    "precision": 0.6200873362445415,
+    "recall": 0.9530201342281879,
+    "f1_score": 0.7513227513227513,
+    "balanced_accuracy": 0.6845637583892618,
+    "specificity": 0.4161073825503356,
+    "false_positive_rate": 0.5838926174496645,
+    "confusion_matrix_counts_true_rows_predicted_columns_0_1": [
+      [
+        62,
+        87
+      ],
+      [
+        7,
+        142
+      ]
+    ]
+  },
+  "inference": {
+    "model_dir": "C:\\Users\\Lenovo\\Desktop\\studies\\research\\NEW\\SignalGuard_Final\\ai_models\\roberta",
+    "model_config_sha256": "bfc24bba8edd96e9be2d189ebdaa852dfef4cb9f0408d5196e0b615ac914fa62",
+    "reference_model_weights_sha256": "35e4dda1ad809a02cf46810acc17c94cdc7a9ab11c730e9df7d6c307240cfb74",
+    "tokenizer_max_length": 512,
+    "truncation": true,
+    "padding": true,
+    "batch_size": 16,
+    "device": "cpu",
+    "model_load_count": 1,
+    "local_files_only": true,
+    "duration_seconds": 223.718
+  }
+}

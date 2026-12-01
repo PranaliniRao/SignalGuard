@@ -1,0 +1,12 @@
+﻿measure,value
+N,1718
+TN,25
+FP,208
+FN,12
+TP,1473
+Majority-class baseline accuracy,0.8643771827706636
+Historical accuracy,0.8719441210710128
+Historical balanced accuracy,0.5496076646291238
+Historical specificity,0.1072961373390558
+Historical false-positive rate,0.8927038626609443
+Historical accuracy gain over majority baseline (percentage points),0.7566938300349269
